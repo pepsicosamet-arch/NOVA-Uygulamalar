@@ -7,19 +7,23 @@ import (
 	"embed"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"io/fs"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"time"
+	"unicode/utf8"
 )
 
-const surum = "1.0.0"
+const surum = "1.1.0"
 
 //go:embed web
 var webFS embed.FS
@@ -86,6 +90,19 @@ func main() {
 	api("POST /api/ac/{id}", func(r *http.Request) (any, error) { return tamam, y.ac(r.PathValue("id")) })
 	api("POST /api/kaldir/{id}", func(r *http.Request) (any, error) { return tamam, y.kaldir(r.PathValue("id")) })
 	api("POST /api/klasor", func(*http.Request) (any, error) { return tamam, klasorAc(y.kok) })
+	api("POST /api/whatsapp", func(r *http.Request) (any, error) {
+		var m struct {
+			Mesaj string `json:"mesaj"`
+		}
+		if err := json.NewDecoder(io.LimitReader(r.Body, 16<<10)).Decode(&m); err != nil {
+			return nil, errors.New("mesaj okunamadı")
+		}
+		a, err := whatsappAdresi(m.Mesaj)
+		if err != nil {
+			return nil, err
+		}
+		return tamam, tarayicidaAc(a)
+	})
 	api("POST /api/kisayol", func(*http.Request) (any, error) { return tamam, y.kendiniYerlestir() })
 
 	srv := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -116,6 +133,21 @@ func main() {
 			return
 		}
 	}
+}
+
+// Samet Şahin'in WhatsApp hattı, uluslararası biçimde.
+const whatsappNo = "905539205215"
+
+// whatsappAdresi, hazır mesajla WhatsApp sohbetini açan adresi verir. Mesajı kullanıcı kendisi gönderir.
+func whatsappAdresi(m string) (string, error) {
+	m = strings.TrimSpace(m)
+	if m == "" {
+		return "", errors.New("önce mesajını yaz")
+	}
+	if utf8.RuneCountInString(m) > 1000 {
+		return "", errors.New("mesaj en çok 1000 karakter olabilir")
+	}
+	return "https://wa.me/" + whatsappNo + "?text=" + strings.ReplaceAll(url.QueryEscape(m), "+", "%20"), nil
 }
 
 func temizAd(s string) bool {

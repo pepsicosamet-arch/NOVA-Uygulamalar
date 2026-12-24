@@ -13,3 +13,4 @@ func klasorAc(d string) error            { return exec.Command("xdg-open", d).St
 func kisayol(_, _ string, _ bool) error  { return nil }
 func masaustuKisayolu(_, _ string) error { return nil }
 func hata(s string)                      { fmt.Println(s) }
+func tarayicidaAc(a string) error        { return exec.Command("xdg-open", a).Start() }

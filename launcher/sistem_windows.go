@@ -42,6 +42,11 @@ func klasorAc(d string) error {
 	return exec.Command("explorer.exe", d).Start()
 }
 
+// tarayicidaAc adresi kullanıcının kendi varsayılan tarayıcısında açar (WhatsApp oturumu oradadır).
+func tarayicidaAc(a string) error {
+	return exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", a).Start()
+}
+
 func ps(betik, hedef, ad string) error {
 	c := gizli("powershell.exe", "-NoProfile", "-NonInteractive", "-Command", betik)
 	c.Env = append(os.Environ(), "NOVA_HEDEF="+hedef, "NOVA_AD="+ad)

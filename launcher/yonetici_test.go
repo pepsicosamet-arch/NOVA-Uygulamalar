@@ -103,3 +103,20 @@ func TestKatalogVeAdres(t *testing.T) {
 		}
 	}
 }
+
+func TestWhatsapp(t *testing.T) {
+	a, err := whatsappAdresi(" Merhaba & selam, 1+1? ğü\n#2 ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	u, err := url.Parse(a)
+	if err != nil || u.Host != "wa.me" || u.Path != "/905539205215" || u.Query().Get("text") != "Merhaba & selam, 1+1? ğü\n#2" {
+		t.Fatal(a)
+	}
+	if _, err := whatsappAdresi("  "); err == nil {
+		t.Fatal("boş mesaj kabul edildi")
+	}
+	if _, err := whatsappAdresi(strings.Repeat("ğ", 1001)); err == nil {
+		t.Fatal("uzun mesaj kabul edildi")
+	}
+}

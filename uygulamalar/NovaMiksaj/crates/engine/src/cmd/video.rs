@@ -1,0 +1,314 @@
+//! Video (picture) commands: Video track online/offline, picture offset, the movie list.
+//!
+//! Movies are imported with `file.import_video`; the session only references them
+//! (`Session::videos`). Decoding happens in the UI (`soundcraft-video`), never in the engine.
+use super::{CommandSpec, always, bad, position_param, track_param};
+use soundcraft_time::MAX_POSITION;
+
+use crate::{Engine, Result, cmd};
+use serde_json::{Value, json};
+use soundcraft_model::{ClipContent, TrackKind};
+
+/// `edit.flags` key set while the Video track is offline (online is the default).
+pub const OFFLINE_FLAG: &str = "video.offline";
+
+pub fn specs() -> Vec<CommandSpec> {
+    vec![
+        cmd!(noundo "video.online", "Video Track Online", ["Options"], None, "{value?: bool} (toggles when omitted) — when offline the Video window and the Video track stop decoding pictures", always, |e, p| {
+            let s = e.session_mut();
+            let online = p.get("value").and_then(Value::as_bool).unwrap_or(s.edit.flag(OFFLINE_FLAG));
+            s.edit.set_flag(OFFLINE_FLAG, !online);
+            Ok(json!({"value": online}))
+        }),
+        cmd!(
+            "video.offset",
+            "Set Video Start",
+            [],
+            None,
+            "{track?: video track (default: the first), at: position} — moves the track's video clips so the picture starts at `at` (e.g. '01:00:00:00')",
+            always,
+            offset
+        ),
+        cmd!(query "video.list", "Movies", [], None, "{} — lists session movies with media details, clip counts, `file_found`, and any recorded `offline` reason. \
+             The top-level `online` flag reports the Video Track Online setting.", always, |e, _| {
+            let s = e.session();
+            let rows: Vec<Value> = s
+                .videos
+                .iter()
+                .map(|v| {
+                    let clips = s.tracks.iter().flat_map(|t| t.clips()).filter(|c| c.video_source() == Some(v.id)).count();
+                    json!({"id": v.id, "name": v.name, "path": v.path, "width": v.width, "height": v.height, "frame_rate": v.frame_rate,
+                        "duration": v.duration, "codec": v.codec, "clips": clips,
+                        "file_found": v.offline.is_none() && crate::io::file_found(&v.path), "offline": v.offline})
+                })
+                .collect();
+            Ok(json!({"videos": rows, "online": !s.edit.flag(OFFLINE_FLAG)}))
+        }),
+    ]
+}
+
+fn offset(e: &mut Engine, p: &Value) -> Result<Value> {
+    let at = position_param(e, "video.offset", p, "at")?.ok_or_else(|| bad("video.offset", "`at` required"))?.max(0);
+    let track = match track_param(e, "video.offset", p, "track")? {
+        Some(t) => t,
+        None => e
+            .session()
+            .tracks
+            .iter()
+            .find(|t| t.kind == TrackKind::Video)
+            .map(|t| t.id)
+            .ok_or_else(|| bad("video.offset", "the session has no Video track"))?,
+    };
+    let s = e.session_mut();
+    let tr = s.track_mut(track).ok_or_else(|| bad("video.offset", "no such track"))?;
+    if tr.kind != TrackKind::Video {
+        return Err(bad("video.offset", format!("`{}` is not a Video track", tr.name)));
+    }
+    let Some(pl) = tr.playlist_mut() else { return Err(bad("video.offset", "the track has no playlist")) };
+    let first = pl.clips.iter().filter(|c| matches!(c.content, ClipContent::Video { .. })).map(|c| c.start).min();
+    let Some(first) = first else { return Err(bad("video.offset", "the Video track has no clips")) };
+    let delta = at.saturating_sub(first);
+    for c in &mut pl.clips {
+        c.start = c.start.saturating_add(delta).clamp(0, MAX_POSITION);
+    }
+    pl.sort();
+    Ok(json!({"track": track, "start": at, "moved_by": delta}))
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::Engine;
+    use serde_json::json;
+    use soundcraft_model::{ChannelFormat, Clip, ClipContent, SourceId, TrackKind, VideoSource};
+
+    fn video_engine() -> (Engine, soundcraft_model::TrackId) {
+        let mut e = Engine::default();
+        let s = e.session_mut();
+        let t = s.add_track(TrackKind::Video, ChannelFormat::Mono, None);
+        let vid = SourceId(s.alloc());
+        s.videos.push(VideoSource {
+            id: vid,
+            name: "m.mov".into(),
+            path: "/nonexistent/m.mov".into(),
+            width: 64,
+            height: 48,
+            frame_rate: 24.0,
+            duration: 2.0,
+            codec: "h264".into(),
+            offline: None,
+        });
+        let c = s.new_clip_id();
+        crate::edit::place_clip(s, t, Clip::video(c, "m", vid, 0, 1000, 96_000));
+        (e, t)
+    }
+
+    #[test]
+    fn offset_moves_the_picture_and_undoes() {
+        let (mut e, t) = video_engine();
+        e.execute("video.offset", &json!({"at": 48_000})).unwrap();
+        assert_eq!(e.session().track(t).unwrap().clips()[0].start, 48_000);
+        e.execute("edit.undo", &json!({})).unwrap();
+        assert_eq!(e.session().track(t).unwrap().clips()[0].start, 1000);
+        assert!(e.execute("video.offset", &json!({})).is_err());
+        let a = e.session_mut().add_track(TrackKind::Audio, ChannelFormat::Mono, Some("A"));
+        assert!(e.execute("video.offset", &json!({"track": a.0, "at": 0})).is_err());
+        assert!(e.execute("video.offset", &json!({"at": i64::MAX})).is_ok());
+    }
+
+    #[test]
+    fn online_toggles_and_list_reports_missing_files() {
+        let (mut e, _) = video_engine();
+        assert_eq!(e.execute("video.online", &json!({})).unwrap()["value"], false);
+        assert_eq!(e.execute("video.online", &json!({})).unwrap()["value"], true);
+        assert_eq!(e.execute("video.online", &json!({"value": false})).unwrap()["value"], false);
+        let l = e.execute("video.list", &json!({})).unwrap();
+        assert_eq!(l["online"], false);
+        assert_eq!(l["videos"][0]["file_found"], false);
+        assert_eq!(l["videos"][0]["clips"], 1);
+    }
+
+    #[test]
+    fn video_clips_are_silent_in_the_mix() {
+        let (mut e, t) = video_engine();
+        assert!(matches!(e.session().track(t).unwrap().clips()[0].content, ClipContent::Video { .. }));
+        e.session_mut().add_track(TrackKind::Master, ChannelFormat::Stereo, None);
+        let dir = std::env::temp_dir().join(format!("sc-video-bounce-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let out = dir.join("mix.wav");
+        e.execute("file.bounce_mix", &json!({"path": out.to_string_lossy(), "start": 0, "end": 96_000, "dither": false})).unwrap();
+        let (_, buf) = craft_audio::decode(&std::fs::read(&out).unwrap(), Some("wav")).unwrap();
+        assert!(buf.channels.iter().flatten().all(|x| *x == 0.0));
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn matroska_video_import_preserves_audio_and_reopens_picture() {
+        let dir = std::env::temp_dir().join(format!("sc-matroska-video-import-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("picture.mkv");
+        std::fs::write(&path, soundcraft_video::synth::h264_mkv(20_000_000, Some(20_000_000)).unwrap()).unwrap();
+
+        let mut engine = Engine::default();
+        let at = 4800;
+        let result = engine.execute("file.import_video", &json!({"path": path.to_string_lossy(), "at": at})).unwrap();
+        assert!(result["video"].is_object() && result["audio"].is_object(), "{result}");
+        assert_eq!(engine.session().tracks.len(), 2);
+        for track in &engine.session().tracks {
+            let clip = &track.clips()[0];
+            assert_eq!((clip.start, clip.length), (at, 5760));
+        }
+
+        let session = dir.join("picture.scraft");
+        engine.execute("session.save_as", &json!({"path": session.to_string_lossy()})).unwrap();
+        let mut reopened = Engine::default();
+        assert!(crate::io::open_session(&mut reopened, &session).unwrap().is_empty());
+        let videos = &reopened.session().videos;
+        assert_eq!(videos, &engine.session().videos);
+        let source = std::sync::Arc::new(std::fs::File::open(&videos[0].path).unwrap());
+        let mut movie = soundcraft_video::Movie::open_source(source).unwrap();
+        assert_eq!(movie.frame_at(0.081).unwrap().index, 2);
+
+        let staggered = soundcraft_video::synth::h264_mkv(0, Some(20_000_000)).unwrap();
+        let mut audio_only = Engine::default();
+        let result = crate::io::import_video_bytes(&mut audio_only, &path.to_string_lossy(), staggered, at).unwrap();
+        assert!(result["audio"].is_object() && result["video"].is_null(), "{result}");
+        assert!(result["video_error"].as_str().is_some_and(|error| error.contains("start together")), "{result}");
+        assert!(audio_only.session().videos.is_empty());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn import_video_adds_a_video_track_and_survives_save_and_open() {
+        let dir = std::env::temp_dir().join(format!("sc-video-import-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let movie = dir.join("picture.mp4");
+        std::fs::write(&movie, soundcraft_video::synth::h264_mp4(30, 10).unwrap()).unwrap();
+        let mut e = Engine::default();
+        let r = e.execute("file.import_video", &json!({"path": movie.to_string_lossy(), "at": 4800})).unwrap();
+        assert!(r["audio"].is_null() && r["audio_error"].is_string(), "{r}");
+        let s = e.session();
+        assert_eq!(s.tracks[0].kind, TrackKind::Video);
+        let clip = s.tracks[0].clips()[0].clone();
+        assert_eq!((clip.start, clip.length), (4800, 60_000));
+        let v = s.video(clip.video_source().unwrap()).unwrap().clone();
+        assert_eq!((v.width, v.height, v.codec.as_str()), (64, 48, "h264"));
+        assert!((v.frame_rate - 24.0).abs() < 1e-9);
+        // A second import does not overlap: it goes onto the same Video track after the first.
+        e.execute("file.import_video", &json!({"path": movie.to_string_lossy(), "at": 96_000})).unwrap();
+        assert_eq!(e.session().tracks.iter().filter(|t| t.kind == TrackKind::Video).count(), 1);
+        e.execute("edit.undo", &json!({})).unwrap();
+        // Save, reopen: the clip and the movie reference round-trip; nothing is missing.
+        let sess = dir.join("s.scraft");
+        e.execute("session.save_as", &json!({"path": sess.to_string_lossy()})).unwrap();
+        let mut e2 = Engine::default();
+        let missing = crate::io::open_session(&mut e2, &sess).unwrap();
+        assert!(missing.is_empty(), "{missing:?}");
+        assert_eq!(e2.session().tracks[0].clips()[0], clip);
+        assert_eq!(e2.session().videos, e.session().videos);
+        // Movie moved next to the session's "Video Files" folder: relinked on open.
+        std::fs::create_dir_all(dir.join("Video Files")).unwrap();
+        std::fs::rename(&movie, dir.join("Video Files").join("picture.mp4")).unwrap();
+        let mut e3 = Engine::default();
+        assert!(crate::io::open_session(&mut e3, &sess).unwrap().is_empty());
+        assert!(e3.session().videos[0].path.contains("Video Files"));
+        // Movie gone: the session still opens and reports it.
+        std::fs::remove_file(dir.join("Video Files").join("picture.mp4")).unwrap();
+        let mut e4 = Engine::default();
+        let missing = crate::io::open_session(&mut e4, &sess).unwrap();
+        assert!(missing.iter().any(|m| m.contains("picture.mp4")), "{missing:?}");
+        assert!(e4.messages.iter().any(|m| m.contains("missing media")));
+        assert_eq!(e4.session().tracks[0].clips().len(), 1);
+        // Neither picture nor audio: an error, and nothing changes.
+        let junk = dir.join("junk.mov");
+        std::fs::write(&junk, b"not a movie at all").unwrap();
+        let before = e4.session().tracks.len();
+        assert!(e4.execute("file.import_video", &json!({"path": junk.to_string_lossy()})).is_err());
+        assert_eq!(e4.session().tracks.len(), before);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// Issue #2252: a movie prepared off the UI thread and offered is placed without being read again, once,
+    /// only at the session rate it was prepared for, and only while the file is as it was read.
+    #[test]
+    fn import_video_places_an_offered_movie_without_reading_the_file_again() {
+        let dir = std::env::temp_dir().join(format!("sc-video-offer-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let movie = dir.join("offered.mp4");
+        std::fs::write(&movie, soundcraft_video::synth::h264_mp4(30, 10).unwrap()).unwrap();
+        let path = movie.to_string_lossy().into_owned();
+        let mut e = Engine::default();
+        let rate = e.session().sample_rate.hz();
+        let prepared = crate::io::prepare_movie(&path, rate).unwrap();
+        assert!(!prepared.is_empty());
+        // What is on disk now is no movie, at the length and time of the one that was read: only the offer can
+        // import a picture.
+        let (written, length) = prepared.stamp.unwrap();
+        std::fs::write(&movie, vec![b'x'; usize::try_from(length).unwrap()]).unwrap();
+        std::fs::File::options().write(true).open(&movie).unwrap().set_modified(written).unwrap();
+        e.offer_movie(prepared.clone());
+        let r = e.execute("file.import_video", &json!({"path": path, "at": 4800})).unwrap();
+        assert_eq!(r["video"]["length"], 60_000);
+        assert_eq!(e.session().tracks[0].clips()[0].start, 4800);
+        // The offer is used up: the next import reads the file, which is junk now.
+        assert!(e.execute("file.import_video", &json!({"path": path})).is_err());
+        // An offer made for another rate is not used.
+        let mut other = Engine::default();
+        let mut for_44k = prepared.clone();
+        for_44k.rate = 44_100;
+        assert_ne!(rate, 44_100);
+        other.offer_movie(for_44k);
+        assert!(other.execute("file.import_video", &json!({"path": path})).is_err());
+        // Nor is an offer read from the file before it was written again: the picture would play from the new
+        // file beside the old one's sound.
+        // The command does not read the new file in its place either: that is the import queue's to do, off the
+        // UI thread. What is on disk now is a movie that would import.
+        std::fs::write(&movie, soundcraft_video::synth::h264_mp4(60, 10).unwrap()).unwrap();
+        let videos = e.session().videos.len();
+        e.offer_movie(prepared);
+        assert!(!e.offered_movie_was_refused());
+        // Refused until the queue drops the offer: running the command again reads nothing either.
+        for _ in 0..2 {
+            let err = e.execute("file.import_video", &json!({"path": path})).unwrap_err().to_string();
+            assert!(err.contains("changed while it was being imported"), "{err}");
+            assert_eq!(e.session().videos.len(), videos, "the file was read in the command");
+            assert!(e.offered_movie_was_refused());
+        }
+        e.drop_offered_imports();
+        assert!(!e.offered_movie_was_refused());
+        // With nothing offered, the command reads the file itself, as a script's call does.
+        e.execute("file.import_video", &json!({"path": path})).unwrap();
+        assert_eq!(e.session().videos.len(), videos + 1);
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    /// The path the import queue asks with may name another file by the time the command runs (a link pointed
+    /// elsewhere, a folder renamed): nothing was prepared for that file. The command does not take this for a
+    /// direct call, which would read and decode it on the UI thread.
+    #[test]
+    fn import_video_reads_no_other_file_in_place_of_the_movie_handed_over() {
+        let dir = std::env::temp_dir().join(format!("sc-video-other-file-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let movie = |name: &str, frames: usize| {
+            let path = dir.join(name);
+            std::fs::write(&path, soundcraft_video::synth::h264_mp4(frames, 10).unwrap()).unwrap();
+            path.to_string_lossy().into_owned()
+        };
+        let (read, named_now) = (movie("read.mp4", 30), movie("named-now.mp4", 60));
+        let mut e = Engine::default();
+        let rate = e.session().sample_rate.hz();
+        e.offer_movie(crate::io::prepare_movie(&read, rate).unwrap());
+        let err = e.execute("file.import_video", &json!({"path": named_now})).unwrap_err().to_string();
+        assert!(err.contains("changed while it was being imported"), "{err}");
+        assert!(e.session().videos.is_empty() && e.session().tracks.is_empty(), "the other movie was read in the command");
+        assert!(e.offered_movie_was_refused());
+        // A direct call, with nothing handed over, imports it.
+        e.drop_offered_imports();
+        let r = e.execute("file.import_video", &json!({"path": named_now})).unwrap();
+        assert_eq!(r["video"]["length"], 120_000);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

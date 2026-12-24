@@ -1,0 +1,33 @@
+[package]
+name = "stencilcraft-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "JSON-lines control protocol / MCP session core for StencilCraft"
+
+[dependencies]
+craft-file-formats = { workspace = true }
+craft-jsonrpc = { workspace = true }
+craft-mcp = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+stencilcraft-doc = { workspace = true }
+stencilcraft-engine = { workspace = true }
+stencilcraft-gcode = { workspace = true }
+stencilcraft-geom = { workspace = true }
+stencilcraft-kerf = { workspace = true }
+stencilcraft-machine = { workspace = true }
+stencilcraft-import = { workspace = true }
+stencilcraft-pdf = { workspace = true }
+stencilcraft-svg = { workspace = true }
+stencilcraft-studio = { workspace = true }
+stencilcraft-tiling = { workspace = true }
+stencilcraft-layout = { workspace = true }
+
+[dev-dependencies]
+craft-raster-codecs = { workspace = true }
+stencilcraft-testkit = { workspace = true }
+
+[lints]
+workspace = true

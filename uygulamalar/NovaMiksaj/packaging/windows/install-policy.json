@@ -1,0 +1,141 @@
+{
+  "id": "soundcraft",
+  "name": "NOVA Miksaj",
+  "upgradeCode": "3A1289AC-E4A5-5232-A192-6ABB983987E7",
+  "sources": [
+    "soundcraft.wxs"
+  ],
+  "icon": "assets/app-icon/soundcraft.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "soundcraft-cli.exe",
+    "soundcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\NOVA Miksaj.Audio\\shell\\open\\command",
+      "",
+      "\"[#SoundcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Miksaj.Midi\\shell\\open\\command",
+      "",
+      "\"[#SoundcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.wav\\OpenWithProgids",
+      "NOVA Miksaj.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.aif\\OpenWithProgids",
+      "NOVA Miksaj.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.aiff\\OpenWithProgids",
+      "NOVA Miksaj.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.flac\\OpenWithProgids",
+      "NOVA Miksaj.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.mp3\\OpenWithProgids",
+      "NOVA Miksaj.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.mid\\OpenWithProgids",
+      "NOVA Miksaj.Midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.midi\\OpenWithProgids",
+      "NOVA Miksaj.Midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe",
+      "FriendlyAppName",
+      "NOVA Miksaj"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#SoundcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".scraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".wav",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".aif",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".aiff",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".flac",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".mp3",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".mid",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\soundcraft.exe\\SupportedTypes",
+      ".midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\soundcraft.exe",
+      "",
+      "[#SoundcraftExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}

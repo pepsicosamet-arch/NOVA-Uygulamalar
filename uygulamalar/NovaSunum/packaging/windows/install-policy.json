@@ -1,0 +1,81 @@
+{
+  "id": "deckcraft",
+  "name": "NOVA Sunum",
+  "upgradeCode": "8D9CC494-0CEF-5439-8F2C-63030660EE51",
+  "sources": [
+    "deckcraft.wxs"
+  ],
+  "icon": "assets/app-icon/deckcraft.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "deckcraft-cli.exe",
+    "deckcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe",
+      "FriendlyAppName",
+      "NOVA Sunum"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#DeckcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      ".deckcraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      ".pptx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      ".potx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckcraft.exe\\SupportedTypes",
+      ".ppsx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pptx\\OpenWithProgids",
+      "NOVA Sunum.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.potx\\OpenWithProgids",
+      "NOVA Sunum.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ppsx\\OpenWithProgids",
+      "NOVA Sunum.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\deckcraft.exe",
+      "",
+      "[#DeckcraftExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}

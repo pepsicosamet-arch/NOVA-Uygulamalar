@@ -1,0 +1,56 @@
+{
+  "id": "cadcraft",
+  "name": "NOVA Cizim",
+  "upgradeCode": "C3A33D07-9A6C-5BA4-AA5F-481664E38073",
+  "sources": [
+    "cadcraft.wxs"
+  ],
+  "icon": "assets/app-icon/cadcraft.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "cadcraft-cli.exe",
+    "cadcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\cadcraft.exe",
+      "",
+      "[#CadcraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\cadcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#CadcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dxf\\OpenWithProgids",
+      "NOVA Cizim.Drawing",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.dwg\\OpenWithProgids",
+      "NOVA Cizim.Drawing",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Cizim.Drawing\\shell\\open\\command",
+      "",
+      "\"[#CadcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Samet Sahin\\NOVA Cizim",
+      "DesktopShortcut",
+      "1"
+    ]
+  ],
+  "mode": "dualScope"
+}

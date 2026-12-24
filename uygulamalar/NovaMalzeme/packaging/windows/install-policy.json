@@ -1,0 +1,50 @@
+{
+  "id": "materialcraft",
+  "name": "NOVA Malzeme",
+  "upgradeCode": "94A4F3CC-CA42-51DF-A7E1-6CEB575BC1DB",
+  "sources": [
+    "materialcraft.wxs"
+  ],
+  "icon": "assets/app-icon/materialcraft.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "materialcraft-cli.exe",
+    "materialcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Applications\\materialcraft.exe",
+      "FriendlyAppName",
+      "NOVA Malzeme"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\materialcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#MaterialCraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\materialcraft.exe\\SupportedTypes",
+      ".mcraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\materialcraft.exe",
+      "",
+      "[#MaterialCraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Malzeme",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ]
+  ],
+  "mode": "dualScope"
+}

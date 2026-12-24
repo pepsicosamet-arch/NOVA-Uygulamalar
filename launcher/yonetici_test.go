@@ -1,0 +1,105 @@
+package main
+
+import (
+	"archive/zip"
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+func arsiv(t *testing.T, m map[string]string) []byte {
+	var b bytes.Buffer
+	z := zip.NewWriter(&b)
+	for k, v := range m {
+		w, err := z.Create(k)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, _ = w.Write([]byte(v))
+	}
+	_ = z.Close()
+	return b.Bytes()
+}
+
+func bekle(t *testing.T, y *yonetici, id string) string {
+	for range 200 {
+		y.mu.Lock()
+		j := y.isler[id]
+		var h string
+		b := j == nil || j.Bitti
+		if j != nil {
+			h = j.Hata
+		}
+		y.mu.Unlock()
+		if b {
+			return h
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatal("bitmedi")
+	return ""
+}
+
+func TestKurGuncelleKaldir(t *testing.T) {
+	var veri []byte
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(veri) }))
+	defer s.Close()
+	y := yeniYonetici(t.TempDir())
+	y.izin = func(*url.URL) bool { return true }
+	koy := func(surum string, z []byte) {
+		veri = z
+		h := sha256.Sum256(z)
+		y.kat.Uygulamalar = []Uygulama{{ID: "a", Ad: "NOVA A", Exe: "a.exe", Surum: surum, URL: s.URL, SHA256: hex.EncodeToString(h[:])}}
+		if err := y.kur("a"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	koy("1", arsiv(t, map[string]string{"a-1/a.exe": "bir", "a-1/README.md": "x"}))
+	if h := bekle(t, y, "a"); h != "" || y.kurulu("a") != "1" {
+		t.Fatal(h, y.kurulu("a"))
+	}
+	ayar := filepath.Join(y.yer("a"), "AData", "ayar.txt")
+	_ = os.MkdirAll(filepath.Dir(ayar), 0o755)
+	_ = os.WriteFile(ayar, []byte("benim"), 0o644)
+	koy("2", arsiv(t, map[string]string{"a.exe": "iki"})) // sarmalayan klasör yok
+	if h := bekle(t, y, "a"); h != "" || y.kurulu("a") != "2" {
+		t.Fatal(h)
+	}
+	if b, _ := os.ReadFile(ayar); string(b) != "benim" {
+		t.Fatal("ayarlar güncellemede kayboldu")
+	}
+	// Bozuk dosya eski kurulumu bozmaz.
+	y.kat.Uygulamalar[0].SHA256 = strings.Repeat("0", 64)
+	_ = y.kur("a")
+	if h := bekle(t, y, "a"); !strings.Contains(h, "doğrulanamadı") || y.kurulu("a") != "2" {
+		t.Fatal(h)
+	}
+	if err := y.kaldir("a"); err != nil || y.kurulu("a") != "" {
+		t.Fatal(err)
+	}
+	koy("3", arsiv(t, map[string]string{"a.exe": "x", "../kacak.txt": "x"}))
+	if h := bekle(t, y, "a"); h == "" {
+		t.Fatal("klasör dışına çıkan arşiv kabul edildi")
+	}
+}
+
+func TestKatalogVeAdres(t *testing.T) {
+	y := yeniYonetici(t.TempDir())
+	if len(y.kat.Uygulamalar) != 18 || !gecerli(y.kat) {
+		t.Fatal("gömülü katalog hatalı")
+	}
+	for a, w := range map[string]bool{"https://github.com/x": true, "https://objects.githubusercontent.com/x": true, "http://github.com/x": false, "https://github.com.kotu.example/x": false} {
+		u, _ := url.Parse(a)
+		if githubMu(u) != w {
+			t.Fatal(a)
+		}
+	}
+}

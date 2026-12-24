@@ -1,0 +1,28 @@
+[package]
+name = "stencilcraft-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Cut production layout: machine mats, nesting, cut jobs (order, overcut, test cut, weeding) and Print Then Cut sheets"
+
+[dependencies]
+kurbo = { workspace = true }
+serde = { workspace = true }
+toml = { version = "1", default-features = false, features = ["std", "serde", "parse"] }
+thiserror = { workspace = true }
+stencilcraft-doc = { workspace = true }
+stencilcraft-geom = { workspace = true }
+stencilcraft-kerf = { workspace = true }
+stencilcraft-raster = { workspace = true }
+craft-file-import = { workspace = true }
+craft-nest = { workspace = true }
+craft-raster-codecs = { workspace = true }
+tiny-skia = "0.12"
+vectorcraft-geom = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

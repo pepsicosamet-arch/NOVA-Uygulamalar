@@ -1,0 +1,26 @@
+NOVA
+Copyright (c) 2026 Samet Şahin (@xsametsahinx).
+
+launcher/ klasörü NOVA için sıfırdan yazılmıştır.
+uygulamalar/ altındaki programlar aşağıdaki açık kaynak projelerin değiştirilmiş sürümleridir.
+NOVA, ArtCraft Team ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
+Her uygulamanın tam bildirimi kendi klasöründeki NOTICE dosyasındadır.
+
+- NovaAnimasyon: https://github.com/storytold/anicraft, commit b7c4984d8405c4acc3a69d625372a918288a9334
+- NovaArayuz: https://github.com/storytold/figcraft, commit ee4ddeba452d1325578c4a249b31f4c650211bf6
+- NovaAtolye: https://github.com/storytold/craft-anything, commit 8954c594e4928de394e556493def6af80a2b26cb
+- NovaCizim: https://github.com/storytold/cadcraft, commit a585e52b68b53e0d87f974e223ddb183098e3bc2
+- NovaDoku: https://github.com/storytold/texturecraft, commit a05b554834badcc130d277a89924712728eb3d25
+- NovaEfekt: https://github.com/storytold/effectcraft, commit bc3b074ad97f1b29e3e78c42e75925c674967373
+- NovaFilm: https://github.com/storytold/filmcraft, commit 532d99e11950ecd275bdb26a4b2d0d2b38f31031
+- NovaFoto: https://github.com/storytold/photocraft, commit b3fd0159ec85a9dc1cbbfdfb5defc8f9afe5d19c
+- NovaIsik: https://github.com/storytold/lightcraft, commit 9c9306e988983a3a81f00a13e4bb09446cba50ac
+- NovaKesim: https://github.com/storytold/stencilcraft, commit 11e40181ab2faeaa18e273d09d1e03c352664a2e
+- NovaMalzeme: https://github.com/storytold/materialcraft, commit 0fdb194ed159209a980e29fe563b34874ba871f3
+- NovaMiksaj: https://github.com/storytold/soundcraft, commit a9647283f430ebe82ec389051321a3189504295a
+- NovaPDF: https://github.com/storytold/pdfcraft, commit 943718ea9854d217da9db7305a96087397a5ea7c
+- NovaSunum: https://github.com/storytold/deckcraft, commit 553cbd8289f469733ff64d80eb17e0f3e1797b9f
+- NovaTablo: https://github.com/storytold/gridcraft, commit 5db2b4fa1311858a53dbf1f4ce7a38d58231bd75
+- NovaTasarim: https://github.com/storytold/designcraft, commit a7940377615947c2aa8a033631f581bd02d44308
+- NovaVektor: https://github.com/storytold/vectorcraft, commit 76ef53045e12d3967b8badbc162b13b01ff39437
+- NovaYazi: https://github.com/storytold/wordcraft, commit 5a4c45e79aec9757a0277d5dbe83c666704820df

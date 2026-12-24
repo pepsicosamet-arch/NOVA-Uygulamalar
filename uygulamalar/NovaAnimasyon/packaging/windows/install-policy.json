@@ -1,0 +1,95 @@
+{
+  "id": "anicraft",
+  "name": "NOVA Animasyon",
+  "upgradeCode": "D4C0DD85-60C3-541A-827E-3DEA2CF11083",
+  "sources": [
+    "anicraft.wxs"
+  ],
+  "icon": "assets/app-icon/anicraft.ico",
+  "localization": [
+    "anicraft.en-us.wxl"
+  ],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "anicraft-cli.exe",
+    "anicraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Anicraft.Import\\shell\\open\\command",
+      "",
+      "\"[#AnicraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.fla\\OpenWithProgids",
+      "Anicraft.Import",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xfl\\OpenWithProgids",
+      "Anicraft.Import",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.lottie\\OpenWithProgids",
+      "Anicraft.Import",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe",
+      "FriendlyAppName",
+      "NOVA Animasyon"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe\\shell\\open\\command",
+      "",
+      "\"[#AnicraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe\\SupportedTypes",
+      ".anicraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe\\SupportedTypes",
+      ".fla",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe\\SupportedTypes",
+      ".xfl",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\anicraft.exe\\SupportedTypes",
+      ".lottie",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\anicraft.exe",
+      "",
+      "[#AnicraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Animasyon",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ]
+  ],
+  "mode": "dualScope"
+}

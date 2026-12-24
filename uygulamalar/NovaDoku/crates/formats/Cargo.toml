@@ -1,0 +1,45 @@
+[package]
+name = "texturecraft-formats"
+description = "TextureCraft file formats: mesh import (glTF, FBX, COLLADA, USD, OBJ, PLY, STL), glTF/USD/OBJ mesh export, texture export presets, the .tcraft project file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# `cms`: ICC v2 serialization (craft-libs#1735); app colour policy stays local.
+craft = { workspace = true, features = ["cms", "image-codecs", "materialx", "mcmat", "psd", "tcraft", "usd", "zip"] }
+craft-mesh = { workspace = true }
+texturecraft-core = { workspace = true }
+texturecraft-texel = { workspace = true }
+texturecraft-geom = { workspace = true }
+texturecraft-compose = { workspace = true }
+image = { workspace = true }
+png = "0.18"
+bytemuck = { workspace = true, features = ["extern_crate_alloc"] }
+flate2 = { workspace = true }
+half = { workspace = true }
+icu_normalizer = { workspace = true }
+zip = { workspace = true }
+exr = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rayon = { workspace = true }
+base64 = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cap-std = { workspace = true }
+sysinfo = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+cap-primitives = "4"
+winx = "0.36"
+
+[dev-dependencies]
+gltf = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+tempfile = "3"

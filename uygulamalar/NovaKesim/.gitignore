@@ -1,0 +1,8 @@
+/target
+/dist
+Cargo.lock.bak
+/corpora
+.planning/
+/release
+/debug
+/.codegraph/

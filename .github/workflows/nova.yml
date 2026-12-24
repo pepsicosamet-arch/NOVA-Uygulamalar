@@ -1,0 +1,130 @@
+name: NOVA Windows paketleri
+
+# Actions > NOVA Windows paketleri > "Run workflow" ile 18 uygulamayı ve launcher'ı derler,
+# hepsini tek bir sürüm (Release) altında yayınlar.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-paket
+  cancel-in-progress: false
+
+jobs:
+  uygulama:
+    name: ${{ matrix.u.klasor }}
+    runs-on: windows-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        u:
+          - { klasor: NovaFoto, exe: photocraft, on: PHOTOCRAFT }
+          - { klasor: NovaIsik, exe: lightcraft, on: LIGHTCRAFT }
+          - { klasor: NovaVektor, exe: vectorcraft, on: VECTORCRAFT }
+          - { klasor: NovaFilm, exe: filmcraft, on: FILMCRAFT }
+          - { klasor: NovaEfekt, exe: effectcraft, on: EFFECTCRAFT }
+          - { klasor: NovaTasarim, exe: designcraft, on: DESIGNCRAFT }
+          - { klasor: NovaPDF, exe: pdfcraft, on: PDFCRAFT }
+          - { klasor: NovaYazi, exe: wordcraft, on: WORDCRAFT }
+          - { klasor: NovaTablo, exe: gridcraft, on: GRIDCRAFT }
+          - { klasor: NovaSunum, exe: deckcraft, on: DECKCRAFT }
+          - { klasor: NovaMiksaj, exe: soundcraft, on: SOUNDCRAFT }
+          - { klasor: NovaAnimasyon, exe: anicraft, on: ANICRAFT }
+          - { klasor: NovaArayuz, exe: figcraft, on: FIGCRAFT }
+          - { klasor: NovaCizim, exe: cadcraft, on: CADCRAFT }
+          - { klasor: NovaDoku, exe: texturecraft, on: TEXTURECRAFT }
+          - { klasor: NovaMalzeme, exe: materialcraft, on: MATERIALCRAFT }
+          - { klasor: NovaKesim, exe: stencilcraft, on: STENCILCRAFT }
+          - { klasor: NovaAtolye, exe: craft-anything, on: CRAFT_ANYTHING }
+    defaults:
+      run:
+        working-directory: uygulamalar/${{ matrix.u.klasor }}
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      ${{ matrix.u.on }}_BUILD_SHA: ${{ github.sha }}
+    steps:
+      - name: Uzun dosya yolları
+        run: git config --system core.longpaths true
+        working-directory: .
+        shell: bash
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: uygulamalar/${{ matrix.u.klasor }}
+          persist-credentials: false
+      - name: Çeviri kataloğu sürümü
+        id: i18n
+        shell: bash
+        run: if [ -f craft-i18n.rev ]; then echo "rev=$(tr -d '[:space:]' < craft-i18n.rev)" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.i18n.outputs.rev != ''
+        uses: actions/checkout@v4
+        with:
+          repository: storytold/craft-i18n
+          ref: ${{ steps.i18n.outputs.rev }}
+          path: craft-i18n
+          persist-credentials: false
+      - if: steps.i18n.outputs.rev != ''
+        shell: bash
+        run: echo "CRAFT_I18N_DIR=${{ github.workspace }}/craft-i18n" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: WiX kur
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          wix extension add -g WixToolset.UI.wixext/5.0.2
+          wix extension add -g WixToolset.Util.wixext/5.0.2
+      - name: Derle ve paketle
+        shell: pwsh
+        run: ./packaging/windows/package.ps1 -Arch x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paket-${{ matrix.u.klasor }}
+          path: |
+            uygulamalar/${{ matrix.u.klasor }}/dist/release/*.msi
+            uygulamalar/${{ matrix.u.klasor }}/dist/release/*-portable.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
+
+  yayinla:
+    name: Launcher ve yayın
+    needs: uygulama
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ETIKET: paket-${{ github.run_number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            launcher
+            araclar
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paket-*
+          path: cikti
+          merge-multiple: true
+      - name: Launcher
+        run: |
+          mkdir -p cikti
+          cd launcher
+          go vet ./... && go test ./...
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags '-s -w -H windowsgui' -o ../cikti/NOVA-Launcher.exe .
+      - name: Katalog
+        run: python3 araclar/katalog.py cikti "$ETIKET"
+      - name: Yayın
+        run: |
+          gh release create "$ETIKET" cikti/* --target "$GITHUB_SHA" --latest --title "NOVA paketi ${{ github.run_number }}" \
+            --notes "NOVA-Launcher.exe dosyasını indirip aç, istediğin uygulamayı oradan kur. Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir."

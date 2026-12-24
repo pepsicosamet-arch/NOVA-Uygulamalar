@@ -1,0 +1,35 @@
+[package]
+name = "stencilcraft-machine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "StencilCraft geometry adapter and browser diagnostics for craft-machine"
+
+[dependencies]
+craft-machine = { workspace = true }
+stencilcraft-geom = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { version = "0.2", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+web-sys = { version = "0.3", optional = true, features = [
+    "Window", "Document", "Element", "HtmlSelectElement", "HtmlButtonElement", "EventTarget",
+] }
+
+[features]
+default = []
+bluetooth = ["craft-machine/bluetooth"]
+serial = ["craft-machine/serial"]
+usb = ["craft-machine/usb"]
+# Browser transports also need --cfg=web_sys_unstable_apis.
+webusb = ["craft-machine/webusb"]
+web-bluetooth = ["craft-machine/web-bluetooth", "dep:wasm-bindgen-futures", "dep:wasm-bindgen", "dep:web-sys"]
+
+[[bin]]
+name = "cutter-check"
+path = "src/cutter_check.rs"
+required-features = ["webusb", "web-bluetooth"]
+
+[lints]
+workspace = true

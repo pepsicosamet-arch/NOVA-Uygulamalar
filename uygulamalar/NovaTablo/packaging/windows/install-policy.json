@@ -1,0 +1,150 @@
+{
+  "id": "gridcraft",
+  "name": "NOVA Tablo",
+  "upgradeCode": "77775A12-8800-5B90-8836-FCAA97D99C67",
+  "sources": [
+    "gridcraft.wxs"
+  ],
+  "icon": "assets/app-icon/gridcraft.ico",
+  "localization": [],
+  "extensions": [],
+  "payloads": [
+    "gridcraft-cli.exe",
+    "gridcraft.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\gridcraft.exe",
+      "",
+      "[#GridcraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.Workbook",
+      "",
+      "NOVA Tablo Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.Workbook\\DefaultIcon",
+      "",
+      "\"[#GridcraftExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.Workbook\\shell\\open\\command",
+      "",
+      "\"[#GridcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.TextData",
+      "",
+      "NOVA Tablo Text Data"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.TextData\\DefaultIcon",
+      "",
+      "\"[#GridcraftExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\NOVA Tablo.TextData\\shell\\open\\command",
+      "",
+      "\"[#GridcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsx\\OpenWithProgids",
+      "NOVA Tablo.Workbook",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsm\\OpenWithProgids",
+      "NOVA Tablo.Workbook",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.xlsb\\OpenWithProgids",
+      "NOVA Tablo.Workbook",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ods\\OpenWithProgids",
+      "NOVA Tablo.Workbook",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.csv\\OpenWithProgids",
+      "NOVA Tablo.TextData",
+      "NOVA Tablo.TextData"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.tsv\\OpenWithProgids",
+      "NOVA Tablo.TextData",
+      "NOVA Tablo.TextData"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities",
+      "ApplicationName",
+      "NOVA Tablo"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities",
+      "ApplicationDescription",
+      "Open-source spreadsheet for .xlsx, CSV and TSV files"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities\\FileAssociations",
+      ".xlsx",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities\\FileAssociations",
+      ".xlsm",
+      "NOVA Tablo.Workbook"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities\\FileAssociations",
+      ".csv",
+      "NOVA Tablo.TextData"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Capabilities\\FileAssociations",
+      ".tsv",
+      "NOVA Tablo.TextData"
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "NOVA Tablo",
+      "Software\\NOVA Tablo\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Installer",
+      "DesktopShortcut",
+      "[DESKTOPSHORTCUT]"
+    ],
+    [
+      "-1",
+      "Software\\NOVA Tablo\\Installer",
+      "DesktopShortcutComponent",
+      "#1"
+    ]
+  ],
+  "mode": "dualScope"
+}

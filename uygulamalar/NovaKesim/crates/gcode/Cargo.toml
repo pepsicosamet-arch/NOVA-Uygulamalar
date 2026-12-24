@@ -1,0 +1,20 @@
+[package]
+name = "stencilcraft-gcode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Per-operation G-code export policy and preview for StencilCraft documents"
+
+[dependencies]
+craft-gcode = { workspace = true }
+kurbo = { workspace = true }
+thiserror = { workspace = true }
+stencilcraft-dispatch = { workspace = true }
+stencilcraft-doc = { workspace = true }
+stencilcraft-geom = { workspace = true }
+stencilcraft-raster = { workspace = true }
+stencilcraft-scan = { workspace = true }
+
+[lints]
+workspace = true

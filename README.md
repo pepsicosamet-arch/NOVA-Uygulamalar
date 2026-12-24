@@ -1,0 +1,49 @@
+<p align="center"><img src="launcher/web/nova.png" width="120" alt="NOVA"></p>
+
+# NOVA
+
+18 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
+
+## İndir
+
+[Son sürüm sayfasından](../../releases/latest) **NOVA-Launcher.exe** dosyasını indir ve aç. İstediğin uygulamayı oradan kurar, günceller, açar ve kaldırırsın.
+Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir.
+
+## Uygulamalar
+
+| | Uygulama | Ne yapar |
+|---|---|---|
+| <img src="launcher/web/simge/foto.png" width="36"> | [NOVA Foto](uygulamalar/NovaFoto) | Fotoğraf düzenleme, katman ve maske |
+| <img src="launcher/web/simge/isik.png" width="36"> | [NOVA Işık](uygulamalar/NovaIsik) | Fotoğraf arşivi ve RAW işleme |
+| <img src="launcher/web/simge/vektor.png" width="36"> | [NOVA Vektör](uygulamalar/NovaVektor) | Logo ve vektör çizim |
+| <img src="launcher/web/simge/film.png" width="36"> | [NOVA Film](uygulamalar/NovaFilm) | Video kurgu, renk ve ses |
+| <img src="launcher/web/simge/efekt.png" width="36"> | [NOVA Efekt](uygulamalar/NovaEfekt) | Hareketli grafik ve efekt |
+| <img src="launcher/web/simge/tasarim.png" width="36"> | [NOVA Tasarım](uygulamalar/NovaTasarim) | Dergi, afiş ve kitap düzeni |
+| <img src="launcher/web/simge/pdf.png" width="36"> | [NOVA PDF](uygulamalar/NovaPDF) | PDF okuma, birleştirme ve imza |
+| <img src="launcher/web/simge/yazi.png" width="36"> | [NOVA Yazı](uygulamalar/NovaYazi) | Belge yazma |
+| <img src="launcher/web/simge/tablo.png" width="36"> | [NOVA Tablo](uygulamalar/NovaTablo) | Hesap tablosu, formül ve grafik |
+| <img src="launcher/web/simge/sunum.png" width="36"> | [NOVA Sunum](uygulamalar/NovaSunum) | Slayt hazırlama ve sunum |
+| <img src="launcher/web/simge/miksaj.png" width="36"> | [NOVA Miksaj](uygulamalar/NovaMiksaj) | Ses kaydı, kurgu ve miksaj |
+| <img src="launcher/web/simge/animasyon.png" width="36"> | [NOVA Animasyon](uygulamalar/NovaAnimasyon) | 2B vektör animasyon |
+| <img src="launcher/web/simge/arayuz.png" width="36"> | [NOVA Arayüz](uygulamalar/NovaArayuz) | Uygulama ekranı tasarımı |
+| <img src="launcher/web/simge/cizim.png" width="36"> | [NOVA Çizim](uygulamalar/NovaCizim) | Teknik çizim (CAD) |
+| <img src="launcher/web/simge/doku.png" width="36"> | [NOVA Doku](uygulamalar/NovaDoku) | 3B modellere doku boyama |
+| <img src="launcher/web/simge/malzeme.png" width="36"> | [NOVA Malzeme](uygulamalar/NovaMalzeme) | Düğüm tabanlı malzeme üretimi |
+| <img src="launcher/web/simge/kesim.png" width="36"> | [NOVA Kesim](uygulamalar/NovaKesim) | Lazer, vinil ve bıçak kesimi |
+| <img src="launcher/web/simge/atolye.png" width="36"> | [NOVA Atölye](uygulamalar/NovaAtolye) | Yazılım inceleme ve geliştirme |
+
+## Klasörler
+
+- `launcher/`: NOVA Launcher (Go, dış bağımlılığı yok)
+- `uygulamalar/`: her uygulamanın kaynak kodu (Rust)
+- `araclar/`: yayın sırasında uygulama listesini üreten betik
+
+## Yeni sürüm çıkarma
+
+**Actions** sekmesinde **NOVA Windows paketleri** iş akışını seçip **Run workflow** düğmesine bas. Paketler ve launcher yeni bir sürüm olarak yayınlanır.
+
+## Lisans
+
+MIT veya Apache-2.0. Uygulamalar, ArtCraft ekibinin açık kaynak projeleri temel alınarak geliştirilmiştir; NOVA o ekiple bağlantılı değildir. Ayrıntılar: [NOTICE](NOTICE).
+
+Geliştirici: **Samet Şahin** ([@xsametsahinx](https://www.instagram.com/xsametsahinx))

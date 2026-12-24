@@ -1,0 +1,39 @@
+//! StencilCraft's boundary with the shared cutter drivers.
+
+pub use craft_machine::*;
+
+/// Convert flattened document geometry into millimetre paths for the driver.
+pub fn paths_from_polylines(polylines: &[stencilcraft_geom::Polyline]) -> Vec<Vec<(f64, f64)>> {
+    craft_machine::paths_from_polylines(
+        polylines.iter().map(|pl| (pl.points.as_slice(), pl.closed)),
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use stencilcraft_geom::Point;
+
+    #[test]
+    fn linux_access_script_uses_the_driver_catalog() {
+        // The shell script runs from a checkout without Cargo or a built app.
+        assert!(
+            include_str!("../machines.toml")
+                .lines()
+                .eq(BUILTIN_MACHINES_TOML.lines()),
+            "refresh machines.toml from the pinned craft-machine catalog"
+        );
+    }
+
+    #[test]
+    fn paths_close_closed_polylines() {
+        let pl = Vec::from([stencilcraft_geom::Polyline {
+            points: Vec::from([Point::new(0.0, 0.0), Point::new(5.0, 0.0)]),
+            closed: true,
+        }]);
+        assert_eq!(
+            paths_from_polylines(&pl),
+            vec![vec![(0.0, 0.0), (5.0, 0.0), (0.0, 0.0)]]
+        );
+    }
+}

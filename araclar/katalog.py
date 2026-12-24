@@ -14,6 +14,8 @@ for u in kat["uygulamalar"]:
         print("::warning::paket yok:", u["ad"])
         continue
     u["surum"] = re.match(re.escape(kok) + r"-(.+)-windows-x64-portable\.zip", z.name)[1]
+    if u["surum"].count(".") == 2 and etiket.startswith("paket-"):
+        u["surum"] += "." + etiket.removeprefix("paket-")  # aynı sürümün yeni paketi de güncelleme sayılsın
     u["boyut"] = z.stat().st_size
     u["url"] = f"https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/{etiket}/{z.name}"
     with z.open("rb") as f:

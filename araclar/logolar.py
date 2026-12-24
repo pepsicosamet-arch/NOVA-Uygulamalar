@@ -1,36 +1,52 @@
 """NOVA uygulama logolarını üretir ve bütün simge dosyalarına (svg, png, ico, icns) yazar.
 Gerekenler: rsvg-convert, Pillow. Kullanım (proje kökünde): python3 araclar/logolar.py"""
-import io, json, subprocess
+import io, json, math, subprocess
 from pathlib import Path
 from PIL import Image
 
-M, S, K = "#fff3ea", "#ffe14d", "#1d090e"
-# id: (üst renk, alt renk, çizim). Tuval 256x256.
+# Kurumsal sistem: koyu-orta tek renk zemin, beyaz geometrik işaret, tek yarı saydam düzlem.
+# Kurallar: işaret 52-204 arasında, köşe yarıçapı 10, boşluk 12, en çok üç ton.
+W = 'fill="url(#w)"'
+def o(x): return f'{W} opacity="{x}"'
+def iris():
+    # altı kanatlı diyafram: daire, altıgen açıklık ve kanat çizgileri
+    v = [(128 + 30 * math.cos(math.radians(60 * i)), 128 + 30 * math.sin(math.radians(60 * i))) for i in range(6)]
+    cizgi = ""
+    for i in range(6):
+        (x, y), (u, w) = v[i], v[(i + 1) % 6]
+        cizgi += f"M{x:.1f} {y:.1f}L{x + (u - x) * 3.4:.1f} {y + (w - y) * 3.4:.1f}"
+    d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in v) + "z"
+    return (f'<mask id="m"><rect width="256" height="256" fill="#fff"/><path d="{d}"/><path d="{cizgi}" stroke="#000" stroke-width="9"/></mask>'
+            f'<circle cx="128" cy="128" r="78" {W} mask="url(#m)"/>')
+# id: (açık renk, koyu renk, işaret)
 L = {
-"foto": ("#ff7a45", "#d42f1c", f'<circle cx="128" cy="128" r="74" fill="{M}"/><g fill="#d42f1c">' + "".join(f'<path d="M128 128L128 54A74 74 0 0 1 180 75Z" transform="rotate({a} 128 128)" opacity="{.95 if i%2 else .55}"/>' for i, a in enumerate(range(0, 360, 60))) + f'</g><circle cx="128" cy="128" r="25" fill="{S}"/>'),
-"isik": ("#ffc02e", "#f07c00", f'<path d="M40 166a88 88 0 0 1 176 0z" fill="{M}"/><path d="M128 78a88 88 0 0 1 88 88h-88z" fill="{K}"/><rect x="40" y="182" width="176" height="16" rx="8" fill="{M}"/><path d="M128 30v26M54 62l16 18M202 62l-16 18" stroke="{K}" stroke-width="13" stroke-linecap="round"/>'),
-"vektor": ("#19b8a6", "#086a72", f'<path d="M58 194C58 90 198 166 198 62" fill="none" stroke="{M}" stroke-width="20" stroke-linecap="round"/><path d="M58 194V104M198 62v90" stroke="{S}" stroke-width="7"/><circle cx="58" cy="98" r="14" fill="{S}"/><circle cx="198" cy="158" r="14" fill="{S}"/><rect x="38" y="174" width="40" height="40" rx="7" fill="{K}"/><rect x="178" y="42" width="40" height="40" rx="7" fill="{K}"/>'),
-"film": ("#7a5cff", "#3a1fb0", f'<rect x="38" y="66" width="104" height="36" rx="11" fill="{M}"/><rect x="72" y="112" width="146" height="36" rx="11" fill="{S}"/><rect x="38" y="158" width="122" height="36" rx="11" fill="{M}" opacity=".6"/><path d="M112 50v158" stroke="{K}" stroke-width="10" stroke-linecap="round"/><path d="M90 34h44l-22 30z" fill="{K}"/>'),
-"efekt": ("#f04aa8", "#8b1470", f'<circle cx="82" cy="174" r="30" fill="{M}" opacity=".35"/><circle cx="112" cy="144" r="38" fill="{M}" opacity=".6"/><circle cx="154" cy="102" r="52" fill="{M}"/><path d="M154 66l10 26 26 10-26 10-10 26-10-26-26-10 26-10z" fill="#8b1470"/>'),
-"tasarim": ("#a7cf2c", "#4b7d0b", f'<path d="M128 66C104 50 72 48 42 54V190c30-6 62-4 86 12z" fill="{M}"/><path d="M128 66c24-16 56-18 86-12V190c-30-6-62-4-86 12z" fill="{K}"/><path d="M62 86q24-2 46 7M62 112q24-2 46 7M62 138q24-2 46 7" stroke="#4b7d0b" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="171" cy="116" r="24" fill="{S}"/>'),
-"pdf": ("#e5304b", "#850c2c", f'<path d="M66 40h84l46 46v114a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16z" fill="{M}"/><path d="M150 40l46 46h-34a12 12 0 0 1-12-12z" fill="{S}"/><path d="M76 170c18-46 34-44 26-10-5 22 14 18 24-4 5 22 18 20 44 2" fill="none" stroke="#850c2c" stroke-width="12" stroke-linecap="round"/><path d="M76 98h50" stroke="#850c2c" stroke-width="12" stroke-linecap="round"/>'),
-"yazi": ("#3f7bf2", "#173a9e", f'<path d="M44 72h112M44 110h84M44 148h56" stroke="{M}" stroke-width="18" stroke-linecap="round"/><path d="M204 62l22 22-84 92-38 16 14-40z" fill="{S}"/><path d="M104 192l14-40 24 24z" fill="{K}"/>'),
-"tablo": ("#22b46a", "#0a5c3a", "".join(f'<rect x="{42+60*x}" y="{50+54*y}" width="52" height="46" rx="10" fill="{S if (x,y)==(1,1) else M}" opacity="{1 if (x,y)==(1,1) or y==0 or x==0 else .5}"/>' for y in range(3) for x in range(3)) + f'<path d="M150 150l58 24-25 9-9 25z" fill="{K}"/>'),
-"sunum": ("#ff9a3c", "#c94a06", f'<rect x="36" y="54" width="184" height="116" rx="16" fill="{M}"/><path d="M128 170v24M88 212l40-20 40 20" stroke="{M}" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M66 142v-22M98 142v-40M130 142v-28" stroke="#c94a06" stroke-width="17" stroke-linecap="round"/><circle cx="182" cy="100" r="22" fill="{S}"/><path d="M182 100V78a22 22 0 0 1 22 22z" fill="{K}"/>'),
-"miksaj": ("#17b5d8", "#0a5479", f'<path d="M74 48v160M128 48v160M182 48v160" stroke="{M}" stroke-width="12" stroke-linecap="round" opacity=".45"/><rect x="48" y="126" width="52" height="34" rx="12" fill="{M}"/><rect x="102" y="74" width="52" height="34" rx="12" fill="{S}"/><rect x="156" y="150" width="52" height="34" rx="12" fill="{M}"/>'),
-"animasyon": ("#ffb300", "#c45a00", f'<path d="M34 196Q70 60 106 196Q134 104 162 196" fill="none" stroke="{K}" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round"/><ellipse cx="190" cy="152" rx="34" ry="40" fill="{M}"/><ellipse cx="70" cy="110" rx="26" ry="28" fill="{M}" opacity=".55"/><path d="M34 214h188" stroke="{K}" stroke-width="12" stroke-linecap="round"/>'),
-"arayuz": ("#ff5f7e", "#a8164e", f'<rect x="72" y="32" width="112" height="192" rx="24" fill="{M}"/><rect x="88" y="54" width="80" height="50" rx="11" fill="#a8164e"/><rect x="88" y="114" width="36" height="36" rx="10" fill="{S}"/><rect x="132" y="114" width="36" height="36" rx="10" fill="#ff5f7e"/><rect x="88" y="164" width="80" height="26" rx="13" fill="{K}"/>'),
-"cizim": ("#3c8ce8", "#123f86", f'<path d="M40 206V64L182 206z" fill="{M}"/><path d="M72 174v-40l40 40z" fill="#123f86"/><path d="M96 44a122 122 0 0 1 120 122" fill="none" stroke="{S}" stroke-width="13" stroke-linecap="round"/><circle cx="96" cy="44" r="12" fill="{S}"/><circle cx="216" cy="166" r="12" fill="{S}"/>'),
-"doku": ("#b25be0", "#551a8b", f'<path d="M128 40l80 44-80 44-80-44z" fill="{S}"/><path d="M48 84l80 44v90l-80-44z" fill="{M}"/><path d="M208 84l-80 44v90l80-44z" fill="{K}"/><g fill="#551a8b"><circle cx="74" cy="124" r="10"/><circle cx="102" cy="140" r="10"/><circle cx="74" cy="158" r="10"/><circle cx="102" cy="174" r="10"/></g>'),
-"malzeme": ("#8d7a68", "#40312a", f'<circle cx="128" cy="128" r="80" fill="{M}"/><path d="M128 48a80 80 0 0 1 0 160c40-40 40-120 0-160z" fill="{K}" opacity=".85"/><ellipse cx="98" cy="94" rx="22" ry="15" fill="#fff" transform="rotate(-38 98 94)"/><path d="M50 146c30-22 54 22 88 2s44-24 68-6" stroke="#ff5a36" stroke-width="14" fill="none" stroke-linecap="round"/>'),
-"kesim": ("#f0503c", "#8e1616", f'<path d="M128 34v58" stroke="{S}" stroke-width="15" stroke-linecap="round"/><path d="M98 30h60l-16 34h-28z" fill="{K}"/><circle cx="128" cy="154" r="56" fill="none" stroke="{M}" stroke-width="16" stroke-dasharray="30 14"/><circle cx="128" cy="98" r="15" fill="{S}"/><circle cx="128" cy="154" r="20" fill="{M}"/>'),
-"atolye": ("#5667ea", "#232b8c", f'<path d="M86 74L36 128l50 54M170 74l50 54-50 54" fill="none" stroke="{M}" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 84l13 31 31 13-31 13-13 31-13-31-31-13 31-13z" fill="{S}"/>'),
+"foto": ("#f2643d", "#b32a1a", iris()),
+"isik": ("#f3a01f", "#b85b06", f'<path d="M56 138a72 72 0 0 1 144 0z" {W}/><rect x="56" y="150" width="144" height="18" rx="9" {o(.68)}/><rect x="80" y="180" width="96" height="18" rx="9" {o(.4)}/>'),
+"vektor": ("#12a594", "#075a5c", f'<path d="M128 48L176 128 154 178H102L80 128z" {W}/><path d="M128 48v72" stroke="#075a5c" stroke-width="10"/><circle cx="128" cy="128" r="14" fill="#075a5c"/><rect x="98" y="190" width="60" height="18" rx="6" {o(.6)}/>'),
+"film": ("#6a5ae8", "#33249b", f'<rect x="54" y="58" width="30" height="140" rx="10" {o(.55)}/><path d="M100 70a12 12 0 0 1 18-10.400l86 58a12 12 0 0 1 0 20.800l-86 58a12 12 0 0 1-18-10.400z" {W}/>'),
+"efekt": ("#d6409f", "#7a1763", f'<path d="M92 72l56 56-56 56-40-40a22 22 0 0 1 0-32z" {o(.36)}/><path d="M124 72l56 56-56 56-14-14 42-42-42-42z" {o(.65)}/><path d="M156 72l48 48a11 11 0 0 1 0 16l-48 48-14-14 42-42-42-42z" {W}/>'),
+"tasarim": ("#6fa52a", "#35600f", f'<path d="M54 68l68 18v114l-60-16a11 11 0 0 1-8-10.600z" {W}/><path d="M202 68l-68 18v114l60-16a11 11 0 0 0 8-10.600z" {o(.58)}/>'),
+"pdf": ("#dc3b4d", "#861527", f'<path d="M76 48h64v44a14 14 0 0 0 14 14h42v90a12 12 0 0 1-12 12H76a12 12 0 0 1-12-12V60a12 12 0 0 1 12-12z" {W}/><path d="M152 48l44 46h-38a6 6 0 0 1-6-6z" {o(.55)}/><path d="M88 134h80M88 164h50" stroke="#861527" stroke-width="14" stroke-linecap="round"/>'),
+"yazi": ("#3a76ea", "#17409c", f'<rect x="54" y="62" width="112" height="24" rx="8" {W}/><rect x="54" y="100" width="84" height="24" rx="8" {o(.72)}/><rect x="54" y="138" width="100" height="24" rx="8" {o(.72)}/><rect x="54" y="176" width="56" height="24" rx="8" {o(.45)}/><rect x="182" y="62" width="20" height="138" rx="8" {W}/>'),
+"tablo": ("#1f9d61", "#0b5436", f'<path d="M66 54h124a12 12 0 0 1 12 12v32H54V66a12 12 0 0 1 12-12z" {W}/>' + "".join(f'<path d="{d}" {o(v)}/>' for d, v in (("M54 110h42v40H54z", .8), ("M108 110h94v40h-94z", .45), ("M54 162h42v40H66a12 12 0 0 1-12-12z", .8), ("M108 162h94v28a12 12 0 0 1-12 12h-82z", .45)))),
+"sunum": ("#e8782a", "#9a3e08", f'<rect x="60" y="138" width="38" height="62" rx="9" {o(.45)}/><rect x="109" y="98" width="38" height="102" rx="9" {o(.7)}/><rect x="158" y="56" width="38" height="144" rx="9" {W}/>'),
+"miksaj": ("#1a9fc0", "#0a5470", "".join(f'<rect x="{52+33*i}" y="{128-h}" width="20" height="{2*h}" rx="10" {o(v)}/>' for i, (h, v) in enumerate(((26, .5), (52, .75), (76, 1), (44, .75), (22, .5))))),
+"animasyon": ("#cf8a10", "#7f4a05", f'<circle cx="82" cy="160" r="30" {o(.36)}/><circle cx="112" cy="128" r="38" {o(.55)}/><circle cx="152" cy="104" r="50" {W}/>'),
+"arayuz": ("#e0486c", "#8a1740", f'<path d="M64 54h118a10 10 0 0 1 10 10v44l-94-14 14 94H64a10 10 0 0 1-10-10V64a10 10 0 0 1 10-10z" {o(.55)}/><path d="M116 112l90 34-38 16-16 38z" {W} stroke="#fff" stroke-width="10" stroke-linejoin="round"/>'),
+"cizim": ("#3587d6", "#134a86", f'<path d="M54 196V66a10 10 0 0 1 17-7l126 126a10 10 0 0 1-7 17H64a10 10 0 0 1-10-6zM88 126v42h42z" fill-rule="evenodd" {W}/><path d="M128 54a76 76 0 0 1 74 74h-22a54 54 0 0 0-52-52z" {o(.55)}/>'),
+"doku": ("#9355cf", "#4c2183", f'<path d="M128 46l72 41-72 41-72-41z" {W}/><path d="M52 98l70 40v72l-64-37a12 12 0 0 1-6-10z" {o(.72)}/><path d="M204 98l-70 40v72l64-37a12 12 0 0 0 6-10z" {o(.42)}/>'),
+"malzeme": ("#7c7f8c", "#3a3c47", f'<path d="M128 50a78 78 0 0 1 72 48H56a78 78 0 0 1 72-48z" {W}/><path d="M51.6 110h152.800a78 78 0 0 1 0 36H51.600a78 78 0 0 1 0-36z" {o(.7)}/><path d="M56 158h144a78 78 0 0 1-144 0z" {o(.42)}/>'),
+"kesim": ("#d9512c", "#7f2410", f'<path d="M64 54h104L54 168V64a10 10 0 0 1 10-10z" {W}/><path d="M202 88v104a10 10 0 0 1-10 10H88z" {o(.55)}/>'),
+"atolye": ("#5063d8", "#263089", f'<path d="M98 76L48 128l50 52" fill="none" stroke="url(#w)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 76l50 52-50 52" fill="none" stroke="url(#w)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 66l-28 124" stroke="url(#w)" stroke-width="20" stroke-linecap="round" opacity=".55"/>'),
 }
+NOVA = ("#f2643d", "#8f1f1a", f'<path d="M54 64a10 10 0 0 1 10-10h32v148H64a10 10 0 0 1-10-10z" {W}/><path d="M160 54h32a10 10 0 0 1 10 10v128a10 10 0 0 1-10 10h-32z" {W}/><path d="M96 54l64 104v44L96 98z" {o(.55)}/>')
 
 def svg(i):
-    a, b, c = L[i]
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="z" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="{a}"/>'
-            f'<stop offset="1" stop-color="{b}"/></linearGradient></defs><rect x="6" y="6" width="244" height="244" rx="58" fill="url(#z)"/>{c}</svg>\n')
+    a, b, c = NOVA if i == "nova" else L[i]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><defs><linearGradient id="z" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="{a}"/>'
+            f'<stop offset="1" stop-color="{b}"/></linearGradient><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="80" y1="48" x2="170" y2="210"><stop offset="0" stop-color="#fff"/>'
+            f'<stop offset="1" stop-color="#e9e6ee"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="56" fill="url(#z)"/>'
+            f'<rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>{c}</svg>\n')
 
 def png(s, w):
     r = subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(w)], input=s.encode(), capture_output=True, check=True)
@@ -38,6 +54,11 @@ def png(s, w):
 
 def main():
     kok = Path(__file__).resolve().parent.parent
+    n = svg("nova")
+    (kok / "launcher/nova.svg").write_text(n, "utf-8")
+    png(n, 256).save(kok / "launcher/web/nova.png")
+    b = [256, 64, 48, 32, 24, 16]
+    png(n, 256).save(kok / "launcher/nova.ico", sizes=[(x, x) for x in b], append_images=[png(n, x) for x in b[1:]])
     for u in json.loads((kok / "launcher/katalog.json").read_text("utf-8"))["uygulamalar"]:
         s = svg(u["id"]); im = {}
         al = lambda w: im.setdefault(w, png(s, w))

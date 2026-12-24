@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.1.1"
+const surum = "1.2.0"
 
 //go:embed web
 var webFS embed.FS
@@ -114,7 +114,12 @@ func main() {
 		w.Header().Set("Cache-Control", "no-store")
 		mux.ServeHTTP(w, r)
 	})}
-	go func() { _ = y.yenile() }()
+	go func() {
+		for { // yeni sürümler kendiliğinden görünsün
+			_ = y.yenile()
+			time.Sleep(10 * time.Minute)
+		}
+	}()
 	go func() { _ = srv.Serve(l) }()
 
 	adres := "http://" + host + "/#" + anahtar

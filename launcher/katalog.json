@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-24T00:00:00Z",
+ "tarih": "2026-12-24T23:45:20Z",
  "launcher": "1.2.0",
  "uygulamalar": [
   {
@@ -9,10 +9,10 @@
    "tur": "g",
    "aciklama": "Fotoğraf düzenleme, katman ve maske",
    "exe": "photocraft.exe",
-   "surum": "0.20.1",
-   "boyut": 68439690,
-   "url": "https://github.com/pepsicosamet-arch/NovaFoto/releases/download/v0.20.1/photocraft-0.20.1-windows-x64-portable.zip",
-   "sha256": "548d41120b495775c7aaa5995ac773760a667453a441f4260a2e07ec42042eba"
+   "surum": "0.20.1.2",
+   "boyut": 68245032,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/photocraft-0.20.1-windows-x64-portable.zip",
+   "sha256": "8febbd6f3f7e51510d4c1046d7dc124ce44103c7dae9aa0da3bdd4a206fd79a2"
   },
   {
    "id": "isik",
@@ -21,10 +21,10 @@
    "tur": "g",
    "aciklama": "Fotoğraf arşivi ve RAW işleme",
    "exe": "lightcraft.exe",
-   "surum": "0.18.0",
-   "boyut": 120812046,
-   "url": "https://github.com/pepsicosamet-arch/NovaIsik/releases/download/v0.18.0/lightcraft-0.18.0-windows-x64-portable.zip",
-   "sha256": "b5807cbdde85a0e3de1d717c90fb67a9deef5e18d2062b83e6f70575fa334f1a"
+   "surum": "0.18.0.2",
+   "boyut": 120567480,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/lightcraft-0.18.0-windows-x64-portable.zip",
+   "sha256": "eccb7601a2072d96e3126501c98307b1323971f11c4c6f79f28745490fa9d292"
   },
   {
    "id": "vektor",
@@ -33,10 +33,10 @@
    "tur": "g",
    "aciklama": "Logo ve vektör çizim",
    "exe": "vectorcraft.exe",
-   "surum": "0.21.0",
-   "boyut": 86310607,
-   "url": "https://github.com/pepsicosamet-arch/NovaVektor/releases/download/v0.21.0/vectorcraft-0.21.0-windows-x64-portable.zip",
-   "sha256": "e3a02766bc022be5e4e34fc749d893d5c8221c05ec449dcf2ea7b714d9e747df"
+   "surum": "0.21.0.2",
+   "boyut": 85866880,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/vectorcraft-0.21.0-windows-x64-portable.zip",
+   "sha256": "8376daadeb48c7a52fc1da82ef7b726a0d47ecdf5688bc6663051848ff7a9927"
   },
   {
    "id": "film",
@@ -45,10 +45,10 @@
    "tur": "v",
    "aciklama": "Video kurgu, renk ve ses",
    "exe": "filmcraft.exe",
-   "surum": "0.17.0",
-   "boyut": 47647136,
-   "url": "https://github.com/pepsicosamet-arch/NovaFilm/releases/download/v0.17.0/filmcraft-0.17.0-windows-x64-portable.zip",
-   "sha256": "c825f8dca0cb86b4b086071a88a139cc91fa3b29ac59ddaed897ca6cec106e51"
+   "surum": "0.17.0.2",
+   "boyut": 47298952,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/filmcraft-0.17.0-windows-x64-portable.zip",
+   "sha256": "763a06ae7deb799f19e600a9110bdab578b3c3a230bbfebb9dc8747d0eb69964"
   },
   {
    "id": "efekt",
@@ -57,10 +57,10 @@
    "tur": "v",
    "aciklama": "Hareketli grafik ve efekt",
    "exe": "effectcraft.exe",
-   "surum": "0.21.0",
-   "boyut": 81995996,
-   "url": "https://github.com/pepsicosamet-arch/NovaEfekt/releases/download/v0.21.0/effectcraft-0.21.0-windows-x64-portable.zip",
-   "sha256": "97e383e388dbf5de1c57365037c6c7754148381d6b22ae5e8ba1c7bcc97145bd"
+   "surum": "0.21.0.2",
+   "boyut": 82209375,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/effectcraft-0.21.0-windows-x64-portable.zip",
+   "sha256": "fbeacfa370ba0eb2c486cdf7749debf16121c2fb965552b08cf6a54b7e6f3d84"
   },
   {
    "id": "tasarim",
@@ -69,10 +69,10 @@
    "tur": "b",
    "aciklama": "Dergi, afiş ve kitap düzeni",
    "exe": "designcraft.exe",
-   "surum": "0.17.0",
-   "boyut": 63494649,
-   "url": "https://github.com/pepsicosamet-arch/NovaTasarim/releases/download/v0.17.0/designcraft-0.17.0-windows-x64-portable.zip",
-   "sha256": "5fc33841050dda05d074cf1663625edf67fba282e019ce696f72537cdaa12d95"
+   "surum": "0.17.0.2",
+   "boyut": 63169654,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/designcraft-0.17.0-windows-x64-portable.zip",
+   "sha256": "741eeae98bbd661d1486a2dd449f00dd993d16d90c4c71caf164aae161846b93"
   },
   {
    "id": "pdf",
@@ -81,10 +81,10 @@
    "tur": "b",
    "aciklama": "PDF okuma, birleştirme ve imza",
    "exe": "pdfcraft.exe",
-   "surum": "0.18.1",
-   "boyut": 64804937,
-   "url": "https://github.com/pepsicosamet-arch/NovaPDF/releases/download/v0.18.1/pdfcraft-0.18.1-windows-x64-portable.zip",
-   "sha256": "e44eb017d069edf30d388b462af0fafa68de430e61e54bd7c5c789a309f7915d"
+   "surum": "0.18.1.2",
+   "boyut": 64518031,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/pdfcraft-0.18.1-windows-x64-portable.zip",
+   "sha256": "f757fa29fb3f71c9a09763c1f9be509c46915c27a97c37c6d0098d23ad6ad496"
   },
   {
    "id": "yazi",
@@ -93,10 +93,10 @@
    "tur": "b",
    "aciklama": "Belge yazma",
    "exe": "wordcraft.exe",
-   "surum": "0.15.1",
-   "boyut": 55916328,
-   "url": "https://github.com/pepsicosamet-arch/NovaYazi/releases/download/v0.15.1/wordcraft-0.15.1-windows-x64-portable.zip",
-   "sha256": "204871b5856a1ae84706ace79a37c5a7ce29486461af733ffd7e566f70916f3f"
+   "surum": "0.15.1.2",
+   "boyut": 55501871,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/wordcraft-0.15.1-windows-x64-portable.zip",
+   "sha256": "13600ebfa7b37b385fd6e89741db4863feab6119e670939a41eb7236c30fbf8c"
   },
   {
    "id": "tablo",
@@ -105,10 +105,10 @@
    "tur": "b",
    "aciklama": "Hesap tablosu, formül ve grafik",
    "exe": "gridcraft.exe",
-   "surum": "0.20.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.20.0.2",
+   "boyut": 43214281,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/gridcraft-0.20.0-windows-x64-portable.zip",
+   "sha256": "6a25cb3a2cd5c1b64adf36f6e71198b03aea2c4e7160fcdabde15071bfcfe6d8"
   },
   {
    "id": "sunum",
@@ -117,10 +117,10 @@
    "tur": "b",
    "aciklama": "Slayt hazırlama ve sunum",
    "exe": "deckcraft.exe",
-   "surum": "0.20.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.20.0.2",
+   "boyut": 69072890,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/deckcraft-0.20.0-windows-x64-portable.zip",
+   "sha256": "ba2c4bc1a1311e35a8d8810f8d62d2a16c0344f015e7cb1284e5480506dd94b0"
   },
   {
    "id": "miksaj",
@@ -129,10 +129,10 @@
    "tur": "v",
    "aciklama": "Ses kaydı, kurgu ve miksaj",
    "exe": "soundcraft.exe",
-   "surum": "0.21.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.21.0.2",
+   "boyut": 45726325,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/soundcraft-0.21.0-windows-x64-portable.zip",
+   "sha256": "e2e0abb60776bf79133d25bd86e1aaa925fe184fd01c2a4a91dbf5b26b12f1cb"
   },
   {
    "id": "animasyon",
@@ -141,10 +141,10 @@
    "tur": "v",
    "aciklama": "2B vektör animasyon",
    "exe": "anicraft.exe",
-   "surum": "0.4.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.4.0.2",
+   "boyut": 39039649,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/anicraft-0.4.0-windows-x64-portable.zip",
+   "sha256": "2e552ecc55ec68b8067d2a64e96a5ea65dfb6538d0628e01647c3f5528d3dc3a"
   },
   {
    "id": "arayuz",
@@ -153,10 +153,10 @@
    "tur": "g",
    "aciklama": "Uygulama ekranı tasarımı",
    "exe": "figcraft.exe",
-   "surum": "0.21.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.21.0.2",
+   "boyut": 94126897,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/figcraft-0.21.0-windows-x64-portable.zip",
+   "sha256": "f3da85a770dd9872c81ee6be96f544f0e75bbefb97a017bf0854cd508bea7ac2"
   },
   {
    "id": "cizim",
@@ -165,10 +165,10 @@
    "tur": "u",
    "aciklama": "Teknik çizim (CAD)",
    "exe": "cadcraft.exe",
-   "surum": "0.22.1",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.22.1.2",
+   "boyut": 68948738,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/cadcraft-0.22.1-windows-x64-portable.zip",
+   "sha256": "8f56decc579b7fc894ddeacd976085b94ce316bff162c96fa45bd085c2252657"
   },
   {
    "id": "doku",
@@ -177,10 +177,10 @@
    "tur": "u",
    "aciklama": "3B modellere doku boyama",
    "exe": "texturecraft.exe",
-   "surum": "0.7.4",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.7.4.2",
+   "boyut": 79865524,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/texturecraft-0.7.4-windows-x64-portable.zip",
+   "sha256": "a963c771663dde7f88f07abfed028c5e0b2a56980c999715f36301ea2b861a6d"
   },
   {
    "id": "malzeme",
@@ -189,10 +189,10 @@
    "tur": "u",
    "aciklama": "Düğüm tabanlı malzeme üretimi",
    "exe": "materialcraft.exe",
-   "surum": "0.5.1",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.5.1.2",
+   "boyut": 136157411,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/materialcraft-0.5.1-windows-x64-portable.zip",
+   "sha256": "6356d4c5e98ddf743f3fed02f221de72f7ac5cc716e19d20c2826770657ee6e6"
   },
   {
    "id": "kesim",
@@ -202,9 +202,9 @@
    "aciklama": "Lazer, vinil ve bıçak kesimi",
    "exe": "stencilcraft.exe",
    "surum": "0.1.1",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "boyut": 103040300,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-1/stencilcraft-0.1.1-windows-x64-portable.zip",
+   "sha256": "bc326f0f6d252735366413d83de11767a30b4a768fe8634d562ad98ad69c590d"
   },
   {
    "id": "atolye",
@@ -213,10 +213,10 @@
    "tur": "u",
    "aciklama": "Yazılım inceleme ve geliştirme",
    "exe": "craft-anything.exe",
-   "surum": "0.8.0",
-   "boyut": 0,
-   "url": "",
-   "sha256": ""
+   "surum": "0.8.0.2",
+   "boyut": 45324361,
+   "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/craft-anything-0.8.0-windows-x64-portable.zip",
+   "sha256": "df2414d4126c6a8225dfe415c789b12034be46683dd67597e02e8edcf9ed0431"
   }
  ]
 }

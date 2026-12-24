@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -118,5 +119,28 @@ func TestWhatsapp(t *testing.T) {
 	}
 	if _, err := whatsappAdresi(strings.Repeat("ğ", 1001)); err == nil {
 		t.Fatal("uzun mesaj kabul edildi")
+	}
+}
+
+func TestKopanIndirmeSurer(t *testing.T) {
+	z := arsiv(t, map[string]string{"a.exe": strings.Repeat("nova", 5000)})
+	n := 0
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if n++; n == 1 { // yarısında kopar
+			w.Header().Set("Content-Length", strconv.Itoa(len(z)))
+			_, _ = w.Write(z[:len(z)/2])
+			return
+		}
+		http.ServeContent(w, r, "a.zip", time.Time{}, bytes.NewReader(z))
+	}))
+	defer s.Close()
+	y := yeniYonetici(t.TempDir())
+	y.izin = func(*url.URL) bool { return true }
+	h := sha256.Sum256(z)
+	y.kat.Uygulamalar = []Uygulama{{ID: "a", Ad: "A", Exe: "a.exe", Surum: "1", URL: s.URL, SHA256: hex.EncodeToString(h[:])}}
+	_ = y.kur("a")
+	time.Sleep(1300 * time.Millisecond)
+	if e := bekle(t, y, "a"); e != "" || y.kurulu("a") != "1" || n != 2 {
+		t.Fatal(e, n)
 	}
 }

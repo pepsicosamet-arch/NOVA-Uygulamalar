@@ -236,6 +236,58 @@ func (s sayac) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
+// indir dosyayı çeker; bağlantı koparsa kaldığı yerden en çok 6 kez sürdürür.
+func (y *yonetici) indir(ctx context.Context, adres string, f io.Writer, h io.Writer, j *is) error {
+	var alinan int64
+	var son error
+	for deneme := range 6 {
+		if deneme > 0 {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(time.Duration(deneme) * time.Second):
+			}
+		}
+		r, err := http.NewRequestWithContext(ctx, "GET", adres, nil)
+		if err != nil {
+			return err
+		}
+		if alinan > 0 {
+			r.Header.Set("Range", fmt.Sprintf("bytes=%d-", alinan))
+		}
+		res, err := y.http.Do(r)
+		if err != nil {
+			son = err
+			continue
+		}
+		beklenen := http.StatusOK
+		if alinan > 0 {
+			beklenen = http.StatusPartialContent
+		}
+		if res.StatusCode != beklenen {
+			res.Body.Close()
+			son = fmt.Errorf("sunucu yanıtı %d", res.StatusCode)
+			if res.StatusCode == http.StatusNotFound {
+				break
+			}
+			continue
+		}
+		if alinan == 0 && res.ContentLength > 0 {
+			y.mu.Lock()
+			j.Toplam = res.ContentLength
+			y.mu.Unlock()
+		}
+		n, err := io.Copy(io.MultiWriter(f, h, sayac{y, j}), io.LimitReader(res.Body, 2<<30-alinan))
+		res.Body.Close()
+		alinan += n
+		if err == nil {
+			return nil
+		}
+		son = err
+	}
+	return fmt.Errorf("indirilemedi, internetini ya da virüs programını kontrol et (%w)", son)
+}
+
 func (y *yonetici) kurIsi(ctx context.Context, u Uygulama, j *is) error {
 	adr, err := url.Parse(u.URL)
 	if err != nil || !y.izin(adr) {
@@ -251,26 +303,9 @@ func (y *yonetici) kurIsi(ctx context.Context, u Uygulama, j *is) error {
 	}
 	defer os.Remove(f.Name())
 	defer f.Close()
-	r, err := http.NewRequestWithContext(ctx, "GET", u.URL, nil)
-	if err != nil {
-		return err
-	}
-	res, err := y.http.Do(r)
-	if err != nil {
-		return errors.New("indirme başlatılamadı, internet bağlantını kontrol et")
-	}
-	defer res.Body.Close()
-	if res.StatusCode != 200 {
-		return fmt.Errorf("dosya sunucuda bulunamadı (%d)", res.StatusCode)
-	}
-	if res.ContentLength > 0 {
-		y.mu.Lock()
-		j.Toplam = res.ContentLength
-		y.mu.Unlock()
-	}
 	h := sha256.New()
-	if _, err := io.Copy(io.MultiWriter(f, h, sayac{y, j}), io.LimitReader(res.Body, 2<<30)); err != nil {
-		return errors.New("indirme yarıda kesildi")
+	if err := y.indir(ctx, u.URL, f, h, j); err != nil {
+		return err
 	}
 	y.asama(j, "doğrulanıyor")
 	if !strings.EqualFold(hex.EncodeToString(h.Sum(nil)), u.SHA256) {
@@ -312,18 +347,18 @@ func degistir(yeni, hedef string) error {
 	yedek := hedef + ".eski"
 	if _, err := os.Stat(hedef); errors.Is(err, os.ErrNotExist) {
 		if _, e := os.Stat(yedek); e != nil {
-			return os.Rename(yeni, hedef)
+			return tasi(yeni, hedef)
 		}
-		if err := os.Rename(yedek, hedef); err != nil { // yarıda kalmış eski güncelleme
+		if err := tasi(yedek, hedef); err != nil { // yarıda kalmış eski güncelleme
 			return err
 		}
 	}
 	_ = os.RemoveAll(yedek)
-	if err := os.Rename(hedef, yedek); err != nil {
+	if err := tasi(hedef, yedek); err != nil {
 		return errors.New("uygulama açık görünüyor. Kapatıp yeniden dene")
 	}
-	if err := os.Rename(yeni, hedef); err != nil {
-		_ = os.Rename(yedek, hedef)
+	if err := tasi(yeni, hedef); err != nil {
+		_ = tasi(yedek, hedef)
 		return err
 	}
 	l, err := os.ReadDir(yedek)
@@ -334,7 +369,7 @@ func degistir(yeni, hedef string) error {
 	for _, e := range l {
 		h := filepath.Join(hedef, e.Name())
 		if _, err := os.Stat(h); errors.Is(err, os.ErrNotExist) {
-			if os.Rename(filepath.Join(yedek, e.Name()), h) != nil {
+			if tasi(filepath.Join(yedek, e.Name()), h) != nil {
 				hepsi = false
 			}
 		}
@@ -344,6 +379,17 @@ func degistir(yeni, hedef string) error {
 	}
 	_ = os.RemoveAll(yedek)
 	return nil
+}
+
+func tasi(a, b string) error {
+	var err error
+	for i := range 12 {
+		if err = os.Rename(a, b); err == nil || errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		time.Sleep(time.Duration(100*(i+1)) * time.Millisecond)
+	}
+	return err
 }
 
 func ac(zipYolu, hedef string) error {
@@ -439,7 +485,7 @@ func (y *yonetici) kaldir(id string) error {
 	cop := filepath.Join(y.kok, "gecici", id+"-silinecek")
 	_ = os.MkdirAll(filepath.Dir(cop), 0o755)
 	_ = os.RemoveAll(cop)
-	if err := os.Rename(d, cop); err != nil {
+	if err := tasi(d, cop); err != nil {
 		return errors.New("uygulama açık görünüyor. Kapatıp yeniden dene")
 	}
 	_ = kisayol("", u.Ad, true)

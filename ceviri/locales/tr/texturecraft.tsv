@@ -120,13 +120,13 @@
 	Also write <mesh>.usd next to the textures: the whole mesh, with a material per texture set that reads the exported textures	Dokuların yanına <mesh>.usd dosyasını da yaz: tüm mesh ve doku kümesi başına, dışa aktarılan dokuları okuyan bir malzeme
 	Alt + LMB drag	Alt + sol tuşla sürükleme
 	Alt+click: show only this layer. Alt+Shift+click: without its mask.	Alt+tıklama: yalnızca bu katmanı göster. Alt+Shift+tıklama: maskesi olmadan.
-	Amber	kehribar
+	Amber	Kehribar
 	Ambient	Ortam
 	Ambient Occlusion	Ortam Kapanması
 	Ambient occlusion	Ortam kapanması
 	Ambient occlusion mixing	Ortam kapanması karışımı
 	An image turned gray.	Griye çevrilmiş bir görüntü.
-	Anchor point	Tutturma noktası
+	Anchor point	Bağlantı noktası
 	Anchor point name	Bağlantı noktası adı
 	Anchor points	Bağlantı noktaları
 	Anchor: {name}	Bağlantı: {name}
@@ -230,20 +230,20 @@
 	Bent Normal Specular Amount	Bükülmüş Normal Yansıma Miktarı
 	Bent Normals	Bükülmüş Normaller
 	Bent normals	Bükülmüş normaller
-	Bevel	Eğim
+	Bevel	Pah
 	Bevel Wrap	Eğim Sarması
 	Big	Büyük
 	Bilinear | HQ	Çift doğrusal | Yüksek kalite
 	Bilinear | Sharp	Çift doğrusal | Keskin
 	Bit depth of output {number}	{number}. çıkışın bit derinliği
 	Bitmap import color space defaults	Bit eşlem içe aktarma renk uzayı varsayılanları
-	Black	En Kalın
+	Black	Siyah
 	Blend Color in Linear	Rengi Doğrusal Karıştır
-	Blending	Karıştırma
+	Blending	Karışım
 	Blending mode of the displayed channel	Gösterilen kanalın karışım modu
 	Blending options	Karışım seçenekleri
 	Blue channel	Mavi kanal
-	Blur	Bulanıklaştırma
+	Blur	Bulanıklık
 	Blur Directional	Yönlü Bulanıklık
 	Blur and sharpen	Bulanıklaştırma ve keskinleştirme
 	Bottom background	Alt arka plan
@@ -347,7 +347,7 @@
 	Click the model to place the symmetry plane there (Esc cancels)	Simetri düzlemini yerleştirmek için modele tıkla (Esc iptal eder)
 	Click, then press the new shortcut (Esc cancels)	Tıklayın, ardından yeni kısayola basın (Esc iptal edilir)
 	Click: turn this channel on or off. Alt+click: this channel only	Tıklama: bu kanalı aç veya kapat. Alt+tıklama: yalnızca bu kanal
-	Clone	Klon
+	Clone	Klonla
 	Clone on {layer}	{layer} üzerinde klonla
 	Clone source	Klon kaynağı
 	Clone: pick the point to copy from	Klon: kopyalanacak noktayı seç
@@ -367,7 +367,7 @@
 	Color Source	Renk Kaynağı
 	Color Source Mode	Renk Kaynağı Modu
 	Color Variation	Renk Çeşitliliği
-	Color burn	Renk yanması
+	Color burn	Renk yakma
 	Color dodge	Renk soldurma
 	Color management	Renk yönetimi
 	Color maps only: normal, roughness, metallic and other data maps stay linear	Yalnızca renk haritaları: normal, pürüzlülük, metallik ve diğer veri haritaları doğrusal kalır
@@ -375,7 +375,7 @@
 	Color picker	Renk seçici
 	Color selection	Renk seçimi
 	Color settings	Renk ayarları
-	Color space	Renk alanı
+	Color space	Renk uzayı
 	Color to replace	Değiştirilecek renk
 	Colors near the first shift towards the second, keeping their shading.	Birinciye yakın renkler, gölgelemesi korunarak ikinciye kayar.
 	Colors read as gray. Add a levels or blur effect above to shape the result.	Renkler gri olarak okunur. Sonucu biçimlendirmek için üste düzeyler veya bulanıklık efekti ekle.
@@ -447,7 +447,7 @@
 	Couldn't read the render back from the GPU	İşlenen görüntü GPU'dan okunamadı
 	Couldn't save the render: {error}	İşlenen görüntü kaydedilemedi: {error}
 	Couldn't save {name}: {error}	{name} kaydedilemedi: {error}
-	Count	Sayım
+	Count	Sayı
 	Count per stamp	Damga başına adet
 	Coverage Rule	Kaplama Kuralı
 	Crate	Sandık
@@ -463,7 +463,7 @@
 	Ctrl+Shift+right-drag: size and hardness in fine steps.	Ctrl+Shift+sağ tuşla sürükleme: ince adımlarla boyut ve sertlik.
 	Ctrl+right-drag in a view sets the size and hardness, Ctrl+left-drag the flow and angle.	Görünümde Ctrl+sağ tuşla sürükleme boyutu ve sertliği, Ctrl+sol tuşla sürükleme akışı ve açıyı ayarlar.
 	Cube	Küp
-	Current layer	Geçerli katman
+	Current layer	Etkin katman
 	Current preset:	Geçerli hazır ayar:
 	Curvature	Eğrilik
 	Curvature Intensity	Eğrilik Yoğunluğu
@@ -537,7 +537,7 @@
 	Dismiss	Kapat
 	Displacement & tessellation	Yer değiştirme ve mozaikleme
 	Displacement (height channel)	Yer değiştirme (yükseklik kanalı)
-	Display	Ekran
+	Display	Görüntü
 	Display Debug	Hata Ayıklamayı Göster
 	Display Gradient (Debug)	Gradyanı Göster (Hata Ayıklama)
 	Display Settings	Görüntüleme Ayarları
@@ -550,7 +550,7 @@
 	Distance Map Multiplier	Uzaklık Haritası Çarpanı
 	Distance-Based	Uzaklığa Göre
 	Distort	Çarpıt
-	Distribution	Dağıtım
+	Distribution	Dağılım
 	Divide	Böl
 	Document resolution	Belge çözünürlüğü
 	Document resolution (px)	Belge çözünürlüğü (px)
@@ -559,7 +559,7 @@
 	Done on CPU: {n} / {max} samples, {s} s	CPU'da bitti: {n} / {max} örnek, {s} sn
 	Done on GPU: {n} / {max} samples, {s} s	GPU'da bitti: {n} / {max} örnek, {s} sn
 	Double-click or press Enter to edit	Düzenlemek için çift tıkla veya Enter'a bas
-	Double-click to rename	Yeniden adlandırmak için çift tıklayın
+	Double-click to rename	Yeniden adlandırmak için çift tıkla
 	Download as	Şu adla indir
 	Downloaded {name}	{name} indirildi
 	Drag onto an output channel	Bir çıkış kanalına sürükle
@@ -587,7 +587,7 @@
 	Edge settings	Kenar ayarları
 	Edges	Kenarlar
 	Edges and cavities	Kenarlar ve oyuklar
-	Edit	Düzen
+	Edit	Düzenle
 	Edit Description	Açıklamayı Düzenle
 	Edit Name	Adı Düzenle
 	Edit Shortcuts...	Kısayolları Düzenle...
@@ -681,7 +681,7 @@
 	Files and console	Dosyalar ve konsol
 	Files saved	Dosyalar kaydedildi
 	Files to export	Dışa aktarılacak dosyalar
-	Fill	Doldur
+	Fill	Dolgu
 	Fill (Match per UV Tile)	Dolgu (UV Karosu Başına Eşle)
 	Fill layer	Dolgu katmanı
 	Fill layers of applied materials are scaled in physical size instead of UV space	Uygulanan malzemelerin dolgu katmanları UV uzayı yerine fiziksel boyutla ölçeklenir
@@ -777,9 +777,9 @@
 	Go to camera 7	7. kameraya git
 	Go to camera 8	8. kameraya git
 	Go to camera 9	9. kameraya git
-	Gradient	Degrade
+	Gradient	Gradyan
 	Gradient Input Position	Gradyan Giriş Konumu
-	Gradient Map	Degrade Eşlemesi
+	Gradient Map	Gradyan Eşleme
 	Gradient Orientation	Gradyan Yönü
 	Gradient Source	Gradyan Kaynağı
 	Gravity	Yerçekimi
@@ -837,7 +837,7 @@
 	High-Poly Parameters	Yüksek Poligon Parametreleri
 	Highlight Glossiness	Vurgu Parlaklığı
 	Highlight Level	Vurgu Düzeyi
-	Highlights	Parlak Tonlar
+	Highlights	Vurgular
 	Histogram Range	Histogram Aralığı
 	Histogram Scan	Histogram Tarama
 	Histogram Shift	Histogram Kaydırma
@@ -855,7 +855,7 @@
 	How far the warp projection reaches into the mesh, in front of and behind its frame, in lengths of the frame's longer side. It bounds the fill only when cropped to its shape.	Çarpıtma izdüşümünün, çerçevesinin önünde ve arkasında mesh'in içine ne kadar uzandığı; çerçevenin uzun kenarı cinsinden. Dolguyu yalnızca şekline kırpıldığında sınırlar.
 	How often the automatic updates above run.	Yukarıdaki otomatik güncellemelerin çalışma sıklığı.
 	How strongly transmissive surfaces bend light (where the Transmission channel is painted): water 1.33, glass 1.5, diamond 2.42	Işık geçiren yüzeylerin ışığı ne kadar büktüğü (Geçirgenlik kanalının boyandığı yerlerde): su 1.33, cam 1.5, elmas 2.42
-	Hue Shift	Ton Değiştirme
+	Hue Shift	Ton Kaydırma
 	Hue shift (degrees)	Ton kaydırma (derece)
 	ID	ID
 	ID Mask	ID Maskesi
@@ -881,7 +881,7 @@
 	Import...	İçe Aktar...
 	Imported image	İçe aktarılan görüntü
 	Imported template "{name}"	"{name}" şablonu içe aktarıldı
-	Imported {name}	İçe aktarıldı: {name}
+	Imported {name}	{name} içe aktarıldı
 	Include	Dahil et
 	Include all	Tümünü dahil et
 	Include in Bake	Pişirmeye Dahil Et
@@ -897,7 +897,7 @@
 	Input map list	Giriş haritası listesi
 	Input maps	Giriş haritaları
 	Insert a variable	Değişken ekle
-	Instance	Örnek
+	Instance	Bağlı kopya
 	Instance name	Örnek adı
 	Instance of	Şunun örneği:
 	Instantiate across texture sets	Doku kümeleri arasında örnekle
@@ -1014,7 +1014,7 @@
 	Manage layouts	Yerleşimleri yönet
 	Manage layouts...	Yerleşimleri yönet...
 	Manipulator size	Yönlendirici boyutu
-	Manual	Manuel
+	Manual	Elle
 	Manual scaling	Elle ölçekleme
 	Map Preview	Harita Önizlemesi
 	Map actions	Harita eylemleri
@@ -1112,7 +1112,7 @@
 	Move on model	Model üzerinde taşı
 	Move up	Yukarı taşı
 	Moves the surface by the height channel on a finer copy of the mesh, at the height to normal strength (viewport only: painting follows the base surface)	Yüzeyi, mesh'in daha ince bir kopyasında yükseklik kanalına ve yükseklikten normale gücüne göre taşır (yalnızca görünüm alanı: boyama temel yüzeyi izler)
-	Multiply	Çoğalt
+	Multiply	Çarp
 	My brushes	Fırçalarım
 	My smart masks	Akıllı maskelerim
 	My smart materials	Akıllı malzemelerim
@@ -1213,7 +1213,7 @@
 	Number of recent projects to remember. 0 disables recent-project history.	Hatırlanacak son proje sayısı. 0 son proje geçmişini kapatır.
 	Occluded areas.	Kapanan bölgeler.
 	Off	Kapalı
-	Offset	Kaydırma
+	Offset	Kayma
 	Offset U	U Kayması
 	Offset V	V Kayması
 	Offset random	Rastgele kayma
@@ -1355,8 +1355,8 @@
 	Polygon fill box	Poligon dolgu kutusu
 	Pores	Gözenekler
 	Position Gradient	Konum Gradyanı
-	Position X	Konum X
-	Position Y	Konum Y
+	Position X	X Konumu
+	Position Y	Y Konumu
 	Position gradient	Konum gradyanı
 	Position jitter	Konum oynaması
 	Position random X	Rastgele X konumu
@@ -1366,7 +1366,7 @@
 	Posterize	Posterleştir
 	Preparing texture export	Doku dışa aktarımı hazırlanıyor
 	Preserve stroke positions on mesh	Darbelerin mesh üzerindeki konumunu koru
-	Preset	Ön ayar
+	Preset	Hazır ayar
 	Press a key...	Bir tuşa bas...
 	Preview of channel {channel}	{channel} kanalının önizlemesi
 	Preview of {file}	{file} önizlemesi
@@ -1406,7 +1406,7 @@
 	Quick mask	Hızlı maske
 	Quick mask stroke	Hızlı maske darbesi
 	Quincunx flip	Şaşırtmalı çevirme
-	Quit	Çıkış
+	Quit	Çık
 	Quitting stops the bake.	Çıkmak pişirmeyi durdurur.
 	R, G and B can only be joined when they read the same map and are inverted alike	R, G ve B yalnızca aynı haritayı okuyor ve aynı şekilde ters çevriliyorsa birleştirilebilir
 	RAM cache: {usage}	RAM önbelleği: {usage}
@@ -1539,7 +1539,7 @@
 	Right view	Sağ görünüm
 	Right-click a layer > Create smart mask	Bir katmana sağ tıkla > Akıllı maske oluştur
 	Right-click a layer > Create smart material	Bir katmana sağ tıkla > Akıllı malzeme oluştur
-	Rotation	Döndürme
+	Rotation	Dönüş
 	Rotation (degrees)	Döndürme (derece)
 	Rotation 45°	45° döndürme
 	Rotation random	Rastgele döndürme
@@ -1587,7 +1587,7 @@
 	Saving templates to files is available in the desktop app	Şablonları dosyaya kaydetme masaüstü uygulamasında kullanılabilir
 	Saving texture files	Doku dosyaları kaydediliyor
 	Saving uses the other cores and at most this share of the free RAM. At least one core always works.	Kaydetme, diğer çekirdekleri ve boş RAM'in en çok bu kadarını kullanır. En az bir çekirdek her zaman çalışır.
-	Scale	Ölçekle
+	Scale	Ölçek
 	Scale / tiling	Ölçek / döşeme
 	Scale X, Y and Z together	X, Y ve Z'yi birlikte ölçekle
 	Scale amount	Ölçek miktarı
@@ -1607,10 +1607,10 @@
 	Search all assets	Tüm varlıklarda ara
 	Search commands or keys	Komutları veya tuşları ara
 	Secondary Rays	İkincil Işınlar
-	Seed	Tohum
+	Seed	Rastgelelik
 	Select a 3D mesh first	Önce bir 3B mesh seç
 	Select a UI layout file.	Bir arayüz yerleşimi dosyası seç.
-	Select a layer	Bir katman seçin
+	Select a layer	Bir katman seç
 	Select a layer to paint on	Boyanacak bir katman seç
 	Select a paint layer or a layer's mask to fill	Doldurmak için bir boya katmanı veya katman maskesi seç
 	Select a preview shader	Bir önizleme gölgelendiricisi seç
@@ -1695,7 +1695,7 @@
 	Size X	X Boyutu
 	Size Y	Y Boyutu
 	Size in screen space	Ekran uzayında boyut
-	Size jitter	Boyut titreşimi
+	Size jitter	Boyut değişkenliği
 	Size mode	Boyut modu
 	Size of UV tile {udim}	{udim} UV karosunun boyutu
 	Size of map {number} ({pattern})	{number}. haritanın ({pattern}) boyutu
@@ -1718,11 +1718,11 @@
 	Smart masks	Akıllı maskeler
 	Smart material saved to {path}	Akıllı malzeme {path} konumuna kaydedildi
 	Smart materials	Akıllı malzemeler
-	Smooth	Pürüzsüz
+	Smooth	Yumuşat
 	Smudge	Parmakla dağıt
 	Smudge on {layer}	{layer} üzerinde parmakla dağıt
 	Snooze Autosave	Otomatik Kaydetmeyi Ertele
-	Soft light	Yumuşak açık
+	Soft light	Yumuşak ışık
 	Software and GL adapters composite layers on the CPU.	Yazılım ve GL bağdaştırıcıları katmanları CPU'da birleştirir.
 	Solo layer	Katmanı tek göster
 	Solo layer without its mask	Katmanı maskesi olmadan tek göster
@@ -1932,10 +1932,10 @@
 	Threshold	Eşik
 	Tick Use UV Tile workflow first	Önce UV Karosu iş akışını kullan'ı işaretle
 	Tick a texture set to export	Dışa aktarmak için bir doku kümesi işaretle
-	Tile	Döşe
+	Tile	Döşeme
 	Tile Safe Rotation	Karo Güvenli Döndürme
 	Tile preview	Karo önizlemesi
-	Tiles	Fayans
+	Tiles	Döşemeler
 	Tiling mode	Döşeme modu
 	Tint	Renk Tonu
 	Title bar	Başlık çubuğu
@@ -1956,7 +1956,7 @@
 	Turn off the issues filter to see every row.	Tüm satırları görmek için sorun süzgecini kapat.
 	Turn the environment light (3D view)	Ortam ışığını döndür (3B görünüm)
 	Twill weave	Dimi dokuma
-	Type	Metin
+	Type	Tür
 	UDIM plane	UDIM düzlemi
 	UDIM tiles painted by this texture set, each at the set's size	Bu doku kümesinin boyadığı UDIM karoları, her biri kümenin boyutunda
 	UI layout	Arayüz yerleşimi
@@ -2042,7 +2042,7 @@
 	View the UV tiles assigned to each texture set	Her doku kümesine atanan UV karolarını gör
 	View through this camera	Bu kameradan bak
 	Viewer settings	Görüntüleyici ayarları
-	Viewport	Görünüm Penceresi
+	Viewport	Görünüm alanı
 	Viewport GPU input cache: {usage}	Görünüm alanı GPU giriş önbelleği: {usage}
 	Viewport Scaling	Görünüm Alanı Ölçeklemesi
 	Viewport and brush (fixed)	Görünüm alanı ve fırça (sabit)
@@ -2053,7 +2053,7 @@
 	Waiting	Bekliyor
 	Waiting for the first material update	İlk malzeme güncellemesi bekleniyor
 	Warning: {message}	Uyarı: {message}
-	Warp	Çarpıt
+	Warp	Çarpıtma
 	Warp Directional	Yönlü Çarpıtma
 	Warp projection	Çarpıtma izdüşümü
 	Wavefront OBJ with MTL, textures alongside	MTL'li Wavefront OBJ, dokular yanında
@@ -2085,7 +2085,7 @@
 	Yellow / blue	Sarı / mavi
 	You can enable or disable UV tiles later in Texture Set Settings.	UV karolarını sonradan Doku Kümesi Ayarları'ndan açıp kapatabilirsin.
 	Your assets	Varlıkların
-	Zoom	Yakınlaştır
+	Zoom	Yakınlaştırma
 	Zoom axis	Yakınlaştırma ekseni
 	Zoom speed	Yakınlaştırma hızı
 	Zoom: press and drag down to zoom in, up to zoom out	Yakınlaştırma: yakınlaştırmak için aşağı, uzaklaştırmak için yukarı sürükle
@@ -2111,7 +2111,7 @@
 	height	yükseklik
 	mesh map	mesh haritası
 	metal	metal
-	min	dk
+	min	min
 	missing	eksik
 	missing source	eksik kaynak
 	no GPU	GPU yok

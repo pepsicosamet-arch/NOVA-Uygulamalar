@@ -39,7 +39,7 @@
 	Accent color	Vurgu rengi
 	Actual pixels	Gerçek pikseller
 	Add	Ekle
-	Add Comment	Açıklama Ekle
+	Add Comment	Yorum Ekle
 	Add Dot node	Nokta düğümü ekle
 	Add Filter	Süzgeç Ekle
 	Add Frame	Çerçeve Ekle
@@ -77,7 +77,7 @@
 	Alpha	Alfa
 	Alpha channel	Alfa kanalı
 	Alpha is saved with the swatch only. It does not affect the render.	Alfa yalnızca renk örneğiyle kaydedilir. İşlenen görüntüyü etkilemez.
-	Amber	kehribar
+	Amber	Kehribar
 	Ambient Light	Ortam Işığı
 	Ambient occlusion	Ortam kapanması
 	Ambient occlusion rays	Ortam kapanması ışınları
@@ -100,7 +100,7 @@
 	Assign an image with View in 3D view, or connect Output nodes with material usages	3B görünümde göster ile bir görüntü ata veya malzeme kullanımı belirtilmiş Çıkış düğümleri bağla
 	Assigned only	Yalnızca atananlar
 	Atomic nodes	Atomik düğümler
-	Attributes	Nitelikler
+	Attributes	Öznitelikler
 	Auto backup	Otomatik yedekleme
 	Auto level	Otomatik düzey
 	Automatic	Otomatik
@@ -125,13 +125,13 @@
 	Base	Taban
 	Base color, normal, roughness, metallic, height and ambient occlusion outputs with inputs already connected	Girişleri bağlı temel renk, normal, pürüzlülük, metaliklik, yükseklik ve ortam kapanması çıkışları
 	Base parameters	Temel parametreler
-	Batch	Toplu
+	Batch	Toplu İşlem
 	Bind to input	Girişe bağla
 	Binormal	Binormal
 	Bit depth	Bit derinliği
 	Blends	Karışımlar
 	Blue	Mavi
-	Boolean	Boole
+	Boolean	Mantıksal
 	Bottom	Alt
 	Bounding box	Sınırlayıcı kutu
 	Bounding box size	Sınırlayıcı kutu boyutu
@@ -202,7 +202,7 @@
 	Console	Konsol
 	Constant	Sabit
 	Constant value	Sabit değer
-	Control	Kontrol
+	Control	Denetim
 	Cook cache limit (MiB, 0 = off)	Hesaplama önbelleği sınırı (MiB, 0 = kapalı)
 	Cooker	Hesaplayıcı
 	Copper	Bakır
@@ -246,7 +246,7 @@
 	Delete	Sil
 	Delete and relink	Sil ve yeniden bağla
 	Delete input	Girişi sil
-	Delete preset	Ön ayarı sil
+	Delete preset	Hazır ayarı sil
 	Delete selected links	Seçili bağlantıları sil
 	Delete selection	Seçimi sil
 	Depth	Derinlik
@@ -259,7 +259,7 @@
 	Dispersion scale	Dağılım ölçeği
 	Displacement	Yer Değiştirme
 	Displacement scale	Yer değiştirme ölçeği
-	Display	Ekran
+	Display	Görüntü
 	Display UVs in 2D View	UV'leri 2B Görünümde Göster
 	Display settings	Görüntüleme ayarları
 	Distance	Uzaklık
@@ -268,7 +268,7 @@
 	Division	Bölme
 	Dock at end of row	Satırın sonuna yerleştir
 	Dock at start of row	Satırın başına yerleştir
-	Documentation	Dokümantasyon
+	Documentation	Belgeler
 	Documentation...	Belgeler...
 	Dot Product	Skaler Çarpım
 	Double-click a node to show it here	Burada göstermek için bir düğüme çift tıkla
@@ -283,7 +283,7 @@
 	Duplicate	Çoğalt
 	Duplicate selection	Seçimi çoğalt
 	Duplicate selection without link	Seçimi bağlantısız çoğalt
-	Edit	Düzen
+	Edit	Düzenle
 	Edit exposed input	Sunulan girişi düzenle
 	Edit function	İşlevi düzenle
 	Edit function graph...	İşlev grafiğini düzenle...
@@ -349,7 +349,7 @@
 	Faces	Yüzler
 	Faces: {count}	Yüzler: {count}
 	Far Clip Plane	Uzak Kırpma Düzlemi
-	Favorite	Sık kullanılan
+	Favorite	Favori
 	File	Dosya
 	File names	Dosya adları
 	File:	Dosya:
@@ -360,13 +360,13 @@
 	Finishing the export before closing	Kapatmadan önce dışa aktarma tamamlanıyor
 	Fit	Sığdır
 	Flip normal map Y (DirectX)	Normal haritasının Y eksenini çevir (DirectX)
-	Float	Kayan Nokta
+	Float	Ondalık Sayı
 	Float2	Float2
 	Float3	Float3
 	Float4	Float4
 	Floating	Kayan
 	Flood fill	Taşma dolgusu
-	Floor	Aşağı Yuvarlama
+	Floor	Aşağı Yuvarla
 	Focal Length (mm)	Odak Uzaklığı (mm)
 	Focus the view on the selection or on the whole scene if the selection is empty	Görünümü seçime, seçim boşsa tüm sahneye odakla
 	Folder	Klasör
@@ -378,20 +378,20 @@
 	Frame all (F)	Tümünü çerçevele (F)
 	Frame all / the selection	Tümünü / seçimi çerçevele
 	Frame graph	Grafiği çerçevele
-	Frames per second	Saniyedeki kare sayısı
+	Frames per second	Saniyedeki kare
 	From file...	Dosyadan...
 	From graph	Grafikten
 	From new resource...	Yeni kaynaktan...
 	Front	Ön
 	Full size	Tam boyut
-	Function	Fonksiyon
+	Function	İşlev
 	Function Graph	İşlev Grafiği
 	Function JSON	İşlev JSON'u
 	Function graph	İşlev grafiği
 	Function instance	İşlev örneği
 	Function nodes	İşlev düğümleri
 	Function of	Şunun işlevi:
-	Fuzz	Fuzz
+	Fuzz	Tüylenme
 	GPU path tracer	GPU yol izleyici
 	General	Genel
 	Geometry	Geometri
@@ -399,7 +399,7 @@
 	Give feedback...	Geri bildirim gönder...
 	Glossiness	Parlaklık
 	Go to pin	İğneye git
-	Graph	Grafik
+	Graph	Düğüm Grafiği
 	Graph context menu	Grafik bağlam menüsü
 	Graph instance	Grafik örneği
 	Graph items	Grafik öğeleri
@@ -432,7 +432,7 @@
 	Histogram plot	Histogram çizimi
 	History	Geçmiş
 	Hollow box	İçi boş kutu
-	Home	Ana sayfa
+	Home	Ana Sayfa
 	Home screen...	Ana ekran...
 	Hue strip	Ton şeridi
 	Icons	Simgeler
@@ -457,7 +457,7 @@
 	Instance parameters	Örnek parametreleri
 	Integer	Tamsayı
 	Integration attributes	Entegrasyon öznitelikleri
-	Intensity	Yoğunluk
+	Intensity	Şiddet
 	Interface scale	Arayüz ölçeği
 	Invalid displayed RGBA pixels	Gösterilen RGBA pikselleri geçersiz
 	Invert output	Çıkışı ters çevir
@@ -472,11 +472,11 @@
 	Last compute	Son hesaplama
 	Lava rock	Lav kayası
 	Layout	Düzen
-	Learn	Öğrenin
+	Learn	Öğren
 	Left	Sol
 	Length	Uzunluk
 	Levels view	Düzeyler görünümü
-	Library	Kütüphane
+	Library	Kitaplık
 	Library categories	Kitaplık kategorileri
 	Library category	Kitaplık kategorisi
 	Library divider	Kitaplık ayırıcısı
@@ -485,9 +485,9 @@
 	Library folder tools	Kitaplık klasörü araçları
 	Library preview cache	Kitaplık önizleme önbelleği
 	Library tools	Kitaplık araçları
-	Light	Hafif
+	Light	Açık
 	Light: drag to move the first point light, which switches it on (L)	Işık: ilk nokta ışığını taşımak için sürükle, ışık da açılır (L)
-	Lights	Açık Tonlar
+	Lights	Işıklar
 	Limit text scaling when zooming out	Uzaklaştırırken metin ölçeklemeyi sınırla
 	Limit values to Min and Max	Değerleri En Az ve En Çok ile sınırla
 	Linear interpolation	Doğrusal ara değerleme
@@ -503,9 +503,9 @@
 	Logarithm	Logaritma
 	Logical	Mantıksal
 	Low (1 spp)	Düşük (1 spp)
-	Lower	Daha düşük
+	Lower	Alt
 	Lower or equal	Küçük veya eşit
-	Luminance	Lüminans
+	Luminance	Parlaklık
 	MISSING	EKSİK
 	Main toolbar	Ana araç çubuğu
 	Maintain zoom	Yakınlaştırmayı koru
@@ -540,7 +540,7 @@
 	Metalness	Metallik
 	Meters per scene unit	Sahne birimi başına metre
 	Minimum	Minimum
-	Misc	Çeşitli
+	Misc	Diğer
 	Missing function operation	Eksik işlev işlemi
 	Missing resource	Eksik kaynak
 	Mix of the Source Image and the Background Image	Kaynak Görüntü ile Arka Plan Görüntüsünün Karışımı
@@ -560,7 +560,7 @@
 	Name	Ad
 	Navigation Pin	Gezinme İğnesi
 	Near Clip Plane	Yakın Kırpma Düzlemi
-	Negation	Olumsuzluk
+	Negation	Olumsuzlama
 	New	Yeni
 	New function graph	Yeni işlev grafiği
 	New graph	Yeni grafik
@@ -618,7 +618,7 @@
 	Open...	Aç...
 	OpenGL (Y+)	OpenGL (Y+)
 	Opened	Açıldı
-	Opened with	Şununla açıldı:
+	Opened with	Şununla açıldı
 	Opened with one warning. See the Console.	Bir uyarıyla açıldı. Konsol'a bak.
 	Opened with {count} warnings. See the Console.	{count} uyarıyla açıldı. Konsol'a bak.
 	Operator	İşleç
@@ -674,12 +674,12 @@
 	Power	Üs alma
 	Preferences	Tercihler
 	Preferences...	Tercihler...
-	Preset name	Önayar adı
-	Presets	Ön Ayarlar
+	Preset name	Hazır ayar adı
+	Presets	Hazır Ayarlar
 	Press keys, Backspace to clear, Esc to cancel	Tuşlara bas; temizlemek için Backspace, iptal için Esc
 	Preview	Önizleme
 	Preview resolution	Önizleme çözünürlüğü
-	Preview size	Önizleme Boyutu
+	Preview size	Önizleme boyutu
 	Preview size while editing	Düzenleme sırasında önizleme boyutu
 	Previews rebuild as they come into view.	Önizlemeler görünüme girdikçe yeniden oluşturulur.
 	Previous pin	Önceki iğne
@@ -697,7 +697,7 @@
 	Reading the image	Görüntü okunuyor
 	Reading the pixel	Piksel okunuyor
 	Rebuild thumbnails	Küçük resimleri yeniden oluştur
-	Recent	Son
+	Recent	Son Kullanılanlar
 	Recent documents	Son kullanılan belgeler
 	Recent packages	Son kullanılan paketler
 	Recent packages list contains	Son paketler listesinin uzunluğu
@@ -774,7 +774,7 @@
 	Root	Kök
 	Root graph	Kök grafik
 	Root node	Kök düğüm
-	Rotation	Döndürme
+	Rotation	Dönüş
 	Rotation Angle	Döndürme Açısı
 	Roughness	Pürüzlülük
 	Rounded cube	Yuvarlatılmış küp
@@ -783,7 +783,7 @@
 	SBS XML Package (*.sbs)	SBS XML Paketi (*.sbs)
 	SHORTCUT	KISAYOL
 	SVG	SVG
-	Sample Color	Örnek Renk
+	Sample Color	Renk Örnekle
 	Sample Gray	Gri Örnekle
 	Sample count	Örnek sayısı
 	Samplers	Örnekleyiciler
@@ -829,7 +829,7 @@
 	Select output	Çıkış seç
 	Select upstream nodes	Önceki düğümleri seç
 	Select: click the mesh (Shift+click with any tool)	Seç: mesh'e tıkla (herhangi bir araçla Shift+tıklama)
-	Selected	Seçilen
+	Selected	Seçili
 	Selected max	Seçilen en büyük
 	Selected node	Seçili düğüm
 	Selected pixels	Seçilen pikseller
@@ -838,7 +838,7 @@
 	Sent to NOVA Doku: find it on the shelf under My smart materials	NOVA Doku'ya gönderildi: raftaki Akıllı malzemelerim bölümünde bulabilirsin
 	Set a node as the root	Bir düğümü kök yap
 	Set function...	İşlev ayarla...
-	Shader	Shader
+	Shader	Gölgelendirici
 	Shadows	Gölgeler
 	Shortcut for {label}	{label} kısayolu
 	Shortcut {number} for {label}	{label} için {number}. kısayol
@@ -861,10 +861,10 @@
 	Show the positions of created point lights	Oluşturulan nokta ışıklarının konumlarını göster
 	Showing	Gösterilen
 	Shown on the mesh	Mesh üzerinde gösteriliyor
-	Side	Kenar
-	Sine	sinüs
+	Side	Yan
+	Sine	Sinüs
 	Size	Boyut
-	Snap to grid	Izgaraya hizala
+	Snap to grid	Izgaraya yapış
 	Snap to the grid	Izgaraya yasla
 	Source normals	Kaynak normalleri
 	Specific parameters	Özel parametreler
@@ -890,7 +890,7 @@
 	Swap links	Bağlantıları değiştir
 	Swizzle	Bileşen sıralama
 	Tab key shows the node search	Tab tuşu düğüm aramayı açar
-	Tangent	Teğet
+	Tangent	Tanjant
 	Technical requirements...	Teknik gereksinimler...
 	Templates	Şablonlar
 	Tessellation	Mozaikleme

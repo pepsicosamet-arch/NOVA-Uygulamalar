@@ -256,7 +256,7 @@ fn statistics(view: &View3d, scene: &materialcraft_render::Scene, active_light: 
         format!("{}: [ {} ]", tr("Bounding box size"), size.join(", ")),
         format!("{}:", tr("Current setup")),
         format!("\u{2003}{}: {}", tr("Camera"), tr("Camera")),
-        format!("\u{2003}{}: {}", tr("Light"), tr(if active_light == 1 { "Point Light 2" } else { "Point Light 1" })),
+        format!("\u{2003}{}: {}", tr("Lights"), tr(if active_light == 1 { "Point Light 2" } else { "Point Light 1" })),
         format!("\u{2003}{}: {}", tr("Environment"), environment),
     ]
 }

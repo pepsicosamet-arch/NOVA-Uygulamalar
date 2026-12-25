@@ -6,7 +6,7 @@
 	 (not checked)	 (denetlenmedi)
 	 (notes)	 (notlar)
 	 — Edited	 — Düzenlendi
-	(missing)	 (eksik)
+	(missing)	(eksik)
 	(no spelling suggestions)	 (yazım önerisi yok)
 	+ Add	+ Ekle
 	+ New Comment	+ Yeni Açıklama
@@ -122,7 +122,7 @@
 	Apply Design Idea	Tasarım Fikrini Uygula
 	Apply To All	Tümüne Uygula
 	Apply only to this picture	Yalnızca bu resme uygula
-	Apply to	Şuna uygula
+	Apply to	Uygula
 	Apply to All	Tümüne Uygula
 	Arcs	Yaylar
 	Arrow at end	Sonda ok
@@ -133,7 +133,7 @@
 	Artistic Effects	Sanatsal Efektler
 	As One Object	Tek Nesne Olarak
 	As:	Biçim:
-	At	Şu tarihte:
+	At	Konum
 	Audio from File…	Dosyadan Ses…
 	AutoCorrect	Otomatik Düzelt
 	AutoCorrect Options…	Otomatik Düzeltme Seçenekleri…
@@ -202,11 +202,11 @@
 	Capitalize Each Word	Her Sözcüğün İlk Harfini Büyüt
 	Capitalize first letter of sentences	Cümlelerin ilk harfini büyük yap
 	Capitalize names of days	Gün adlarını büyük harfle başlat
-	Caps	Uçlar
+	Caps	Büyük Harf
 	Captions under pictures	Resimlerin altında açıklama
 	Cartoon	Karikatür
 	Cell Margins	Hücre Kenar Boşlukları
-	Center	Merkez
+	Center	Ortala
 	Center Tab	Orta Sekme
 	Change\nChart Type	Grafik Türünü\nDeğiştir
 	Change Chart Type	Grafik Türünü Değiştir
@@ -245,7 +245,7 @@
 	Clear All	Tümünü Temizle
 	Clear All Formatting	Tüm Biçimlendirmeyi Temizle
 	Clear the tab at {pos}	{pos} konumundaki sekmeyi temizle
-	Click	Tıklayın
+	Click	Tıklama
 	Click a colour in the picture to make it transparent	Saydam yapmak için resimdeki bir renge tıkla
 	Click a symbol to insert it at the insertion point.	Ekleme noktasına eklemek için bir simgeye tıkla.
 	Click icon to add SmartArt graphic	SmartArt grafiği eklemek için simgeye tıkla
@@ -259,7 +259,7 @@
 	Click to add first slide	İlk slaytı eklemek için tıkla
 	Click to add notes	Not eklemek için tıkla
 	Click to add subtitle	Alt başlık eklemek için tıkla
-	Click to add text	Metin eklemek için tıklayın
+	Click to add text	Metin eklemek için tıkla
 	Click to add title	Başlık eklemek için tıkla
 	Click to change this one; Shift-click to change all	Bunu değiştirmek için tıkla; tümünü değiştirmek için Shift ile tıkla
 	Clock	Saat
@@ -277,7 +277,7 @@
 	Colorful Range - Accent Colors 5 to 6	Renkli Aralık - Vurgu Rengi 5 - 6
 	Columns…	Sütunlar…
 	Comb	Tarak
-	Combo	AçılırKutu
+	Combo	Karma
 	Command Palette	Komut Paleti
 	Community Links	Topluluk Bağlantıları
 	Compare needs the desktop app for now	Karşılaştır şimdilik masaüstü uygulaması gerektiriyor
@@ -300,7 +300,7 @@
 	Convert to Shapes	Şekillere Dönüştür
 	Convert to SmartArt	SmartArt'a Dönüştür
 	Convert to Text	Metne Dönüştür
-	Convex	dışbükey
+	Convex	Dışbükey
 	Conveyor	Taşıyıcı Bant
 	Cool slant	Yumuşak eğim
 	Copied the path	Yol kopyalandı
@@ -354,7 +354,7 @@
 	Dark horizontal	Koyu yatay
 	Dark upward diagonal	Koyu yukarı çapraz
 	Dark vertical	Koyu dikey
-	Dash	Tire
+	Dash	Çizgi
 	Dash Dot	Çizgi Nokta
 	Dashed downward diagonal	Kesikli aşağı çapraz
 	Dashed horizontal	Kesikli yatay
@@ -414,7 +414,7 @@
 	Disappear	Kaybol
 	Display drawing guides on screen	Çizim kılavuzlarını ekranda göster
 	Display grid on screen	Izgarayı ekranda göster
-	Dissolve	Eritme
+	Dissolve	Çözülme
 	Dissolve In	Çözülerek Gir
 	Dissolve Out	Çözülerek Çık
 	Distance from ground	Zeminden uzaklık
@@ -466,7 +466,7 @@
 	Email address:	E-posta adresi:
 	Ember	Köz
 	Emphasis	Vurgu
-	End	End
+	End	Bitiş
 	End\nReview	İncelemeyi\nBitir
 	End Review	İncelemeyi Bitir
 	End Show	Gösteriyi Bitir
@@ -489,7 +489,7 @@
 	Exported {name}	{name} dışa aktarıldı
 	Extra Large (1920 px wide)	Çok Büyük (1920 px genişlik)
 	Eyedropper: click the slide (Esc cancels)	Damlalık: slayta tıkla (Esc iptal eder)
-	Fade	Solma
+	Fade	Belirme
 	Fade in (s):	Açılma (sn):
 	Fade out (s):	Kararma (sn):
 	Fall Over	Devrilme
@@ -536,10 +536,10 @@
 	Forward 0.25 seconds	0,25 saniye ileri
 	Forward or Next	İleri veya Sonraki
 	Fracture	Kırılma
-	Fragment	Parça
+	Fragment	Parçala
 	Frame Slides	Slaytları Çerçevele
 	Frame shape	Çerçeve şekli
-	Freeform	Serbest biçimli
+	Freeform	Serbest Biçim
 	Freezing	Dondurucu
 	French (France)	Fransızca (Fransa)
 	From\nBeginning	Baştan\nBaşlat
@@ -560,7 +560,7 @@
 	Funnel	Huni
 	Gallery	Galeri
 	Glitter	Parıltı
-	Glow	Işıma
+	Glow	Parlama
 	Go to	Git
 	Go to slide	Slayta git
 	Go to slide {n}	{n}. slayta git
@@ -580,7 +580,7 @@
 	Grid Options	Izgara Seçenekleri
 	Grid Options…	Izgara Seçenekleri…
 	Grid and Guides	Izgara ve Kılavuzlar
-	Gridlines	Kılavuz Çizgileri
+	Gridlines	Izgara Çizgileri
 	Group Objects	Nesneleri Gruplandır
 	Grow & Turn	Büyü ve Dön
 	Grow/Shrink	Büyüt/Küçült
@@ -629,7 +629,7 @@
 	How would you describe this object and its context to someone who is blind or has low vision?	Bu nesneyi ve bağlamını görme engelli veya az gören birine nasıl anlatırdın?
 	Hyperlink to:	Köprü hedefi:
 	Icons	Simgeler
-	In	içinde
+	In	İçeri
 	Include hidden slides	Gizli slaytları dahil et
 	Increase List Level	Liste Düzeyini Artır
 	Increase {label}	Artır: {label}
@@ -637,8 +637,8 @@
 	Indent before text must be a number of inches	Metin öncesi girinti inç olarak bir sayı olmalı
 	Indentation	Girintileme
 	Information	Bilgi
-	Ink to\nMath	Mürekkebi\nMatematiğe Dönüştür
-	Ink to\nShape	Mürekkebi\nŞekle Dönüştür
+	Ink to\nMath	Mürekkebi\nDenkleme Çevir
+	Ink to\nShape	Mürekkebi\nŞekle Çevir
 	Ink to\nText	Mürekkebi\nMetne
 	Ink to Math	Mürekkebi Matematiğe
 	Ink to Math (coming soon)	Mürekkebi Matematiğe Dönüştür (yakında)
@@ -671,7 +671,7 @@
 	Insert picture from file…	Dosyadan resim ekle…
 	Insert slides from {name} after the current slide:	{name} dosyasındaki slaytları geçerli slayttan sonra ekle:
 	Insert…	Ekle…
-	Inset	İçe Göçük
+	Inset	İç Boşluk
 	Inside Borders	İç Kenarlıklar
 	Inside Horizontal Border	İç Yatay Kenarlık
 	Inside Vertical Border	İç Dikey Kenarlık
@@ -725,7 +725,7 @@
 	Light upward diagonal	Açık yukarı çapraz
 	Light vertical	Açık dikey
 	Light/Dark appearance	Açık/Koyu görünüm
-	Line	Hat
+	Line	Çizgi
 	Line Color	Çizgi Rengi
 	Line Spacing	Satır Aralığı
 	Line Spacing Options…	Satır Aralığı Seçenekleri…
@@ -781,7 +781,7 @@
 	Motion Paths	Hareket Yolları
 	Mouse Click	Fare Tıklaması
 	Mouse Over	Fareyle Üzerine Gelme
-	Move Guide	Taşıma Kılavuzu
+	Move Guide	Kılavuzu Taşı
 	Move Handle	Tutamacı Taşı
 	Move Point	Noktayı Taşı
 	Move Section	Bölümü Taşı
@@ -819,7 +819,7 @@
 	No Border	Kenarlık Yok
 	No Fill	Dolgu Yok
 	No Glow	Parlama Yok
-	No Outline	Anahat Yok
+	No Outline	Ana Hat Yok
 	No Recolor	Yeniden Renklendirme Yok
 	No Reflection	Yansıma Yok
 	No Shadow	Gölge Yok
@@ -854,7 +854,7 @@
 	Notes Pages	Not Sayfaları
 	Notes Placeholders	Not Yer Tutucuları
 	Nothing to print: every slide in the range is hidden.	Yazdırılacak bir şey yok: aralıktaki tüm slaytlar gizli.
-	Nudge	Az Kaydır
+	Nudge	Hafifçe Kaydır
 	Number must be a whole number from 1 to 16	Sayı 1 ile 16 arasında bir tam sayı olmalı
 	Number of columns:	Sütun sayısı:
 	Number of rows:	Satır sayısı:
@@ -867,7 +867,7 @@
 	Oblique bottom right	Eğik sağ alt
 	Oblique top left	Eğik sol üst
 	Oblique top right	Eğik sağ üst
-	Offset X	Ofset X
+	Offset X	X Kayması
 	Offset Y	Y Kaydırması
 	Offset bottom	Alta kaydır
 	Offset left	Sola kaydır
@@ -897,7 +897,7 @@
 	Origami	Origami
 	Orthographic front	Ortografik ön
 	Other Sound…	Diğer Ses…
-	Out	Dışarı
+	Out	Çıkış
 	Outer	Dış
 	Outline	Ana Hat
 	Outline\nView	Anahat\nGörünümü
@@ -917,15 +917,15 @@
 	Page Curl	Sayfa Kıvrılması
 	Page Number	Sayfa Numarası
 	Page Setup…	Sayfa Yapısı…
-	Pan	Kaydır
+	Pan	Kaydırma
 	Pane	Bölme
-	Paper size	Kağıt boyutu
+	Paper size	Kâğıt boyutu
 	Paragraph…	Paragraf…
 	Parallelogram	Paralelkenar
 	Particles Out	Dağılan Parçacıklar
 	Pass pictures to insert.photoAlbum	Resimleri insert.photoAlbum komutuna ver
 	Paste (⌘V)	Yapıştır (⌘V)
-	Paste Formatting	Biçimlendirmeyi Yapıştır
+	Paste Formatting	Biçimi Yapıştır
 	Paste Special…	Özel Yapıştır…
 	Paste and Match Formatting	Yapıştır ve Biçimi Eşleştir
 	Paste or type an outline. Unindented lines become slide titles; tab-indented lines become bullets.	Bir anahat yapıştır veya yaz. Girintisiz satırlar slayt başlığı, sekmeyle girintilenen satırlar madde olur.
@@ -1027,7 +1027,7 @@
 	Program:	Program:
 	Promote	Yükselt
 	Pulse	Nabız
-	Push	İtme
+	Push	Aktar
 	Put a picture in the selected node's picture placeholder	Seçili düğümün resim yer tutucusuna resim koy
 	Quarterly	Üç Aylık
 	Quick\nStyles	Hızlı\nStiller
@@ -1095,7 +1095,7 @@
 	Reset Style	Stili Sıfırla
 	Reset to Defaults	Varsayılanlara Sıfırla
 	Resize shape to fit text	Şekli metne sığacak şekilde boyutlandır
-	Resolve	Çöz
+	Resolve	Çözüldü
 	Resolve Thread	Yazışmayı Çözümle
 	Return	Dön
 	Return to the audience window to resume the connection.	Bağlantıyı sürdürmek için izleyici penceresine dön.
@@ -1103,7 +1103,7 @@
 	Reuse Slides (Keep Source Formatting)…	Slaytları Yeniden Kullan (Kaynak Biçimi Koru)…
 	Reuse Slides needs the desktop app	Slaytları Yeniden Kullan masaüstü uygulaması gerektirir
 	Reuse Slides…	Slaytları Yeniden Kullan…
-	Reveal	Açığa Çık
+	Reveal	Göster
 	Revisions	Düzeltmeler
 	Rewind after Playing	Oynattıktan Sonra Başa Sar
 	Ribbon Tab	Şerit Sekmesi
@@ -1125,7 +1125,7 @@
 	Rotation (°):	Döndürme (°):
 	Rotation {rot}°, brightness {brightness}, contrast {contrast}	Döndürme {rot}°, parlaklık {brightness}, karşıtlık {contrast}
 	Round Dot	Yuvarlak Nokta
-	Rounded	Yuvarlak
+	Rounded	Yuvarlatılmış
 	Run program:	Program çalıştır:
 	S Curve 1	S Eğrisi 1
 	S Curve 2	S Eğrisi 2
@@ -1136,9 +1136,9 @@
 	Save to the page	Sayfaya kaydet
 	Saved {name}	{name} kaydedildi
 	Saving a copy needs a file picker, which this window doesn't have.	Kopya kaydetmek için dosya seçici gerekir, bu pencerede yok.
-	Scale Height	Ölçek Yüksekliği
-	Scale Width	Ölçek Genişliği
-	Scale X	Ölçek X
+	Scale Height	Yükseklik Ölçeği
+	Scale Width	Genişlik Ölçeği
+	Scale X	X Ölçeği
 	Scale Y	Y Ölçeği
 	Scale height	Yükseklik ölçeği
 	Scale height (%):	Yükseklik ölçeği (%):
@@ -1176,7 +1176,7 @@
 	Selection Pane…	Seçim Bölmesi…
 	Send\nBackward	Arkaya\nGönder
 	Sentence case.	Cümle düzeni.
-	Set Text	Metni Ayarla
+	Set Text	Metin Ayarla
 	Set Transparent Color	Saydam Rengi Ayarla
 	Set Transparent Color: click the colour in the picture (Esc cancels)	Saydam Rengi Ayarla: resimdeki renge tıkla (Esc iptal eder)
 	Set Up\nSlide Show	Slayt Gösterisi\nAyarları
@@ -1190,7 +1190,7 @@
 	Shape\nStyles	Şekil\nStilleri
 	Shape Fill	Şekil Dolgusu
 	Shape Format	Şekil Biçimi
-	Shape Outline	Şekil Çizgisi
+	Shape Outline	Şekil Ana Hattı
 	Show\nComments	Yorumları\nGöster
 	Show Media Controls	Medya Denetimlerini Göster
 	Show Slide	Slaytı Göster
@@ -1215,7 +1215,7 @@
 	Size and Position	Boyut ve Konum
 	Size and Position…	Boyut ve Konum…
 	Slate	Arduvaz
-	Slide	Öteleme
+	Slide	Slayt
 	Slide\nMaster	Asıl\nSlayt
 	Slide\nNumber	Slayt\nNumarası
 	Slide\nSize	Slayt\nBoyutu
@@ -1269,14 +1269,14 @@
 	Smooth Corners	Köşeleri Yumuşat
 	Smooth Point	Yumuşak Nokta
 	Smoothly	Yumuşak geçişle
-	Snap	Yapış
+	Snap	Yapıştır
 	Snap objects to grid	Nesneleri ızgaraya yasla
 	Snap objects to other objects	Nesneleri diğer nesnelere yasla
 	Soft Edges	Yumuşak Kenarlar
 	Soft edge	Yumuşak kenar
 	Soft round	Yumuşak yuvarlak
 	Softmetal	Yumuşak metal
-	Solid	Sürekli
+	Solid	Düz
 	Solid diamond	Dolu elmas
 	Solid fill	Düz dolgu
 	Solid line	Düz çizgi
@@ -1333,7 +1333,7 @@
 	Surface	Yüzey
 	Swedish	İsveççe
 	Switch	Değiş
-	Swivel	Çevir
+	Swivel	Dönme
 	Swoosh	Hışırtı
 	System language	Sistem dili
 	Tab stop position (in):	Sekme durağı konumu (inç):
@@ -1356,7 +1356,7 @@
 	Text Fill	Metin Dolgusu
 	Text Highlight Color	Metin Vurgu Rengi
 	Text Options	Metin Seçenekleri
-	Text Outline	Metin Anahattı
+	Text Outline	Metin Ana Hattı
 	Text Pane	Metin Bölmesi
 	Text Shadow	Metin Gölgesi
 	Text Transform	Metin Dönüştürme
@@ -1419,7 +1419,7 @@
 	Transparent background	Saydam arka plan
 	Trapezoid	Yamuk
 	Trigger	Tetikleyici
-	Trim	Kırpma
+	Trim	Kırp
 	Trim Media	Medyayı Kırp
 	Turns	Dönüşler
 	Two pt	İki pt
@@ -1446,7 +1446,7 @@
 	Very loose	Çok geniş
 	Very tight	Çok dar
 	Video from File…	Dosyadan Video…
-	Volume	Cilt
+	Volume	Ses Düzeyi
 	Vortex	Girdap
 	Waiting for the audience window…	İzleyici penceresi bekleniyor…
 	Warm matte	Sıcak mat
@@ -1472,7 +1472,7 @@
 	Wind	Rüzgâr
 	Window title bar	Pencere başlık çubuğu
 	Wipe	Silme
-	With	İle
+	With	Birlikte
 	With Previous	Öncekiyle Birlikte
 	With:	Yeni:
 	WordArt style {n}	WordArt stili {n}
@@ -1493,7 +1493,7 @@
 	[No Sound]	[Ses Yok]
 	[Stop Previous Sound]	[Önceki Sesi Durdur]
 	a dictionaries folder	bir sözlük klasörü
-	in	giriş
+	in	inç
 	nothing to print: no presentation is open	yazdırılacak bir şey yok: açık sunu yok
 	open a presentation first	önce bir sunu aç
 	open the presentation to compare first	önce karşılaştırılacak sunuyu aç

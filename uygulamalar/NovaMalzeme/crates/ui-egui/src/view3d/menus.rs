@@ -346,7 +346,7 @@ fn display(app: &mut MaterialCraftApp, ui: &mut Ui) {
     toggle(app, ui, "Backface culling", "backfaceCulling", backface_culling);
     toggle(app, ui, "Bounding box", "boundingBox", bounding_box);
     toggle(app, ui, "Grid", "grid", show_grid);
-    if MenuItem::new(tr("Light")).check(light_helpers).keep_open(true).tooltip(tr("Show the positions of created point lights")).show(ui).ran {
+    if MenuItem::new(tr("Lights")).check(light_helpers).keep_open(true).tooltip(tr("Show the positions of created point lights")).show(ui).ran {
         app.run("view.3d", json!({"lightHelpers": !light_helpers}));
     }
 

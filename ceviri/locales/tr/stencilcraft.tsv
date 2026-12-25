@@ -13,9 +13,9 @@
 	Add shape to operation	Şekli işleme ekle
 	Align	Hizala
 	All	Tümü
-	All Artwork Above	Yukarıdaki Tüm Sanat Eserleri
+	All Artwork Above	Üstteki Tüm Çizimler
 	All Text Objects	Tüm Metin Nesneleri
-	All on Same Layers	Hepsi Aynı Katmanlarda
+	All on Same Layers	Aynı Katmanlardaki Tümü
 	Angle	Açı
 	Appearance	Görünüm
 	Apply	Uygula
@@ -26,10 +26,10 @@
 	Auto (Match System)	Otomatik (Sisteme Uy)
 	Auto Spell Check	Otomatik Yazım Denetimi
 	Average	Ortalama
-	Bevel	Eğim
+	Bevel	Pah
 	Blank	Boş
 	Blank Document Presets ({count})	Boş Belge Hazır Ayarları ({count})
-	Bleed	kanama
+	Bleed	Taşma payı
 	Bold	Kalın
 	Bounding box preview	Sınırlayıcı kutu önizlemesi
 	Brightness	Parlaklık
@@ -53,7 +53,7 @@
 	Character spacing	Karakter aralığı
 	Check Spelling…	Yazımı Denetle…
 	Choose Select	Seç aracına geç
-	Clean Up…	Temizleme…
+	Clean Up…	Temizle…
 	Clear	Temizle
 	Clear Guides	Kılavuzları Temizle
 	Clipboard image dimensions do not match.	Panodaki görüntünün boyutları uyuşmuyor.
@@ -69,19 +69,19 @@
 	Contiguous	Bitişik
 	Contour	Kontur
 	Contours	Konturlar
-	Contrast	Kontrast
+	Contrast	Karşıtlık
 	Contributor credits unavailable	Katkıda bulunanlar listesi kullanılamıyor
 	Convert Anchor Point	Bağlantı Noktasını Dönüştür
 	Convert to Shape	Şekle Dönüştür
 	Copy	Kopyala
 	Copyright Symbol	Telif Hakkı Sembolü
 	Corner	Köşe
-	Count	Sayım
+	Count	Sayı
 	Create	Oluştur
-	Create Outlines	Anahatlar Oluştur
-	Create Trim Marks	Kesim İşaretleri Oluşturun
+	Create Outlines	Ana Hat Oluştur
+	Create Trim Marks	Kesim İşareti Oluştur
 	Crop	Kırp
-	Crop Image	Resmi kırp
+	Crop Image	Görüntüyü Kırp
 	Cross hatch	Çapraz tarama
 	Custom	Özel
 	Custom Dictionary	Özel Sözlük
@@ -100,7 +100,7 @@
 	Delete Layer	Katmanı Sil
 	Delete Point	Noktayı Sil
 	Delete Points	Noktaları Sil
-	Delete Preset	Ön Ayarı Sil
+	Delete Preset	Hazır Ayarı Sil
 	Deselect	Seçimi Kaldır
 	Deselect All	Tümünün Seçimini Kaldır
 	Design File Compatibility	Tasarım Dosyası Uyumluluğu
@@ -113,11 +113,11 @@
 	Distort	Çarpıt
 	Distribute Horizontally	Yatay Olarak Dağıt
 	Distribute Vertically	Dikey Olarak Dağıt
-	Distribute spacing	Aralığı dağıt
+	Distribute spacing	Aralığı eşitle
 	Divide	Böl
 	Document	Belge
 	Document Setup…	Belge Düzeni…
-	Documentation	Dokümantasyon
+	Documentation	Belgeler
 	Done	Bitti
 	Duplicate	Çoğalt
 	Edit	Düzen
@@ -130,15 +130,15 @@
 	Effects	Efektler
 	Ellipse	Elips
 	Ellipses (…)	Üç nokta (…)
-	Em Space	Em Boşluk
-	En Space	En Boşluk
+	Em Space	Geniş Boşluk
+	En Space	Yarım Geniş Boşluk
 	En and em dashes (– —)	Kısa ve uzun tireler (– —)
 	Enter address manually	Adresi elle gir
 	Entire Font	Yazı Tipinin Tamamı
 	Envelope Options…	Zarf Seçenekleri…
 	Eraser	Silgi
 	Erase…	Sil…
-	Exclude	Hariç tut
+	Exclude	Kesişeni Çıkar
 	Expand	Genişlet
 	Expand Appearance	Görünümü Genişlet
 	Expand Shape	Şekli Genişlet
@@ -152,15 +152,15 @@
 	Extract profiles	Profilleri çıkar
 	File	Dosya
 	File Info…	Dosya Bilgileri…
-	Fill	Doldur
-	Fill & Stroke	Doldur ve Konturla
+	Fill	Dolgu
+	Fill & Stroke	Dolgu ve Kontur
 	Fill Color	Dolgu Rengi
 	Filter shortcuts	Kısayolları süz
 	Filters	Filtreler
 	Find Font…	Yazı Tipi Bul…
 	Find Next	Sonrakini Bul
 	Find and Replace…	Bul ve Değiştir…
-	Fisheye	Balık Gözü
+	Fisheye	Balıkgözü
 	Fit	Sığdır
 	Fit the mat and board (F)	Matı ve tablayı sığdır (F)
 	Fit to Page	Sayfaya Sığdır
@@ -177,7 +177,7 @@
 	Font Size	Yazı Tipi Boyutu
 	Fonts	Yazı Tipleri
 	Format support is not a guarantee of compatibility with every design or model.	Biçim desteği her tasarım veya modelle uyumluluğu garanti etmez.
-	Free Distort	Serbest Deformasyon
+	Free Distort	Serbest Çarpıtma
 	Freehand	Serbest El
 	Full Screen Mode	Tam Ekran Modu
 	G-code lines	G-code satırı
@@ -202,13 +202,13 @@
 	High Pass	Yüksek Geçiş
 	History	Geçmiş
 	History…	Geçmiş…
-	Home	Ana sayfa
+	Home	Ana Sayfa
 	Horizontal	Yatay
 	Horizontal & Vertical Align Center	Yatay ve Dikey Hizalama Merkezi
-	Horizontal Distribute Center	Yatay Dağıtım Merkezi
+	Horizontal Distribute Center	Yatay Ortaya Dağıt
 	Horizontal Distribute Left	Yatay Sola Dağıt
 	Horizontal Distribute Right	Yatay Sağa Dağıt
-	Horizontal Distribute Space	Yatay Dağıtım Alanı
+	Horizontal Distribute Space	Yatay Aralığı Eşitle
 	How many times the operation runs.	İşlemin kaç kez çalışacağı.
 	Image	Görüntü
 	Image Trace	Görüntü İzleme
@@ -218,7 +218,7 @@
 	Import profiles	Profilleri içe aktar
 	Inches	İnç
 	Include registration marks	Hizalama işaretlerini ekle
-	Increment angle	Artış açısı
+	Increment angle	Açı adımı
 	Inner	İç
 	Intersect	Kesiştir
 	Invalid clipboard transform.	Geçersiz pano dönüşümü.
@@ -238,29 +238,29 @@
 	Layer	Katman
 	Layers	Katmanlar
 	Left	Sol
-	Libraries	Kütüphaneler
-	Library	Kütüphane
+	Libraries	Kitaplıklar
+	Library	Kitaplık
 	Library…	Kitaplık…
-	Light	Hafif
-	Line	Hat
+	Light	Açık
+	Line	Çizgi
 	Line Spacing	Satır Aralığı
 	Lines	Çizgiler
-	Lock	Kilit
+	Lock	Kilitle
 	Lock Guides	Kılavuzları Kilitle
 	Low	Düşük
 	Maintenance	Bakım
-	Make Compound Path	Bileşik Yol Yap
-	Make Guides	Kılavuzlar Oluşturun
-	Make and Expand	Yap ve Genişlet
-	Make with Mesh…	Mesh ile Yap…
-	Make with Top Object	Üst Nesneyle Yap
+	Make Compound Path	Bileşik Yol Oluştur
+	Make Guides	Kılavuz Yap
+	Make and Expand	Oluştur ve Genişlet
+	Make with Mesh…	Ağ ile Oluştur…
+	Make with Top Object	Üstteki Nesneyle Oluştur
 	Matless compatible material	Mat gerektirmeyen uyumlu malzeme
 	Measure	Ölçü
 	Merge	Birleştir
 	Merge…	Birleştir…
 	Millimetres	Milimetre
-	Minus Back	Eksi Geri
-	Minus Front	Eksi Ön
+	Minus Back	Arkayı Çıkar
+	Minus Front	Önü Çıkar
 	Mirror	Yansıt
 	Mirror on material	Malzeme üzerinde aynala
 	Missing clipboard image.	Panodaki görüntü eksik.
@@ -273,12 +273,12 @@
 	NOVA Kesim cannot start	NOVA Kesim başlatılamıyor
 	NOVA Kesim could not prepare its launch profile and has not started.	NOVA Kesim açılış profilini hazırlayamadı ve başlamadı.
 	Name	Ad
-	New from Template…	Şablondan yeni…
+	New from Template…	Şablondan Yeni…
 	New operation from all selected	Tüm seçilenlerden yeni işlem
 	New profile	Yeni profil
 	New…	Yeni…
-	Next Object Above	Yukarıdaki Sonraki Nesne
-	Next Object Below	Sonraki Nesne Aşağıda
+	Next Object Above	Üstteki Sonraki Nesne
+	Next Object Below	Alttaki Sonraki Nesne
 	No Craft artwork on the clipboard.	Panoda uygun çizim yok.
 	No Fill	Dolgu Yok
 	No Recent Documents	Son Kullanılan Belge Yok
@@ -291,23 +291,23 @@
 	Nothing visible to copy.	Kopyalanacak görünür bir şey yok.
 	Object	Nesne
 	Objects	Nesneler
-	Offset	Kaydırma
-	Offset Path…	Ofset Yolu…
-	Offset…	Kaydırma…
+	Offset	Kayma
+	Offset Path…	Yolu Kaydır…
+	Offset…	Kaydır…
 	Opacity	Opaklık
 	Open	Aç
-	Open Paths	Yolları Aç
+	Open Paths	Açık Yollar
 	Open folder	Klasörü aç
 	Open…	Aç…
 	Operations	İşlemler
 	Options…	Seçenekler…
-	Orientation	Oryantasyon
+	Orientation	Yön
 	Ornaments	Süsler
 	Other Layers	Diğer Katmanlar
 	Outline	Ana Hat
-	Outline Stroke	Anahat Konturu
+	Outline Stroke	Konturu Ana Hatta Çevir
 	Outline only	Yalnızca anahat
-	Outline view	Anahat görünümü
+	Outline view	Ana hat görünümü
 	PNG: Autotrace (cut round transparency)	PNG: Otomatik izle (saydamlığın çevresinden kes)
 	Packet size	Paket boyutu
 	Page	Sayfa
@@ -322,7 +322,7 @@
 	Paste in Back	Arkaya Yapıştır
 	Paste in Front	Öne Yapıştır
 	Paste in Place	Yerine Yapıştır
-	Paste without Formatting	Formatlamadan Yapıştır
+	Paste without Formatting	Biçimsiz Yapıştır
 	Pasted compatible artwork. Some objects or styling were simplified or omitted.	Uyumlu çizim yapıştırıldı. Bazı nesneler veya stiller sadeleştirildi ya da atlandı.
 	Path	Yol
 	Paths	Yollar
@@ -333,7 +333,7 @@
 	Pixel Preview	Piksel Önizlemesi
 	Placed Images	Yerleştirilen Görüntüler
 	Place…	Yerleştir…
-	Points	Punto
+	Points	Nokta
 	Polygon	Çokgen
 	Portrait	Dikey
 	Preferences	Tercihler
@@ -354,29 +354,29 @@
 	Properties	Özellikler
 	Punctuation	Noktalama işaretleri
 	Quality	Kalite
-	Quit	Çıkış
+	Quit	Çık
 	Radial	Radyal
 	Rasterize…	Rasterleştir…
 	Reading the preview…	Önizleme okunuyor…
-	Recent	Son
+	Recent	Son Kullanılanlar
 	Recent ({count})	Son Kullanılanlar ({count})
 	Recent Fonts	Son Yazı Tipleri
 	Recolor	Yeniden renklendir
-	Recolor Artwork	Resmi Yeniden Renklendir
+	Recolor Artwork	Çizimi Yeniden Renklendir
 	Rectangle	Dikdörtgen
 	Redo	Yinele
 	Reference only. This does not select or configure a device.	Yalnızca bilgi içindir. Bir cihazı seçmez veya ayarlamaz.
 	Reference vendor	Bilgi alınan üretici
 	Refresh preview	Önizlemeyi yenile
 	Registered Trademark Symbol	Kayıtlı Ticari Marka Sembolü
-	Registration Marks	Kayıt İşaretleri
+	Registration Marks	Hizalama İşaretleri
 	Regular	Normal
-	Release	Sürüm
-	Release Compound Path	Bileşik Yolu Serbest Bırak
-	Release Guides	Sürüm Kılavuzları
+	Release	Çöz
+	Release Compound Path	Bileşik Yolu Çöz
+	Release Guides	Kılavuzları Çöz
 	Remaining cutter jobs cancelled.	Kalan kesici işleri iptal edildi.
 	Remove this portable marker and restart NOVA Kesim Nightly:	Bu taşınabilir işaret dosyasını kaldır ve NOVA Kesim Nightly'yi yeniden başlat:
-	Rename	Yeniden adlandır
+	Rename	Yeniden Adlandır
 	Replaces each selected shape's bounding box with an evenly spaced grid of cut rectangles.	Seçili her şeklin sınırlayıcı kutusunu eşit aralıklı kesim dikdörtgenlerinden bir ızgarayla değiştirir.
 	Replicate	Çoğalt
 	Reselect	Yeniden Seç
@@ -384,7 +384,7 @@
 	Reset Bounding Box	Sınırlayıcı Kutuyu Sıfırla
 	Reset Rotate View	Döndürme Görünümünü Sıfırla
 	Reset Workspace	Çalışma Alanını Sıfırla
-	Reset with Warp…	Warp ile Sıfırla…
+	Reset with Warp…	Çarpıtma ile Sıfırla…
 	Restore	Geri yükle
 	Restore Factory Defaults…	Fabrika Ayarlarına Dön…
 	Reverse Path Direction	Yol Yönünü Ters Çevir
@@ -401,7 +401,7 @@
 	Row Gutter	Satır Aralığı
 	Rulers	Cetveller
 	Runs as	Çalışma biçimi
-	Same	Aynı
+	Same	Aynı Olanlar
 	Saturation	Doygunluk
 	Save	Kaydet
 	Save As…	Farklı Kaydet…
@@ -411,9 +411,9 @@
 	Save as Template…	Şablon Olarak Kaydet…
 	Save the document before showing it in a folder.	Klasörde göstermeden önce belgeyi kaydet.
 	Scale	Ölçekle
-	Scale Text Attributes	Metin Niteliklerini Ölçeklendir
-	Scale…	Ölçek…
-	Segments	Segmentler
+	Scale Text Attributes	Metin Özelliklerini Ölçekle
+	Scale…	Ölçekle…
+	Segments	Parçalar
 	Select	Seç
 	Select All	Tümünü Seç
 	Select by Color	Renge Göre Seç
@@ -421,14 +421,14 @@
 	Send Backward	Arkaya Gönder
 	Send to Back	En Arkaya Gönder
 	Sending	Gönderme
-	Sentence case	Cümle durumu
+	Sentence case	Cümle düzeni
 	Serpentine	Kıvrımlı
 	Set AutoBlade depth	AutoBlade derinliğini ayarla
 	Shape	Şekil
 	Shapes fully inside	Tamamen içeride kalan şekiller
 	Shapes touching the box	Kutuya değen şekiller
-	Shear	Kesme
-	Shear…	Kesme…
+	Shear	Eğ
+	Shear…	Eğ…
 	Sheet Height	Sayfa Yüksekliği
 	Sheet Width	Sayfa Genişliği
 	Show All	Tümünü Göster
@@ -448,9 +448,9 @@
 	Smart Punctuation	Akıllı Noktalama
 	Smart Punctuation…	Akıllı Noktalama…
 	Smart quotes (“ ” ‘ ’)	Akıllı tırnaklar (“ ” ‘ ’)
-	Smooth	Pürüzsüz
+	Smooth	Yumuşat
 	Snap to Grid	Izgaraya Yapış
-	Snap to Point	Noktaya Yasla
+	Snap to Point	Noktaya Yapış
 	Solid fill	Düz dolgu
 	Space+drag or middle-drag to pan · wheel to zoom	Kaydırmak için Boşluk+sürükle veya orta tuşla sürükle · yakınlaştırmak için tekerlek
 	Spacing	Aralık
@@ -490,31 +490,31 @@
 	This profile uses file export in Make.	Bu profil Üret bölümünde dosya dışa aktarmayı kullanır.
 	Threshold	Eşik
 	Tile Area	Döşeme Alanı
-	Title Case	Başlık Durumu
+	Title Case	Her Sözcüğün İlki Büyük
 	Toggle tool rail columns	Araç çubuğu sütunlarını değiştir
 	Tolerance	Tolerans
 	Too many clipboard image pixels.	Panodaki görüntüde çok fazla piksel var.
 	Tool	Araç
 	Tools	Araçlar
 	Tools: action after tool use	Araçlar: kullanım sonrası eylem
-	Trace	İz
+	Trace	İzle
 	Track enhancing	İz iyileştirme
-	Tracking	İzleme
+	Tracking	Harf Aralığı
 	Transform	Dönüştür
 	Transform Again	Yeniden Dönüştür
 	Transform Each…	Her Birini Dönüştür…
 	Transform each object about its own centre	Her nesneyi kendi merkezine göre dönüştür
 	Transparency	Saydamlık
-	Trim View	Görünümü Kırp
+	Trim View	Kesim Görünümü
 	Tutorials	Öğreticiler
 	Twist	Büküm
-	Type	Metin
-	Type on a Path	Bir Yola Yazın
+	Type	Yazı
+	Type on a Path	Yol Üzerinde Yazı
 	UPPERCASE	BÜYÜK HARF
 	Undo	Geri Al
 	Ungroup	Grubu çöz
 	Ungroup selected	Seçilenlerin grubunu çöz
-	Unite	Birleşin
+	Unite	Birleştir
 	Units	Birimler
 	Unlock All	Tümünün Kilidini Aç
 	Unsaved	Kaydedilmedi
@@ -522,12 +522,12 @@
 	Update Selection	Seçimi Güncelle
 	Use cut area as page size	Kesim alanını sayfa boyutu yap
 	Use default hairline	Varsayılan kıl çizgiyi kullan
-	Variation	Varyasyon
+	Variation	Çeşit
 	Vertical	Dikey
-	Vertical Distribute Bottom	Dikey Dağıtım Alt
-	Vertical Distribute Center	Dikey Dağıtım Merkezi
-	Vertical Distribute Space	Dikey Dağıtım Alanı
-	Vertical Distribute Top	Dikey Dağıt Üst
+	Vertical Distribute Bottom	Dikey Alta Dağıt
+	Vertical Distribute Center	Dikey Ortaya Dağıt
+	Vertical Distribute Space	Dikey Aralığı Eşitle
+	Vertical Distribute Top	Dikey Üste Dağıt
 	View	Görünüm
 	Visibility	Görünürlük
 	Warning: {count} shape(s) extend past the page and their parts outside it are on no sheet. Move them onto the page or enlarge it	Uyarı: {count} şekil sayfanın dışına taşıyor ve dışarıda kalan parçaları hiçbir sayfada yer almıyor. Şekilleri sayfaya taşı veya sayfayı büyüt
@@ -537,9 +537,9 @@
 	When drag selecting	Sürükleyerek seçerken
 	Width	Genişlik
 	Window	Pencere
-	Zoom	Yakınlaştır
+	Zoom	Yakınlaştırma
 	Zoom In	Yakınlaştır
 	Zoom Out	Uzaklaştır
-	Zoom to Selection	Seçimi Yakınlaştır
+	Zoom to Selection	Seçime Yakınlaştır
 	lowercase	küçük harf
 	the library is at its profile limit: the rest were not extracted	kitaplık profil sınırına ulaştı: kalanlar çıkarılmadı

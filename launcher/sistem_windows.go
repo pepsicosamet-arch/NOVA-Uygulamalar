@@ -24,7 +24,7 @@ func pencereAc(adres, profil string) error {
 	}
 	for _, p := range aday {
 		if _, err := os.Stat(p); err == nil {
-			return exec.Command(p, "--app="+adres, "--window-size=1180,800", "--user-data-dir="+profil, "--no-first-run", "--no-default-browser-check").Start()
+			return exec.Command(p, "--app="+adres, "--window-size=1280,880", "--user-data-dir="+profil, "--no-first-run", "--no-default-browser-check").Start()
 		}
 	}
 	return errors.New("Edge ya da Chrome bulunamadı")

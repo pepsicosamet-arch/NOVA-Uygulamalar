@@ -1,135 +1,129 @@
 'use strict';
-const $ = s => document.querySelector(s);
+const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 let anahtar = location.hash.slice(1);
 try { anahtar ? sessionStorage.setItem('n', anahtar) : anahtar = sessionStorage.getItem('n') || ''; } catch {}
 history.replaceState(null, '', '/');
-const RENK = {"foto": "#b32a1a", "isik": "#b85b06", "vektor": "#075a5c", "film": "#33249b", "efekt": "#7a1763", "tasarim": "#35600f", "pdf": "#861527", "yazi": "#17409c", "tablo": "#0b5436", "sunum": "#9a3e08", "miksaj": "#0a5470", "animasyon": "#7f4a05", "arayuz": "#8a1740", "cizim": "#134a86", "doku": "#4c2183", "malzeme": "#3a3c47", "kesim": "#7f2410", "atolye": "#263089", "indirici": "#8f1220"};
-const OZELLIK = {"foto": ["Katmanlar, maskeler ve ayar katmanları", "Fırçalar ve metin araçları"], "isik": ["Fotoğraf arşivini düzenleme", "RAW dosyaları özgün hâline dokunmadan işleme"], "vektor": ["Kalem, şekil ve metin araçları", "SVG, PDF ve EPS çıktısı"], "film": ["Zaman çizelgesinde kurgu", "Renk düzeltme ve ses miksajı"], "efekt": ["Anahtar kare animasyonu", "Katman birleştirme ve metin canlandırma"], "tasarim": ["Çok sayfalı düzen ve metin akışı", "Baskıya hazır PDF"], "pdf": ["Sayfa birleştirme ve bölme", "Form doldurma, imza ve parola"], "yazi": ["Biçimlendirme, tablo ve görsel", "DOCX, ODT ve PDF uyumu"], "tablo": ["Formül ve grafikler", "Koşullu biçimlendirme"], "sunum": ["Slayt hazırlama", "Sunum yapma"], "miksaj": ["Çok kanallı kayıt ve kurgu", "Ses miksajı"], "animasyon": ["Vektör tabanlı 2B animasyon", "Ara kare üretimi"], "arayuz": ["Uygulama ekranı tasarımı", "Prototip ve otomatik yerleşim"], "cizim": ["Ölçülü teknik çizim", "Komut satırıyla çizim"], "doku": ["3B modelin üstüne doğrudan boyama", "Katmanlı doku"], "malzeme": ["Düğüm tabanlı malzeme üretimi"], "kesim": ["Lazer, vinil ve bıçak kesimi için hazırlık"], "atolye": ["Yazılımın nasıl çalıştığını inceleme", "Kendi sürümünü geliştirme"], "indirici": ["YouTube, Instagram, TikTok ve 1000’den fazla site", "4K’ya kadar video ya da MP3", "Oynatma listesini tek seferde indirme"]};
-const BASLIK = { '': 'Tüm uygulamalar', kurulu: 'Kurulu uygulamalar', guncel: 'Güncellemeler', g: 'Görsel', v: 'Video ve ses', b: 'Belge', u: 'Teknik' };
-let D = null, vitrinId = '', sonVitrin = '', sonHizli = '', detayId = '', hiz = { t: 0, b: 0, v: 0 }, grup = '', sonHtml = '';
+// Her uygulamanın kendi rengi: açık ton, koyu ton
+const RENK = { foto: ['#f2643d', '#b32a1a'], isik: ['#f3a01f', '#a34f04'], vektor: ['#12a594', '#075a5c'], film: ['#6a5ae8', '#33249b'], efekt: ['#d6409f', '#7a1763'], tasarim: ['#6fa52a', '#35600f'], pdf: ['#dc3b4d', '#861527'], yazi: ['#3a76ea', '#17409c'], tablo: ['#1f9d61', '#0b5436'], sunum: ['#e8782a', '#9a3e08'], miksaj: ['#1a9fc0', '#0a5470'], animasyon: ['#cf8a10', '#7f4a05'], arayuz: ['#e0486c', '#8a1740'], cizim: ['#3587d6', '#134a86'], doku: ['#9355cf', '#4c2183'], malzeme: ['#7c7f8c', '#3a3c47'], kesim: ['#d9512c', '#7f2410'], atolye: ['#5063d8', '#263089'], indirici: ['#c43a2c', '#4d0b16'] };
+const OZELLIK = { foto: ['Katmanlar, maskeler ve ayar katmanları', 'Fırçalar ve metin araçları'], isik: ['Fotoğraf arşivini düzenleme', 'RAW dosyaları özgün hâline dokunmadan işleme'], vektor: ['Kalem, şekil ve metin araçları', 'SVG, PDF ve EPS çıktısı'], film: ['Zaman çizelgesinde kurgu', 'Renk düzeltme ve ses miksajı'], efekt: ['Anahtar kare animasyonu', 'Katman birleştirme ve metin canlandırma'], tasarim: ['Çok sayfalı düzen ve metin akışı', 'Baskıya hazır PDF'], pdf: ['Sayfa birleştirme ve bölme', 'Form doldurma, imza ve parola'], yazi: ['Biçimlendirme, tablo ve görsel', 'DOCX, ODT ve PDF uyumu'], tablo: ['Formül ve grafikler', 'Koşullu biçimlendirme'], sunum: ['Slayt hazırlama', 'Sunum yapma'], miksaj: ['Çok kanallı kayıt ve kurgu', 'Ses miksajı'], animasyon: ['Vektör tabanlı 2B animasyon', 'Ara kare üretimi'], arayuz: ['Uygulama ekranı tasarımı', 'Prototip ve otomatik yerleşim'], cizim: ['Ölçülü teknik çizim', 'Komut satırıyla çizim'], doku: ['3B modelin üstüne doğrudan boyama', 'Katmanlı doku'], malzeme: ['Düğüm tabanlı malzeme üretimi'], kesim: ['Lazer, vinil ve bıçak kesimi için hazırlık'], atolye: ['Yazılımın nasıl çalıştığını inceleme', 'Kendi sürümünü geliştirme'], indirici: ['YouTube, Instagram, TikTok ve 1000’den fazla site', '4K’ya kadar video ya da MP3'] };
+const TUR = { g: 'Görsel', v: 'Video ve ses', b: 'Belge', u: 'Teknik' };
+const HESAP = [['instagram', 'Instagram', '@xsametsahinx'], ['tiktok', 'TikTok', '@xsametsahinx'], ['youtube', 'YouTube', '@xsametsahinx'], ['x', 'X', '@xsametsahinx'], ['github', 'GitHub', 'pepsicosamet-arch'], ['eposta', 'E-posta', 'samet.sahin.iletisim@gmail.com']];
+const PROJE = [['asistan', 'NOVA', 'Türkçe konuşan, sesli masaüstü asistanı', 'Windows'], ['novasite', 'NOVA İndirici', 'Video ve ses indirme', 'Windows, Mac, Android'], ['studyo', 'NOVA Stüdyo', 'Yapay zekâ ile görsel ve video üretimi', 'Windows'], ['canli', 'NOVA Canlı', 'Çok kameralı canlı yayın ve prodüksiyon', 'Windows'], ['tv', 'NOVA TV', 'Televizyonlar için reklamsız ana ekran', 'Android TV'], ['yapayzeka', 'NOVA Yapay Zeka', '18 uzman ajandan oluşan yapay zekâ uygulaması', 'Windows'], ['sosyal', 'NOVA Sosyal', 'Telefona kurulan sosyal medya uygulaması', 'Android, iPhone'], ['voxiva', 'VOXIVA', 'Mesajlaşma, sesli ve görüntülü arama', 'voxiva.com.tr'], ['vuplix', 'VUPLIX', 'Sosyal ağ, kısa video ve canlı yayın', 'vuplix.com'], ['spilkent', 'Spil Kent Haber', 'Manisa odaklı haber sitesi', 'spilkenthaber.com']];
+let D = null, sayfa = 'kesfet', secili = '', hiz = { t: 0, b: 0, v: 0 }, zaman, bilgiZ;
+try { secili = localStorage.getItem('secili') || ''; } catch {}
+const son = new Map(); // öğe → son çizilen HTML
 const kac = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const mb = b => Math.round(b / 1e6) + ' MB';
+const mb = b => Math.max(1, Math.round(b / 1e6)) + ' MB', kisa = u => u.ad.replace('NOVA ', '');
 async function api(yol, m = 'POST', govde) {
   const r = await fetch('/api/' + yol, { method: m, headers: { 'X-Nova': anahtar }, body: govde && JSON.stringify(govde) });
   if (r.status === 403) throw Error('Bu pencerenin süresi doldu. NOVA Launcher’ı yeniden aç.');
-  const j = await r.json();
-  if (!r.ok) throw Error(j.hata);
-  return j;
+  const j = await r.json(); if (!r.ok) throw Error(j.hata[0].toLocaleUpperCase('tr') + j.hata.slice(1)); return j;
 }
-function soyle(t, h) { $('#bilgi').textContent = t; $('#bilgi').className = h ? 'h' : ''; }
-const surumler = v => v.split(/[.-]/).map(x => parseInt(x) || 0);
-function yeniMi(a, b) { const x = surumler(a), y = surumler(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; }
-const guncel = u => u.kurulu && u.url && yeniMi(u.surum, u.kurulu);
-const suruyor = u => u.is && !u.is.bitti;
-const icinde = (u, g) => !g || (g === 'kurulu' ? !!u.kurulu : g === 'guncel' ? !!guncel(u) : u.tur === g);
-function dugme(u) {
-  const i = kac(u.id);
-  return suruyor(u) ? `<button data-i="iptal/${i}">İptal</button>`
-      : u.kurulu ? `${guncel(u) ? `<button class="dolu" data-i="kur/${i}">Güncelle</button>` : ''}<button class="${guncel(u) ? '' : 'dolu'}" data-i="ac/${i}">Aç</button>`
-      : u.url ? `<button class="dolu" data-i="kur/${i}">Kur, ${mb(u.boyut)}</button>` : '<span>Yakında</span>';
+function soyle(t, kal) { $('#bilgi').textContent = t; clearTimeout(bilgiZ); if (t && !kal) bilgiZ = setTimeout(() => $('#bilgi').textContent = '', 5000); }
+const parca = v => v.split(/[.-]/).map(x => parseInt(x) || 0);
+function yeniMi(a, b) { const x = parca(a), y = parca(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; }
+const guncel = u => u.kurulu && u.url && yeniMi(u.surum, u.kurulu), suruyor = u => u.is && !u.is.bitti;
+const oran = u => u.is && u.is.toplam ? Math.min(100, u.is.alinan / u.is.toplam * 100) : 0;
+const asama = u => u.is.asama === 'indiriliyor' ? `İndiriliyor, ${mb(u.is.alinan)} / ${mb(u.is.toplam)}` : u.is.asama[0].toLocaleUpperCase('tr') + u.is.asama.slice(1);
+// Yalnızca değişen yeri çizer; odağı korur
+function yaz(e, h) {
+  if (son.get(e) === h) return; const o = document.activeElement, k = e.contains(o) && (o.dataset.i || o.dataset.u);
+  e.innerHTML = h; son.set(e, h); if (k) $$('button', e).find(b => b.dataset.i === k || b.dataset.u === k)?.focus({ preventScroll: true });
 }
-// Vitrin: süren iş, bekleyen güncelleme ya da günün uygulaması
-function vitrin() {
-  const l = D.uygulamalar, h = l.filter(u => u.url || u.kurulu);
-  const u = l.find(suruyor) || l.find(guncel) || l.find(x => x.id === vitrinId) || h[Math.floor(Date.now() / 864e5) % h.length];
-  $('#vitrin').hidden = !u || !!$('#ara').value.trim() || !!grup;
-  if (!u) return;
-  vitrinId = u.id;
-  const m = suruyor(u) ? 'Şu an kuruluyor' : guncel(u) ? 'Yeni sürümü hazır' : u.aciklama;
-  const s = `<div><h2>${kac(u.ad)}</h2><p>${kac(m)}</p><div class="d">${dugme(u)}<button data-detay="${kac(u.id)}">Ayrıntılar</button></div></div><img src="simge/${kac(u.id)}.png" alt="">`;
-  if (s !== sonVitrin) { $('#vitrin').innerHTML = sonVitrin = s; $('#vitrin').style.setProperty('--r', RENK[u.id]); }
+function dugme(u, buyuk) {
+  const i = kac(u.id), a = kac(kisa(u)), et = t => buyuk ? '' : ` aria-label="${a}: ${t}"`;
+  if (suruyor(u)) return `<button data-i="iptal/${i}"${et('iptal et')}>İptal</button>`;
+  if (guncel(u)) return `<button class="ana" data-i="kur/${i}"${et('güncelle')}>Güncelle</button>${buyuk ? `<button data-i="ac/${i}">Aç</button>` : ''}`;
+  if (u.kurulu) return `<button class="ana" data-i="ac/${i}"${et('aç')}>Aç</button>`;
+  return u.url ? `<button${buyuk ? ' class="ana"' : ''} data-i="kur/${i}"${et('kur')}>Kur</button>` : '<span>Yakında</span>';
 }
-function hizli() {
-  const k = D.uygulamalar.filter(u => u.kurulu && !suruyor(u));
-  $('#hizli').hidden = !k.length || !!grup || !!$('#ara').value.trim();
-  const s = k.map(u => `<button data-i="ac/${kac(u.id)}"><img src="simge/${kac(u.id)}.png" alt="">${kac(u.ad.replace('NOVA ', ''))}</button>`).join('');
-  if (s !== sonHizli) $('#hizli>div').innerHTML = sonHizli = s;
+function satir(u, ayrinti) {
+  const p = u.is && u.is.hata ? `<p class="hata">${kac(u.is.hata)}</p>` : `<p>${suruyor(u) ? asama(u) : ayrinti ? ayrinti(u) : kac(u.aciklama)}</p>`;
+  return `<div class="sat"><img src="simge/${kac(u.id)}.png" alt=""><div><button class="ad" data-u="${kac(u.id)}">${kac(kisa(u))}</button>${p}</div><div class="is">${dugme(u)}</div></div>`;
 }
-// Alt çubuk: süren bütün indirmelerin toplamı ve hızı
+function sahne() {
+  const l = D.uygulamalar, u = l.find(x => x.id === secili) || l.find(guncel) || l[0];
+  if (!u) return; const yeni = $('#sahne').dataset.u !== u.id; secili = u.id;
+  if (yeni) {
+    const [a, b] = RENK[u.id] || ['#f2643d', '#b32a1a'], k = document.documentElement.style;
+    k.setProperty('--a', a); k.setProperty('--b', b);
+    $('#sahne').dataset.u = u.id; $('#sahne').className = u.id;
+    const g = $('#isaret'); g.src = RENK[u.id] ? `isaret/${u.id}.svg` : `simge/${u.id}.png`; g.classList.remove('gel'); void g.offsetWidth; g.classList.add('gel');
+  }
+  const alt = u.is && u.is.hata ? `<small class="hata">${kac(u.is.hata)}</small>` : `<small>${u.kurulu ? `Kurulu sürüm ${kac(u.kurulu)}${guncel(u) ? `, yenisi ${kac(u.surum)}` : ', güncel'}` : u.url ? `Sürüm ${kac(u.surum)}, ${mb(u.boyut)}, ücretsiz` : 'Hazırlanıyor'}</small>`;
+  yaz($('#sol'), `<h1>${kac(kisa(u))}</h1><p class="ne">${kac(u.aciklama)}</p><ul>${(OZELLIK[u.id] || []).map(x => `<li>${kac(x)}</li>`).join('')}</ul><div class="is">${suruyor(u) ? `<div class="sur"><p>${asama(u)}</p><div class="cubuk"><i style="width:${oran(u)}%"></i></div></div>` : ''}${dugme(u, 1)}${u.kurulu && !suruyor(u) ? `<button class="sade" data-sil="${kac(u.id)}">Kaldır</button>` : ''}</div>${alt}`);
+  yaz($('#raf'), l.map(x => `<button data-u="${kac(x.id)}" aria-pressed="${x === u}" title="${kac(x.ad)}" aria-label="${kac(x.ad)}${guncel(x) ? ', güncelleme var' : x.kurulu ? ', kurulu' : ''}"><img src="simge/${kac(x.id)}.png" alt=""><i class="${guncel(x) ? 'g' : x.kurulu ? 'k' : ''}"></i></button>`).join(''));
+}
+function kesfet() {
+  sahne();
+  yaz($('#turler'), Object.entries(TUR).map(([k, ad]) => `<div><h2>${ad}</h2>${D.uygulamalar.filter(u => u.tur === k).map(u => satir(u)).join('')}</div>`).join(''));
+}
+function kitaplik() {
+  const l = D.uygulamalar.filter(u => u.kurulu || suruyor(u));
+  yaz($('#kitaplik'), l.length ? `<div class="sayfa"><div class="bas"><div><h2>Kitaplığım</h2><p>${l.length} uygulama, toplam ${D.uygulamalar.length} uygulamadan</p></div><button id="klasor2">Kurulum klasörünü aç</button></div><div class="satirlar">${l.map(u => satir(u, x => guncel(x) ? `Yeni sürüm hazır: ${kac(x.surum)}` : `Sürüm ${kac(x.kurulu)}`)).join('')}</div></div>` : '<div class="sayfa"><div class="bos"><h2>Kitaplığın boş</h2><p>Keşfet’ten bir uygulama seçip Kur’a bas. Kurduğun her şey burada durur, tek tıkla açılır.</p><button class="ana" data-s="kesfet">Uygulamalara bak</button></div></div>');
+}
+function guncelle() {
+  const l = D.uygulamalar.filter(u => guncel(u) || (u.kurulu && suruyor(u))), b = l.filter(u => !suruyor(u));
+  yaz($('#guncel'), l.length ? `<div class="sayfa"><div class="bas"><div><h2>Güncellemeler</h2><p>${l.length} uygulamanın yeni sürümü var. Ayarların ve belgelerin korunur.</p></div>${b.length > 1 ? `<button class="ana" id="hepsi">Hepsini güncelle</button>` : ''}</div><div class="satirlar">${l.map(u => satir(u, x => `${kac(x.kurulu)} yerine ${kac(x.surum)}, ${mb(x.boyut)}`)).join('')}</div></div>` : `<div class="sayfa"><div class="bos"><h2>Her şey güncel</h2><p>${D.uyari ? 'Liste en son alınamadı: ' + kac(D.uyari) + '.' : 'Yeni sürüm çıkınca burada görünür. Launcher 10 dakikada bir kendisi bakar.'}</p><button id="yenile2">Şimdi denetle</button></div></div>`);
+}
+function hakkinda() {
+  const bag = ([k, ad, alt, sag]) => `<button class="bag" data-site="${k}"><b>${ad}</b><span>${alt}</span>${sag ? `<em>${sag}</em>` : ''}</button>`;
+  yaz($('#hakkinda'), `<div class="sayfa"><div class="ben"><img src="resim/samet.jpg" alt="Samet Şahin"><div><h1>Samet Şahin</h1><p class="rol">NOVA Launcher’ı geliştiren kişi</p><p class="soz">NOVA ailesini tasarlıyor ve geliştiriyorum. Yeni uygulamaları, güncellemeleri ve işin perde arkasını sosyal medyada paylaşıyorum.</p><div class="is"><button class="ana" id="wa2">WhatsApp’tan yaz</button><button data-site="instagram">Instagram’da takip et</button></div></div></div>
+<h2>Projelerim</h2><div class="iki">${PROJE.map(bag).join('')}</div><h2>Hesaplarım</h2><div class="iki">${HESAP.map(bag).join('')}</div>
+<p class="dip">NOVA Launcher ${kac(D.surum)}. © 2026 Samet Şahin. Launcher ve NOVA İndirici sıfırdan yazıldı. Diğer 18 uygulama, ArtCraft ekibinin MIT ve Apache-2.0 lisanslı <button data-site="acikkaynak">açık kaynak projelerinin</button> Türkçeleştirilmiş ve NOVA için uyarlanmış sürümleridir; o ekiple bağlantılı değildir. <button data-site="kaynak">Kaynak kod ve lisanslar</button></p></div>`);
+}
 function indirme() {
-  const l = D.uygulamalar.filter(suruyor), f = $('#indir');
-  f.hidden = !l.length;
+  const l = D.uygulamalar.filter(suruyor), f = $('#indir'); f.hidden = !l.length;
   if (!l.length) { hiz = { t: 0, b: 0, v: 0 }; return; }
   const a = l.reduce((n, u) => n + u.is.alinan, 0), t = l.reduce((n, u) => n + u.is.toplam, 0), z = performance.now();
-  if (hiz.t && z - hiz.t > 900) hiz = { t: z, b: a, v: Math.max(0, (a - hiz.b) / (z - hiz.t) * 1000) };
-  else if (!hiz.t) hiz = { t: z, b: a, v: 0 };
-  f.querySelector('img').src = `simge/${l[0].id}.png`;
-  f.querySelector('b').textContent = l.length > 1 ? `${l.length} uygulama kuruluyor` : l[0].ad;
-  f.querySelector('span').textContent = `${mb(a)} / ${mb(t)}`;
-  f.querySelector('i').style.width = (t ? Math.min(100, a / t * 100) : 0) + '%';
-  f.querySelector('strong').textContent = hiz.v > 5e4 ? (hiz.v / 1e6).toFixed(1).replace('.', ',') + ' MB/sn' : l[0].is.asama;
-}
-let sonDetay = '';
-function detayCiz() {
-  const u = detayId && D.uygulamalar.find(x => x.id === detayId); if (!u) return;
-  const s = `<div class="ust"><img src="simge/${kac(u.id)}.png" alt=""><div><h2 id="dad">${kac(u.ad)}</h2><p>${kac(u.aciklama)}</p></div></div><ul>${(OZELLIK[u.id] || []).map(x => `<li>${kac(x)}</li>`).join('')}</ul><dl><div><dt>Son sürüm</dt><dd>${u.url ? kac(u.surum) : 'Yakında'}</dd></div><div><dt>Kurulu sürüm</dt><dd>${kac(u.kurulu) || 'Yok'}</dd></div><div><dt>İndirme</dt><dd>${u.boyut ? mb(u.boyut) : 'Hazırlanıyor'}</dd></div></dl><div class="d">${u.kurulu && !suruyor(u) ? `<button data-sil="${kac(u.id)}">Kaldır</button>` : ''}${dugme(u)}<button data-kapat>Kapat</button></div>`;
-  if (s !== sonDetay) $('#detay').innerHTML = sonDetay = s;
+  if (!hiz.t || a < hiz.b) hiz = { t: z, b: a, v: 0 }; else if (z - hiz.t > 900) hiz = { t: z, b: a, v: (a - hiz.b) / (z - hiz.t) * 1000 };
+  $('img', f).src = `simge/${l[0].id}.png`; $('b', f).textContent = l.length > 1 ? `${l.length} uygulama kuruluyor` : `${l[0].ad} kuruluyor`;
+  $('i', f).style.width = (t ? Math.min(100, a / t * 100) : 0) + '%';
+  $('span', f).textContent = `${mb(a)} / ${mb(t)}` + (hiz.v > 5e4 ? `, saniyede ${(hiz.v / 1e6).toFixed(1).replace('.', ',')} MB` : '');
 }
 function ciz() {
-  if (!D) return;
-  const q = $('#ara').value.trim().toLocaleLowerCase('tr');
-  document.querySelectorAll('[data-g]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.g === grup); const n = D.uygulamalar.filter(u => icinde(u, b.dataset.g)).length; b.lastChild.textContent = n; b.lastChild.className = b.dataset.g === 'guncel' && n ? 'var' : ''; });
-  const g = D.uygulamalar.filter(u => guncel(u) && !suruyor(u)).length;
-  $('#hepsi').hidden = !g; $('#hepsi').textContent = `Hepsini güncelle (${g})`;
-  vitrin(); hizli(); indirme(); detayCiz();
-  $('#baslik').textContent = BASLIK[grup];
-  const kl = D.uygulamalar.filter(u => u.kurulu).length;
-  $('#ozet').textContent = `${kl} uygulama kurulu, ${D.uygulamalar.length} uygulama var`;
-  $('#sur').textContent = 'Launcher ' + D.surum;
-  const h = D.uygulamalar.filter(u => icinde(u, grup) && (u.ad + ' ' + u.aciklama).toLocaleLowerCase('tr').includes(q)).map(u => {
-    const i = kac(u.id), s = suruyor(u), o = u.is && u.is.toplam ? Math.min(100, u.is.alinan / u.is.toplam * 100) : 0;
-    const dug = dugme(u);
-    const alt = s ? `${u.is.asama[0].toLocaleUpperCase('tr') + u.is.asama.slice(1)}, ${mb(u.is.alinan)} / ${mb(u.is.toplam)}` : guncel(u) ? `Yeni sürüm hazır: ${kac(u.kurulu)} yerine ${kac(u.surum)}` : `${kac(u.aciklama)}${u.kurulu ? `. Sürüm ${kac(u.kurulu)}` : ''}`;
-    return `<article class="${guncel(u) ? 'guncel' : ''}"><img src="simge/${i}.png" alt=""><div><h2><button class="ad" data-detay="${i}">${kac(u.ad)}</button></h2><p>${alt}</p></div><div class="d">${dug}</div>${s ? `<div class="cubuk"><i style="width:${o}%"></i></div>` : ''}${u.is && u.is.hata ? `<div class="hata">${kac(u.is.hata)}</div>` : ''}</article>`;
-  }).join('') || `<p>${grup === 'guncel' ? 'Bütün uygulamaların güncel.' : grup === 'kurulu' ? 'Henüz uygulama kurmadın.' : 'Buna uyan uygulama yok.'}</p>`;
-  if (h !== sonHtml) { // odak, yeniden çizimde kaybolmasın
-    const o = document.activeElement?.dataset?.i || document.activeElement?.dataset?.detay;
-    $('#liste').innerHTML = sonHtml = h;
-    if (o) [...document.querySelectorAll('#liste button')].find(b => b.dataset.i === o || b.dataset.detay === o)?.focus();
-  }
+  if (!D) return; const q = $('#ara').value.trim().toLocaleLowerCase('tr'), ks = D.uygulamalar.filter(u => u.kurulu).length, gs = D.uygulamalar.filter(u => guncel(u) && !suruyor(u)).length;
+  $$('main>section').forEach(s => s.hidden = q ? s.id !== 'ararsin' : s.id !== sayfa);
+  $$('nav button').forEach(b => !q && b.dataset.s === sayfa ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('nav [data-s=kitaplik] b').textContent = ks || ''; const g = $('nav [data-s=guncel] b'); g.textContent = gs || ''; g.className = gs ? 'var' : '';
+  $('#yeni').hidden = !D.yeniLauncher; if (D.yeniLauncher) $('#yeni p').textContent = `NOVA Launcher ${D.yeniLauncher} hazır. Birkaç saniyede güncellenip yeniden açılır.`;
+  $('#sur').textContent = 'Launcher ' + D.surum; indirme();
+  if (q) {
+    const l = D.uygulamalar.filter(u => [u.ad, u.aciklama, TUR[u.tur], ...(OZELLIK[u.id] || [])].join(' ').toLocaleLowerCase('tr').includes(q));
+    $('#ararsin h2').textContent = l.length ? `${l.length} sonuç` : 'Sonuç yok'; yaz($('#ararsin .satirlar'), l.map(u => satir(u)).join('') || '<p>Başka bir sözcük dene: logo, video, PDF…</p>');
+  } else ({ kesfet, kitaplik, guncel: guncelle, hakkinda })[sayfa]();
+  if (sayfa !== 'kesfet' || q) sahne();
 }
-let zaman;
 async function yokla() {
   clearTimeout(zaman);
-  try { D = await api('durum', 'GET'); ciz(); } catch (e) { soyle(e.message === 'Failed to fetch' ? 'NOVA Launcher kapanmış. Yeniden aç.' : e.message, 1); }
+  try { D = await api('durum', 'GET'); ciz(); } catch (e) { soyle(e instanceof TypeError ? 'NOVA Launcher kapanmış. Yeniden aç.' : e.message, 1); }
   zaman = setTimeout(yokla, D && D.uygulamalar.some(suruyor) ? 500 : 4000);
 }
-async function yap(yol) { try { soyle(''); await api(yol); if (yol.startsWith('ac/')) soyle('Açılıyor…'); } catch (e) { soyle(e.message, 1); } yokla(); }
-document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.g !== undefined) { grup = b.dataset.g; ciz(); }
-  else if (b.dataset.i) yap(b.dataset.i);
-  else if (b.dataset.detay) { detayId = b.dataset.detay; sonDetay = ''; detayCiz(); $('#detay').showModal(); }
-  else if (b.dataset.kapat !== undefined) $('#detay').close();
-  else if (b.dataset.sil) {
-    $('#detay').close();
-    const u = D.uygulamalar.find(x => x.id === b.dataset.sil), d = $('#onay');
-    d.firstElementChild.textContent = `${u.ad} kaldırılsın mı? Uygulamanın kendi klasöründeki ayarları da silinir. Başka yerlere kaydettiğin dosyalar kalır.`;
-    d.returnValue = ''; d.onclose = () => d.returnValue === 'e' && yap('kaldir/' + u.id); d.showModal();
-  }
-});
-$('#ara').addEventListener('input', ciz);
-$('#hepsi').onclick = async () => { for (const u of D.uygulamalar.filter(u => guncel(u) && !suruyor(u))) await yap('kur/' + u.id); };
-$('#yenile').onclick = async () => { soyle('Liste yenileniyor…'); try { await api('yenile'); soyle('Liste güncel.'); } catch (e) { soyle('Liste yenilenemedi: ' + e.message, 1); } yokla(); };
-$('#klasor').onclick = () => yap('klasor');
-$('#kisayol').onclick = async () => { try { await api('kisayol'); soyle('NOVA Launcher masaüstüne ve Başlat menüsüne eklendi.'); } catch (e) { soyle(e.message, 1); } };
-yokla();
-
-// WhatsApp mesajı
-const md = $('#mesaj'), mt = $('#metin');
-$('#wa').onclick = () => { $('#mhata').textContent = ''; md.showModal(); mt.focus(); };
-$('#mkapat').onclick = () => md.close();
-document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-  const giris = [...document.querySelectorAll('[data-k]')].map(x => x.dataset.k).find(k => mt.value.startsWith(k));
-  mt.value = (b.dataset.k + (giris ? mt.value.slice(giris.length) : mt.value)).slice(0, 1000); mt.focus();
-});
-$('#mgonder').onclick = async () => {
-  try { await api('whatsapp', 'POST', { mesaj: mt.value }); md.close(); mt.value = ''; soyle('WhatsApp açılıyor. Mesajı orada gönder.'); }
-  catch (e) { $('#mhata').textContent = e.message; }
+const yap = async (yol, t) => { try { await api(yol); if (t) soyle(t); } catch (e) { soyle(e.message); } return yokla(); };
+function git(s) { sayfa = s; $('#ara').value = ''; ciz(); scrollTo(0, 0); }
+function sec(id) { secili = id; try { localStorage.setItem('secili', id); } catch {} if (sayfa !== 'kesfet' || $('#ara').value) { sayfa = 'kesfet'; $('#ara').value = ''; } ciz(); $(`#raf [data-u="${id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+const yenile = async () => { soyle('Liste yenileniyor…', 1); try { await api('yenile'); soyle('Liste güncel.'); } catch (e) { soyle('Liste yenilenemedi: ' + e.message); } yokla(); };
+const wa = () => { $('#mhata').textContent = ''; $('#mesaj').showModal(); $('#metin').focus(); }, klasor = () => yap('klasor');
+const TIK = {
+  yenile, yenile2: yenile, klasor, klasor2: klasor, wa, wa2: wa, mkapat: () => $('#mesaj').close(),
+  kisayol: () => yap('kisayol', 'NOVA Launcher masaüstüne ve Başlat menüsüne eklendi.'),
+  hepsi: async () => { for (const u of D.uygulamalar.filter(u => guncel(u) && !suruyor(u))) await yap('kur/' + u.id); },
+  launcherg: async () => { const b = $('#launcherg'); b.disabled = true; soyle('Yeni Launcher indiriliyor…', 1); try { await api('launcher'); clearTimeout(zaman); soyle('Yeni Launcher açılıyor. Bu pencereyi kapatabilirsin.', 1); setTimeout(() => close(), 1200); } catch (e) { soyle(e.message); b.disabled = false; } },
+  mgonder: async () => { try { await api('whatsapp', 'POST', { mesaj: $('#metin').value }); $('#mesaj').close(); $('#metin').value = ''; soyle('WhatsApp açılıyor. Mesajı orada gönder.'); } catch (e) { $('#mhata').textContent = e.message; } }
 };
-mt.addEventListener('input', () => { $('#mhata').textContent = ''; });
-document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { $('#mhata').textContent = ''; }));
-
-$('#detay').addEventListener('close', () => { detayId = ''; });
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'mesaj') { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }));
-document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#ara').focus(); $('#ara').select(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (b.closest('#menu')) $('#menu').hidePopover();
+  if (TIK[b.id]) TIK[b.id](); else if (d.s) git(d.s); else if (d.u) { const ust = !b.closest('#raf'); sec(d.u); if (ust) scrollTo({ top: 0 }); }
+  else if (d.i) yap(d.i, d.i.startsWith('ac/') ? 'Açılıyor…' : ''); else if (d.site) yap('site/' + d.site, 'Tarayıcında açılıyor…');
+  else if (d.sil) { const u = D.uygulamalar.find(x => x.id === d.sil), o = $('#onay'); $('h2', o).textContent = `${u.ad} kaldırılsın mı?`; o.returnValue = ''; o.onclose = () => o.returnValue === 'e' && yap('kaldir/' + u.id, `${u.ad} kaldırıldı.`); o.showModal(); }
+  else if (d.k) { const m = $('#metin'), g = $$('[data-k]').map(x => x.dataset.k).find(k => m.value.startsWith(k)); m.value = (d.k + (g ? m.value.slice(g.length) : m.value)).slice(0, 1000); m.focus(); $('#mhata').textContent = ''; }
+});
+$('#ara').addEventListener('input', ciz); $('#metin').addEventListener('input', () => $('#mhata').textContent = '');
+$('#raf').addEventListener('keydown', e => {
+  const y = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!y || !D) return; e.preventDefault();
+  const l = D.uygulamalar, u = l[(l.findIndex(x => x.id === secili) + y + l.length) % l.length]; sec(u.id); $(`#raf [data-u="${u.id}"]`)?.focus();
+});
+$('#raf').addEventListener('wheel', e => { const r = $('#raf'); if (r.scrollWidth > r.clientWidth + 2 && e.deltaY) { r.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#ara').focus(); $('#ara').select(); } else if (e.key === 'Escape' && e.target.id === 'ara') { $('#ara').value = ''; ciz(); } });
+yokla();

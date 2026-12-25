@@ -34,6 +34,8 @@ type Uygulama struct {
 type Katalog struct {
 	Tarih       string     `json:"tarih"`
 	Launcher    string     `json:"launcher"`
+	LauncherURL string     `json:"launcherUrl"`
+	LauncherSHA string     `json:"launcherSha256"`
 	Uygulamalar []Uygulama `json:"uygulamalar"`
 }
 type is struct {
@@ -166,7 +168,7 @@ func (y *yonetici) durum() any {
 		}
 		v = append(v, s)
 	}
-	return map[string]any{"surum": surum, "yeniLauncher": y.kat.Launcher, "tarih": y.kat.Tarih, "uyari": y.cevrim, "uygulamalar": v}
+	return map[string]any{"surum": surum, "yeniLauncher": y.yeniLauncher(), "tarih": y.kat.Tarih, "uyari": y.cevrim, "uygulamalar": v}
 }
 
 func (y *yonetici) mesgul() bool {
@@ -511,4 +513,85 @@ func (y *yonetici) kendiniYerlestir() error {
 		}
 	}
 	return errors.Join(kisayol(h, "NOVA Launcher", false), masaustuKisayolu(h, "NOVA Launcher"))
+}
+
+func surumParca(s string) (v [4]int) {
+	for i, p := range strings.SplitN(s, ".", 4) {
+		_, _ = fmt.Sscanf(p, "%d", &v[i])
+	}
+	return
+}
+
+// yeniLauncher, bu sürümden yenisi indirilebiliyorsa numarasını verir. y.mu kilitliyken çağrılır.
+func (y *yonetici) yeniLauncher() string {
+	a, b := surumParca(y.kat.Launcher), surumParca(surum)
+	if y.kat.LauncherURL == "" || len(y.kat.LauncherSHA) != 64 {
+		return ""
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			if a[i] > b[i] {
+				return y.kat.Launcher
+			}
+			return ""
+		}
+	}
+	return ""
+}
+
+// kendiniGuncelle yeni Launcher'ı indirir, doğrular, çalışan dosyanın yerine koyar ve açar.
+// Windows çalışan bir exe'nin silinmesine izin vermez, ama adının değiştirilmesine izin verir.
+func (y *yonetici) kendiniGuncelle() error {
+	y.mu.Lock()
+	yeni, adres, ozet := y.yeniLauncher(), y.kat.LauncherURL, y.kat.LauncherSHA
+	y.mu.Unlock()
+	if yeni == "" {
+		return errors.New("Launcher zaten güncel")
+	}
+	if y.mesgul() {
+		return errors.New("önce süren kurulumların bitmesini bekle")
+	}
+	ben, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	return y.dosyaDegistir(ben, adres, ozet, func() error { return baslat(ben) })
+}
+
+func (y *yonetici) dosyaDegistir(ben, adres, ozet string, ac func() error) error {
+	u, err := url.Parse(adres)
+	if err != nil || !y.izin(u) {
+		return errors.New("indirme adresi güvenilir değil")
+	}
+	f, err := os.CreateTemp(filepath.Dir(ben), "nova-yeni-*.exe")
+	if err != nil {
+		return errors.New("Launcher'ın bulunduğu klasöre yazılamıyor")
+	}
+	defer os.Remove(f.Name())
+	ctx, c := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer c()
+	h := sha256.New()
+	err = errors.Join(y.indir(ctx, adres, f, h, &is{}), f.Close())
+	if err != nil {
+		return err
+	}
+	if !strings.EqualFold(hex.EncodeToString(h.Sum(nil)), ozet) {
+		return errors.New("yeni Launcher doğrulanamadı, değiştirilmedi. Yeniden dene")
+	}
+	_ = os.Chmod(f.Name(), 0o755)
+	eski := ben + ".eski"
+	_ = os.Remove(eski)
+	if err := tasi(ben, eski); err != nil {
+		return err
+	}
+	if err := errors.Join(tasi(f.Name(), ben)); err != nil {
+		_ = tasi(eski, ben)
+		return err
+	}
+	if err := ac(); err != nil {
+		_ = os.Remove(ben)
+		_ = tasi(eski, ben)
+		return errors.New("yeni Launcher açılamadı, eskisi yerinde duruyor")
+	}
+	return nil
 }

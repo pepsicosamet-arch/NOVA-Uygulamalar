@@ -24,6 +24,10 @@ for u in kat["uygulamalar"]:
     u["url"] = f"https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/{etiket}/{z.name}"
     with z.open("rb") as f:
         u["sha256"] = hashlib.file_digest(f, "sha256").hexdigest()
+l = klasor / "NOVA-Launcher.exe"
+if l.exists():  # Launcher kendini bununla günceller
+    kat["launcherUrl"] = f"https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/{etiket}/{l.name}"
+    kat["launcherSha256"] = hashlib.sha256(l.read_bytes()).hexdigest()
 (klasor / "katalog.json").write_text(json.dumps(kat, ensure_ascii=False, indent=1) + "\n", "utf-8")
 ozet = [f"{hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()}  {p.name}" for p in sorted(klasor.iterdir()) if p.name != "SHA256SUMS.txt"]
 (klasor / "SHA256SUMS.txt").write_text("\n".join(ozet) + "\n", "utf-8")

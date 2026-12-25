@@ -144,3 +144,30 @@ func TestKopanIndirmeSurer(t *testing.T) {
 		t.Fatal(e, n)
 	}
 }
+
+func TestLauncherKendiniGunceller(t *testing.T) {
+	yeni := []byte("yeni launcher")
+	oz := sha256.Sum256(yeni)
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(yeni) }))
+	defer s.Close()
+	y := yeniYonetici(t.TempDir())
+	y.izin = func(*url.URL) bool { return true }
+	ben := filepath.Join(t.TempDir(), "NOVA-Launcher.exe")
+	oku := func() string { b, _ := os.ReadFile(ben); return string(b) }
+	_ = os.WriteFile(ben, []byte("eski"), 0o755)
+	if y.dosyaDegistir(ben, s.URL, strings.Repeat("0", 64), func() error { return nil }) == nil || oku() != "eski" {
+		t.Fatal("yanlış özetli dosya kabul edildi")
+	}
+	if y.dosyaDegistir(ben, s.URL, hex.EncodeToString(oz[:]), func() error { return os.ErrPermission }) == nil || oku() != "eski" {
+		t.Fatal("açılmayan sürümden geri dönülmedi")
+	}
+	if err := y.dosyaDegistir(ben, s.URL, hex.EncodeToString(oz[:]), func() error { return nil }); err != nil || oku() != string(yeni) {
+		t.Fatal("güncellenmedi", err)
+	}
+	y.kat.LauncherURL, y.kat.LauncherSHA = s.URL, hex.EncodeToString(oz[:])
+	for v, b := range map[string]string{"99.0.0": "99.0.0", surum: "", "0.9.9": ""} {
+		if y.kat.Launcher = v; y.yeniLauncher() != b {
+			t.Fatal("sürüm karşılaştırması hatalı", v)
+		}
+	}
+}

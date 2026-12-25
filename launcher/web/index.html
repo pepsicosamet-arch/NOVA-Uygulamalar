@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>NOVA Launcher</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0f1115">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#17131c">
 <link rel="icon" href="nova.png"><link rel="stylesheet" href="stil.css"></head>
 <body>
-<aside><div class="marka"><img src="nova.png" alt="" width="40" height="40"><h1>NOVA</h1></div>
-<nav aria-label="Görünüm"><button data-g="" aria-pressed="true">Tüm uygulamalar<b></b></button><button data-g="kurulu" aria-pressed="false">Kurulu<b></b></button><button data-g="guncel" aria-pressed="false">Güncellemeler<b></b></button>
-<h2>Kategoriler</h2><button data-g="g" aria-pressed="false">Görsel<b></b></button><button data-g="v" aria-pressed="false">Video ve ses<b></b></button><button data-g="b" aria-pressed="false">Belge<b></b></button><button data-g="u" aria-pressed="false">Teknik<b></b></button></nav>
-<div class="alt"><button id="wa">WhatsApp’tan yaz</button><button id="klasor">Kurulum klasörü</button><button id="kisayol">Masaüstüne ekle</button><small id="sur"></small></div></aside>
-<main><header><div><h2 id="baslik">Tüm uygulamalar</h2><p id="ozet"></p></div><input id="ara" type="search" placeholder="Ara (Ctrl+K)" aria-label="Uygulama ara"><button id="hepsi" class="dolu" hidden></button><button id="yenile">Yenile</button></header>
+<header id="ust"><button class="marka" data-s="kesfet" aria-label="NOVA, ana sayfa"><img src="nova.png" alt="" width="34" height="34">NOVA</button>
+<nav aria-label="Sayfalar"><button data-s="kesfet">Keşfet</button><button data-s="kitaplik">Kitaplığım<b></b></button><button data-s="guncel">Güncellemeler<b></b></button><button data-s="hakkinda">Hakkında</button></nav>
+<input id="ara" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara" title="Kısayol: Ctrl+K">
+<button id="menuac" popovertarget="menu">Menü</button></header>
+<div id="menu" popover><button id="yenile">Listeyi yenile</button><button id="klasor">Kurulum klasörünü aç</button><button id="kisayol">Masaüstüne kısayol koy</button><button id="wa">WhatsApp’tan yaz</button><small id="sur"></small></div>
+<div id="yeni" hidden><p></p><button class="ana" id="launcherg">Launcher’ı güncelle</button></div>
+<main>
+<section id="kesfet"><div id="sahne" aria-live="polite"><div id="sol"></div><img id="isaret" alt=""></div>
+<div id="raf" role="group" aria-label="Uygulamalar, sağ ve sol ok tuşlarıyla gez"></div><div id="turler"></div></section>
+<section id="ararsin" hidden><h2></h2><div class="satirlar"></div></section>
+<section id="kitaplik" hidden></section>
+<section id="guncel" hidden></section>
+<section id="hakkinda" hidden></section>
+</main>
+<footer id="indir" hidden><img alt="" width="36" height="36"><b></b><div class="cubuk"><i></i></div><span></span></footer>
 <p id="bilgi" role="status"></p>
-<section id="vitrin" aria-label="Öne çıkan uygulama"></section>
-<section id="hizli" aria-label="Hızlı aç"><h3>Hızlı aç</h3><div></div></section>
-<div id="liste"></div></main>
-<footer id="indir" hidden><img alt="" width="40" height="40"><div><b></b><span></span></div><div class="cubuk"><i></i></div><strong></strong></footer>
-<dialog id="detay" aria-labelledby="dad"></dialog>
-<dialog id="onay"><p></p><form method="dialog"><button value="h">Vazgeç</button><button value="e" class="dolu">Kaldır</button></form></dialog>
-<dialog id="mesaj"><h2>WhatsApp’tan yaz</h2><p>Soru, öneri ya da hata bildir. WhatsApp açılınca mesajı sen gönderirsin.</p>
+<dialog id="onay"><h2></h2><p>Uygulamanın kendi klasöründeki ayarları da silinir. Başka yerlere kaydettiğin dosyalar kalır.</p><form method="dialog" class="son"><button value="h">Vazgeç</button><button value="e" class="ana">Kaldır</button></form></dialog>
+<dialog id="mesaj"><h2>WhatsApp’tan yaz</h2><p>Mesajın doğrudan Samet Şahin’e gider. WhatsApp açılınca gönder tuşuna sen basarsın.</p>
 <div class="konu"><button data-k="Merhaba, bir önerim var: ">Öneri</button><button data-k="Merhaba, bir hata buldum: ">Hata</button><button data-k="Merhaba, bir sorum var: ">Soru</button></div>
 <label for="metin">Mesajın</label><textarea id="metin" rows="5" maxlength="1000"></textarea><p id="mhata" role="alert"></p>
-<div class="son"><button id="mkapat">Vazgeç</button><button id="mgonder" class="dolu">WhatsApp’ta aç</button></div></dialog>
+<div class="son"><button id="mkapat">Vazgeç</button><button id="mgonder" class="ana">WhatsApp’ta aç</button></div></dialog>
 <script src="app.js"></script></body></html>

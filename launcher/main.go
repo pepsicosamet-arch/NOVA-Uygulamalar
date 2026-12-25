@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.3.0"
+const surum = "1.4.0"
 
 //go:embed web
 var webFS embed.FS
@@ -48,6 +48,9 @@ func main() {
 	flag.Parse()
 
 	y := yeniYonetici(kok())
+	if ben, err := os.Executable(); err == nil {
+		_ = os.Remove(ben + ".eski") // önceki güncellemeden kalan
+	}
 	b := make([]byte, 24)
 	if _, err := rand.Read(b); err != nil {
 		hata("Güvenli anahtar üretilemedi: " + err.Error())
@@ -103,6 +106,20 @@ func main() {
 		}
 		return tamam, tarayicidaAc(a)
 	})
+	api("POST /api/site/{ad}", func(r *http.Request) (any, error) {
+		a, ok := siteler[r.PathValue("ad")]
+		if !ok {
+			return nil, errors.New("böyle bir bağlantı yok")
+		}
+		return tamam, tarayicidaAc(a)
+	})
+	api("POST /api/launcher", func(*http.Request) (any, error) {
+		if err := y.kendiniGuncelle(); err != nil {
+			return nil, err
+		}
+		go func() { time.Sleep(1500 * time.Millisecond); os.Exit(0) }()
+		return tamam, nil
+	})
 	api("POST /api/kisayol", func(*http.Request) (any, error) { return tamam, y.kendiniYerlestir() })
 
 	srv := &http.Server{ReadHeaderTimeout: 10 * time.Second, Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -138,6 +155,28 @@ func main() {
 			return
 		}
 	}
+}
+
+// Hakkında sayfasındaki bağlantılar. Arayüz yalnızca adını gönderir, adres buradan gelir.
+var siteler = map[string]string{
+	"instagram":  "https://www.instagram.com/xsametsahinx/",
+	"tiktok":     "https://www.tiktok.com/@xsametsahinx",
+	"youtube":    "https://www.youtube.com/@xsametsahinx",
+	"x":          "https://x.com/xsametsahinx",
+	"github":     "https://github.com/pepsicosamet-arch",
+	"eposta":     "mailto:samet.sahin.iletisim@gmail.com",
+	"novasite":   "https://novaindirici.com.tr/",
+	"asistan":    "https://github.com/pepsicosamet-arch/NOVA",
+	"studyo":     "https://github.com/pepsicosamet-arch/NovaStudyo",
+	"canli":      "https://github.com/pepsicosamet-arch/NovaCanli",
+	"tv":         "https://github.com/pepsicosamet-arch/NovaTv",
+	"yapayzeka":  "https://github.com/pepsicosamet-arch/NovaYapayZeka",
+	"sosyal":     "https://github.com/pepsicosamet-arch/NovaSosyal",
+	"voxiva":     "https://voxiva.com.tr/",
+	"vuplix":     "https://vuplix.com/",
+	"spilkent":   "https://spilkenthaber.com/",
+	"kaynak":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar",
+	"acikkaynak": "https://github.com/storytold",
 }
 
 // Samet Şahin'in WhatsApp hattı, uluslararası biçimde.

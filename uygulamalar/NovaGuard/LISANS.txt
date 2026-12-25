@@ -1,0 +1,6 @@
+NOVA Guard
+© 2026 Samet Şahin. Tüm hakları saklıdır.
+Depo kökündeki MIT ve Apache-2.0 lisansları bu klasör için geçerli değildir.
+
+Kullanılan açık kaynak bileşenler: Qt / PySide6 (LGPL-3.0, https://code.qt.io/cgit/pyside/pyside-setup.git),
+OpenCV (Apache-2.0), NumPy (BSD-3-Clause), psutil (BSD-3-Clause), certifi (MPL-2.0), FFmpeg (LGPL-2.1), Python (PSF).

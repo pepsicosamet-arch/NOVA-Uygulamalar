@@ -27,7 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: launcher
+          sparse-checkout: |
+            launcher
+            uygulamalar/NovaGuard/novaguard
           persist-credentials: false
       - id: l
         env:
@@ -42,6 +44,7 @@ jobs:
           # (NovaIndirici "Launcher ve yayın" adımında derlenir.)
           DIS = {"NovaCanli": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
+                 "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
           try:
@@ -52,7 +55,7 @@ jobs:
           for u in json.load(open("launcher/katalog.json"))["uygulamalar"]:
               if u["klasor"] in DIS:
                   tip, dosya, d = DIS[u["klasor"]]
-                  v = re.search(d, cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}"))[1]
+                  v = re.search(d, (open(f"uygulamalar/NovaGuard/{dosya}").read() if u["klasor"] == "NovaGuard" else cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}")))[1]
                   o = onceki.get(u["klasor"], "")
                   if u["klasor"] in s or not (o == v or o.startswith(v + ".")):
                       dis.append({"klasor": u["klasor"], "tip": tip, "surum": v, "exe": u["exe"][:-4], "paket": u["paket"]})
@@ -86,8 +89,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: pepsicosamet-arch/${{ matrix.u.klasor }}
+          repository: pepsicosamet-arch/${{ matrix.u.klasor == 'NovaGuard' && 'NOVA-Uygulamalar' || matrix.u.klasor }}
+          sparse-checkout: ${{ matrix.u.klasor == 'NovaGuard' && 'uygulamalar/NovaGuard' || '' }}
           persist-credentials: false
+      - if: matrix.u.klasor == 'NovaGuard'
+        run: cp -r uygulamalar/NovaGuard/. .
       - if: matrix.u.tip == 'electron'
         uses: actions/setup-node@v4
         with:
@@ -115,6 +121,10 @@ jobs:
         name: Python paketi
         run: |
           python -m pip install -r requirements.txt pyinstaller
+          if [ "$EXE" = "NOVA Guard" ]; then
+            pyinstaller NOVAGuard.spec --noconfirm
+            cp LISANS.txt "dist/$EXE/"; mv "dist/$EXE" paket; exit 0
+          fi
           python -c "import uiautomation"
           pyinstaller --noconfirm --clean --windowed --name "$EXE" --icon 'assets\nova.ico' --add-data "web;web" --add-data "assets;assets" \
             --hidden-import pystray._win32 --hidden-import uiautomation --collect-submodules tinytuya --collect-submodules comtypes.gen \

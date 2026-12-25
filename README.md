@@ -2,7 +2,7 @@
 
 # NOVA
 
-22 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
+23 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
 
 ## İndir
 
@@ -31,6 +31,7 @@ Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir.
 | <img src="launcher/web/simge/malzeme.png" width="36"> | [NOVA Malzeme](uygulamalar/NovaMalzeme) | Düğüm tabanlı malzeme üretimi |
 | <img src="launcher/web/simge/kesim.png" width="36"> | [NOVA Kesim](uygulamalar/NovaKesim) | Lazer, vinil ve bıçak kesimi |
 | <img src="launcher/web/simge/atolye.png" width="36"> | [NOVA Atölye](uygulamalar/NovaAtolye) | Yazılım inceleme ve geliştirme |
+| <img src="launcher/web/simge/guard.png" width="36"> | [NOVA Guard](uygulamalar/NovaGuard) | Dizüstü hırsızlık alarmı |
 | <img src="launcher/web/simge/canli.png" width="36"> | [NOVA Canlı](https://github.com/pepsicosamet-arch/NovaCanli) | Canlı yayın ve prodüksiyon |
 | <img src="launcher/web/simge/asistan.png" width="36"> | [NOVA Asistan](https://github.com/pepsicosamet-arch/NOVA) | Türkçe konuşan sesli asistan |
 | <img src="launcher/web/simge/yapayzeka.png" width="36"> | [NOVA Yapay Zeka](https://github.com/pepsicosamet-arch/NovaYapayZeka) | 18 uzman ajanlı yapay zekâ |

@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.4.0"
+const surum = "1.4.1"
 
 //go:embed web
 var webFS embed.FS
@@ -159,24 +159,22 @@ func main() {
 
 // Hakkında sayfasındaki bağlantılar. Arayüz yalnızca adını gönderir, adres buradan gelir.
 var siteler = map[string]string{
-	"instagram":  "https://www.instagram.com/xsametsahinx/",
-	"tiktok":     "https://www.tiktok.com/@xsametsahinx",
-	"youtube":    "https://www.youtube.com/@xsametsahinx",
-	"x":          "https://x.com/xsametsahinx",
-	"github":     "https://github.com/pepsicosamet-arch",
-	"eposta":     "mailto:samet.sahin.iletisim@gmail.com",
-	"novasite":   "https://novaindirici.com.tr/",
-	"asistan":    "https://github.com/pepsicosamet-arch/NOVA",
-	"studyo":     "https://github.com/pepsicosamet-arch/NovaStudyo",
-	"canli":      "https://github.com/pepsicosamet-arch/NovaCanli",
-	"tv":         "https://github.com/pepsicosamet-arch/NovaTv",
-	"yapayzeka":  "https://github.com/pepsicosamet-arch/NovaYapayZeka",
-	"sosyal":     "https://github.com/pepsicosamet-arch/NovaSosyal",
-	"voxiva":     "https://voxiva.com.tr/",
-	"vuplix":     "https://vuplix.com/",
-	"spilkent":   "https://spilkenthaber.com/",
-	"kaynak":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar",
-	"acikkaynak": "https://github.com/storytold",
+	"instagram": "https://www.instagram.com/xsametsahinx/",
+	"tiktok":    "https://www.tiktok.com/@xsametsahinx",
+	"youtube":   "https://www.youtube.com/@xsametsahinx",
+	"x":         "https://x.com/xsametsahinx",
+	"github":    "https://github.com/pepsicosamet-arch",
+	"eposta":    "mailto:samet.sahin.iletisim@gmail.com",
+	"novasite":  "https://novaindirici.com.tr/",
+	"asistan":   "https://github.com/pepsicosamet-arch/NOVA",
+	"studyo":    "https://github.com/pepsicosamet-arch/NovaStudyo",
+	"canli":     "https://github.com/pepsicosamet-arch/NovaCanli",
+	"tv":        "https://github.com/pepsicosamet-arch/NovaTv",
+	"yapayzeka": "https://github.com/pepsicosamet-arch/NovaYapayZeka",
+	"sosyal":    "https://github.com/pepsicosamet-arch/NovaSosyal",
+	"voxiva":    "https://voxiva.com.tr/",
+	"vuplix":    "https://vuplix.com/",
+	"spilkent":  "https://spilkenthaber.com/",
 }
 
 // Samet Şahin'in WhatsApp hattı, uluslararası biçimde.

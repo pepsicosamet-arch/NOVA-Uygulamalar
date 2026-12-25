@@ -69,8 +69,7 @@ function guncelle() {
 function hakkinda() {
   const bag = ([k, ad, alt, sag]) => `<button class="bag" data-site="${k}"><b>${ad}</b><span>${alt}</span>${sag ? `<em>${sag}</em>` : ''}</button>`;
   yaz($('#hakkinda'), `<div class="sayfa"><div class="ben"><img src="resim/samet.jpg" alt="Samet Şahin"><div><h1>Samet Şahin</h1><p class="rol">NOVA Launcher’ı geliştiren kişi</p><p class="soz">NOVA ailesini tasarlıyor ve geliştiriyorum. Yeni uygulamaları, güncellemeleri ve işin perde arkasını sosyal medyada paylaşıyorum.</p><div class="is"><button class="ana" id="wa2">WhatsApp’tan yaz</button><button data-site="instagram">Instagram’da takip et</button></div></div></div>
-<h2>Projelerim</h2><div class="iki">${PROJE.map(bag).join('')}</div><h2>Hesaplarım</h2><div class="iki">${HESAP.map(bag).join('')}</div>
-<p class="dip">NOVA Launcher ${kac(D.surum)}. © 2026 Samet Şahin. Launcher ve NOVA İndirici sıfırdan yazıldı. Diğer 18 uygulama, ArtCraft ekibinin MIT ve Apache-2.0 lisanslı <button data-site="acikkaynak">açık kaynak projelerinin</button> Türkçeleştirilmiş ve NOVA için uyarlanmış sürümleridir; o ekiple bağlantılı değildir. <button data-site="kaynak">Kaynak kod ve lisanslar</button></p></div>`);
+<h2>Projelerim</h2><div class="iki">${PROJE.map(bag).join('')}</div><h2>Hesaplarım</h2><div class="iki">${HESAP.map(bag).join('')}</div></div>`);
 }
 function indirme() {
   const l = D.uygulamalar.filter(suruyor), f = $('#indir'); f.hidden = !l.length;

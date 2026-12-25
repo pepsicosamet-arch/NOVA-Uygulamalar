@@ -1,6 +1,6 @@
 {
  "tarih": "2026-12-24T23:45:20Z",
- "launcher": "1.4.1",
+ "launcher": "1.5.0",
  "uygulamalar": [
   {
    "id": "foto",
@@ -123,6 +123,20 @@
    "sha256": "ba2c4bc1a1311e35a8d8810f8d62d2a16c0344f015e7cb1284e5480506dd94b0"
   },
   {
+   "id": "canli",
+   "ad": "NOVA Canlı",
+   "klasor": "NovaCanli",
+   "tur": "v",
+   "aciklama": "Canlı yayın ve prodüksiyon",
+   "exe": "NOVA-Canli.exe",
+   "paket": "NOVA-Canli",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
    "id": "miksaj",
    "ad": "NOVA Miksaj",
    "klasor": "NovaMiksaj",
@@ -225,6 +239,34 @@
    "tur": "v",
    "aciklama": "Video ve ses indirme",
    "exe": "NOVA-Indirici.exe",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "asistan",
+   "ad": "NOVA Asistan",
+   "klasor": "NOVA",
+   "tur": "y",
+   "aciklama": "Türkçe konuşan sesli asistan",
+   "exe": "NOVA.exe",
+   "paket": "NOVA-Asistan",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "yapayzeka",
+   "ad": "NOVA Yapay Zeka",
+   "klasor": "NovaYapayZeka",
+   "tur": "y",
+   "aciklama": "18 uzman ajanlı yapay zekâ",
+   "exe": "NOVA-Yapay-Zeka.exe",
+   "paket": "NOVA-Yapay-Zeka",
    "surum": "",
    "boyut": 0,
    "url": "",

@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       liste: ${{ steps.l.outputs.liste }}
+      dis: ${{ steps.l.outputs.dis }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,18 +34,108 @@ jobs:
           SECIM: ${{ inputs.uygulama }}
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
-          import json, os, sys
+          import json, os, re, sys, urllib.request as ur
           s = os.environ["SECIM"].replace(",", " ").split()
           l = [{"klasor": u["klasor"], "exe": u["exe"][:-4], "on": u["exe"][:-4].replace("-", "_").upper()}
                for u in json.load(open("launcher/katalog.json"))["uygulamalar"] if not u.get("dis")]
-          # NovaIndirici kendi deposundadır; "Launcher ve yayın" adımında derlenir.
-          yalniz_dis = s == ["NovaIndirici"]
-          s = [x for x in s if x != "NovaIndirici"]
+          # Kendi deposunda duranlar: yalnızca yeni sürümü çıktıysa ya da adı verildiyse derlenir.
+          # (NovaIndirici "Launcher ve yayın" adımında derlenir.)
+          DIS = {"NovaCanli": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
+                 "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
+                 "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
+          cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
+          try:
+              onceki = {u["klasor"]: u["surum"] for u in json.loads(cek(f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/latest/download/katalog.json"))["uygulamalar"] if u["url"]}
+          except Exception as e:
+              print("::warning::önceki katalog okunamadı:", e, file=sys.stderr); onceki = {}
+          dis = []
+          for u in json.load(open("launcher/katalog.json"))["uygulamalar"]:
+              if u["klasor"] in DIS:
+                  tip, dosya, d = DIS[u["klasor"]]
+                  v = re.search(d, cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}"))[1]
+                  o = onceki.get(u["klasor"], "")
+                  if u["klasor"] in s or not (o == v or o.startswith(v + ".")):
+                      dis.append({"klasor": u["klasor"], "tip": tip, "surum": v, "exe": u["exe"][:-4], "paket": u["paket"]})
+          print("dis=" + json.dumps(dis))
+          DEPOLAR = {*DIS, "NovaIndirici"}
+          yalniz_dis = bool(s) and set(s) <= DEPOLAR
+          s = [x for x in s if x not in DEPOLAR]
           bilinmeyen = set(s) - {u["klasor"] for u in l}
           if bilinmeyen:
               sys.exit(f"bilinmeyen uygulama: {bilinmeyen}")
           print("liste=" + json.dumps([] if yalniz_dis else [u for u in l if not s or u["klasor"] in s]))
           PY
+
+  dis:
+    needs: sec
+    if: ${{ needs.sec.outputs.dis != '[]' }}
+    name: ${{ matrix.u.klasor }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        u: ${{ fromJSON(needs.sec.outputs.dis) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+      EXE: ${{ matrix.u.exe }}
+      ZIP: ${{ matrix.u.paket }}-${{ matrix.u.surum }}-windows-x64-portable.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pepsicosamet-arch/${{ matrix.u.klasor }}
+          persist-credentials: false
+      - if: matrix.u.tip == 'electron'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: matrix.u.tip == 'electron'
+        name: Electron paketi
+        run: |
+          # Güncellemeyi Launcher yapar; programın kendi güncelleyicisi ikinci bir kopya kurmasın.
+          npm pkg delete dependencies.electron-updater
+          if [ "$EXE" = NOVA-Canli ]; then
+            npm install --save-dev electron@latest electron-builder@latest
+            npm install --save ffmpeg-static@latest
+          else
+            npm install
+          fi
+          npx electron-builder --win dir --x64 --publish never -c.win.executableName="$EXE"
+          test ! -f node_modules/ffmpeg-static/LICENSE || cp node_modules/ffmpeg-static/LICENSE dist/win-unpacked/resources/ffmpeg/LICENSE
+          rm -f dist/win-unpacked/resources/app-update.yml
+          mv dist/win-unpacked paket
+      - if: matrix.u.tip == 'python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: matrix.u.tip == 'python'
+        name: Python paketi
+        run: |
+          python -m pip install -r requirements.txt pyinstaller
+          python -c "import uiautomation"
+          pyinstaller --noconfirm --clean --windowed --name "$EXE" --icon 'assets\nova.ico' --add-data "web;web" --add-data "assets;assets" \
+            --hidden-import pystray._win32 --hidden-import uiautomation --collect-submodules tinytuya --collect-submodules comtypes.gen \
+            --collect-all _sounddevice_data --collect-all _soundfile_data main.py
+          mv "dist/$EXE" paket
+      - name: Açılıyor mu
+        run: |
+          test -f "paket/$EXE.exe"
+          "paket/$EXE.exe" & p=$!
+          sleep 25
+          if kill -0 $p 2>/dev/null; then echo "açıldı ve çalışıyor"; taskkill //F //IM "$EXE.exe" //T || true; else wait $p; echo "::error::program hemen kapandı ($?)"; exit 1; fi
+      - name: Arşiv
+        run: |
+          rm -rf paket.zip; cd paket && 7z a -tzip -mx=7 "../$ZIP" . > /dev/null; ls -la "../$ZIP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paket-${{ matrix.u.klasor }}
+          path: ${{ env.ZIP }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 5
 
   uygulama:
     needs: sec
@@ -123,7 +214,7 @@ jobs:
 
   yayinla:
     name: Launcher ve yayın
-    needs: uygulama
+    needs: [uygulama, dis]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:

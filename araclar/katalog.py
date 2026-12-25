@@ -11,7 +11,7 @@ if len(sys.argv) > 3 and Path(sys.argv[3]).exists():
     eski = {u["id"]: u for u in json.loads(Path(sys.argv[3]).read_text("utf-8"))["uygulamalar"] if u["url"]}
 kat["tarih"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 for u in kat["uygulamalar"]:
-    kok = u["exe"].removesuffix(".exe")
+    kok = u.get("paket") or u["exe"].removesuffix(".exe")
     z = next(iter(sorted(klasor.glob(f"{kok}-*-windows-x64-portable.zip"))), None)
     if z is None:
         print("::warning::paket yok:", u["ad"])

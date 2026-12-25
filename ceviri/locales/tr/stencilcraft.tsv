@@ -1,0 +1,545 @@
+# NOVA Kesim Türkçe sözlüğü. Sütunlar: bağlam <TAB> İngilizce kaynak <TAB> Türkçe
+	1200 dpi	1200 dpi
+	300 dpi	300 dpi
+	600 dpi	600 dpi
+	About NOVA Kesim	NOVA Kesim Hakkında
+	About StencilCraft	NOVA Kesim Hakkında
+	Action	Eylem
+	Actions	Eylemler
+	Actual Size	Gerçek Boyut
+	Add	Ekle
+	Add Anchor Points	Bağlantı Noktaları Ekle
+	Add selected to current operation	Seçilenleri geçerli işleme ekle
+	Add shape to operation	Şekli işleme ekle
+	Align	Hizala
+	All	Tümü
+	All Artwork Above	Yukarıdaki Tüm Sanat Eserleri
+	All Text Objects	Tüm Metin Nesneleri
+	All on Same Layers	Hepsi Aynı Katmanlarda
+	Angle	Açı
+	Appearance	Görünüm
+	Apply	Uygula
+	Apply Last Effect	Son Efekti Uygula
+	Arc	Yay
+	Assign the paths you want to export to a visible cutting or engraving operation.	Dışa aktarmak istediğin yolları görünür bir kesim veya kazıma işlemine ata.
+	Auto (1000)	Otomatik (1000)
+	Auto (Match System)	Otomatik (Sisteme Uy)
+	Auto Spell Check	Otomatik Yazım Denetimi
+	Average	Ortalama
+	Bevel	Eğim
+	Blank	Boş
+	Blank Document Presets ({count})	Boş Belge Hazır Ayarları ({count})
+	Bleed	kanama
+	Bold	Kalın
+	Bounding box preview	Sınırlayıcı kutu önizlemesi
+	Brightness	Parlaklık
+	Bring Forward	Öne Getir
+	Bring to Front	En Öne Getir
+	Brush	Fırça
+	Brush size	Fırça boyutu
+	Bullet	Madde İşareti
+	Bytes sent to the cutter per write; lower it if a machine stops mid-job.	Kesiciye her yazmada gönderilen bayt sayısı; makine iş ortasında duruyorsa düşür.
+	Cancel	İptal
+	Cancel requested. Use the cutter controls to stop motion.	İptal istendi. Hareketi durdurmak için kesicinin denetimlerini kullan.
+	Cancelled before sending any jobs.	Hiçbir iş gönderilmeden iptal edildi.
+	Cannot apply the clipboard image clipping path.	Panodaki görüntünün kırpma yolu uygulanamıyor.
+	Cannot copy a shape without visible contours.	Görünür konturu olmayan bir şekil kopyalanamaz.
+	Canvas	Tuval
+	Canvas dim	Tuval karartma
+	Center	Merkez
+	Center the mat and board (C)	Matı ve tablayı ortala (C)
+	Character	Karakter
+	Character Spacing	Karakter Aralığı
+	Character spacing	Karakter aralığı
+	Check Spelling…	Yazımı Denetle…
+	Choose Select	Seç aracına geç
+	Clean Up…	Temizleme…
+	Clear	Temizle
+	Clear Guides	Kılavuzları Temizle
+	Clipboard image dimensions do not match.	Panodaki görüntünün boyutları uyuşmuyor.
+	Clipping Mask	Kırpma Maskesi
+	Clipping Masks	Kırpma Maskeleri
+	Close	Kapat
+	Close All	Tümünü Kapat
+	Close Path	Yolu Kapat
+	Color	Renk
+	Column Gutter	Sütun Aralığı
+	Concentric	Eş Merkezli
+	Constrain Media to Cutting Mat	Malzemeyi Kesim Matıyla Sınırla
+	Contiguous	Bitişik
+	Contour	Kontur
+	Contours	Konturlar
+	Contrast	Kontrast
+	Contributor credits unavailable	Katkıda bulunanlar listesi kullanılamıyor
+	Convert Anchor Point	Bağlantı Noktasını Dönüştür
+	Convert to Shape	Şekle Dönüştür
+	Copy	Kopyala
+	Copyright Symbol	Telif Hakkı Sembolü
+	Corner	Köşe
+	Count	Sayım
+	Create	Oluştur
+	Create Outlines	Anahatlar Oluştur
+	Create Trim Marks	Kesim İşaretleri Oluşturun
+	Crop	Kırp
+	Crop Image	Resmi kırp
+	Cross hatch	Çapraz tarama
+	Custom	Özel
+	Custom Dictionary	Özel Sözlük
+	Custom print resolution	Özel baskı çözünürlüğü
+	Custom…	Özel…
+	Cut	Kes
+	Cut inner contours first	Önce iç konturları kes
+	Cut to edge of page	Sayfa kenarına kadar kes
+	DXF files open:	DXF dosyalarının açılışı:
+	DXF: Open	DXF: Aç
+	Dark	Koyu
+	Default	Varsayılan
+	Default fill style	Varsayılan dolgu stili
+	Defaults: new shapes	Varsayılanlar: yeni şekiller
+	Delete	Sil
+	Delete Layer	Katmanı Sil
+	Delete Point	Noktayı Sil
+	Delete Points	Noktaları Sil
+	Delete Preset	Ön Ayarı Sil
+	Deselect	Seçimi Kaldır
+	Deselect All	Tümünün Seçimini Kaldır
+	Design File Compatibility	Tasarım Dosyası Uyumluluğu
+	Design only	Yalnızca tasarım
+	Despeckle	Benekleri Gider
+	Details:	Ayrıntılar:
+	Discard	Yoksay
+	Discard changes	Değişiklikleri at
+	Distance	Uzaklık
+	Distort	Çarpıt
+	Distribute Horizontally	Yatay Olarak Dağıt
+	Distribute Vertically	Dikey Olarak Dağıt
+	Distribute spacing	Aralığı dağıt
+	Divide	Böl
+	Document	Belge
+	Document Setup…	Belge Düzeni…
+	Documentation	Dokümantasyon
+	Done	Bitti
+	Duplicate	Çoğalt
+	Edit	Düzen
+	Edit Clipping Path	Kırpma Yolunu Düzenle
+	Edit Contents	İçeriği Düzenle
+	Edit Custom Dictionary…	Özel Sözlüğü Düzenle…
+	Edit Points	Noktaları Düzenle
+	Edit Selection…	Seçimi Düzenle…
+	Effect	Efekt
+	Effects	Efektler
+	Ellipse	Elips
+	Ellipses (…)	Üç nokta (…)
+	Em Space	Em Boşluk
+	En Space	En Boşluk
+	En and em dashes (– —)	Kısa ve uzun tireler (– —)
+	Enter address manually	Adresi elle gir
+	Entire Font	Yazı Tipinin Tamamı
+	Envelope Options…	Zarf Seçenekleri…
+	Eraser	Silgi
+	Erase…	Sil…
+	Exclude	Hariç tut
+	Expand	Genişlet
+	Expand Appearance	Görünümü Genişlet
+	Expand Shape	Şekli Genişlet
+	Expand…	Genişlet…
+	Export As PNG…	PNG Olarak Dışa Aktar…
+	Export As SVG…	SVG Olarak Dışa Aktar…
+	Export G-code…	G-code Dışa Aktar…
+	Export Selection…	Seçimi Dışa Aktar…
+	Export Tiled SVG Sheets	Döşenmiş SVG Sayfalarını Dışa Aktar
+	Export profiles	Profilleri dışa aktar
+	Extract profiles	Profilleri çıkar
+	File	Dosya
+	File Info…	Dosya Bilgileri…
+	Fill	Doldur
+	Fill & Stroke	Doldur ve Konturla
+	Fill Color	Dolgu Rengi
+	Filter shortcuts	Kısayolları süz
+	Filters	Filtreler
+	Find Font…	Yazı Tipi Bul…
+	Find Next	Sonrakini Bul
+	Find and Replace…	Bul ve Değiştir…
+	Fisheye	Balık Gözü
+	Fit	Sığdır
+	Fit the mat and board (F)	Matı ve tablayı sığdır (F)
+	Fit to Page	Sayfaya Sığdır
+	Flag	Bayrak
+	Flatten	Düzleştir
+	Flexible	Esnek
+	Flip Horizontal	Yatay Çevir
+	Flip Vertical	Dikey Çevir
+	Flip to the other side	Diğer tarafa çevir
+	Font	Yazı tipi
+	Font Family	Yazı Tipi Ailesi
+	Font Family & Style	Yazı Tipi Ailesi ve Stili
+	Font Family, Style & Size	Yazı Tipi Ailesi, Stili ve Boyutu
+	Font Size	Yazı Tipi Boyutu
+	Fonts	Yazı Tipleri
+	Format support is not a guarantee of compatibility with every design or model.	Biçim desteği her tasarım veya modelle uyumluluğu garanti etmez.
+	Free Distort	Serbest Deformasyon
+	Freehand	Serbest El
+	Full Screen Mode	Tam Ekran Modu
+	G-code lines	G-code satırı
+	G-code preview error	G-code önizleme hatası
+	Gap	Boşluk
+	Generating G-code…	G-code oluşturuluyor…
+	Glyphs	Glifler
+	Graphic Style	Grafik Stili
+	Graphic Styles	Grafik Stilleri
+	Greek	Yunanca
+	Greyscale	Gri tonlamalı
+	Grid	Izgara
+	Grid Options…	Izgara Seçenekleri…
+	Grid spacing	Izgara aralığı
+	Group	Grup
+	Group name	Grup adı
+	Guides	Kılavuzlar
+	Hand	El
+	Height	Yükseklik
+	Help	Yardım
+	Hide	Gizle
+	High Pass	Yüksek Geçiş
+	History	Geçmiş
+	History…	Geçmiş…
+	Home	Ana sayfa
+	Horizontal	Yatay
+	Horizontal & Vertical Align Center	Yatay ve Dikey Hizalama Merkezi
+	Horizontal Distribute Center	Yatay Dağıtım Merkezi
+	Horizontal Distribute Left	Yatay Sola Dağıt
+	Horizontal Distribute Right	Yatay Sağa Dağıt
+	Horizontal Distribute Space	Yatay Dağıtım Alanı
+	How many times the operation runs.	İşlemin kaç kez çalışacağı.
+	Image	Görüntü
+	Image Trace	Görüntü İzleme
+	Image Trace…	Görüntü İzleme…
+	Image import failed	Görüntü içe aktarılamadı
+	Image…	Görüntü…
+	Import profiles	Profilleri içe aktar
+	Inches	İnç
+	Include registration marks	Hizalama işaretlerini ekle
+	Increment angle	Artış açısı
+	Inner	İç
+	Intersect	Kesiştir
+	Invalid clipboard transform.	Geçersiz pano dönüşümü.
+	Inverse	Ters Çevir
+	Invert	Tersine Çevir
+	Italic	İtalik
+	Join	Birleştir
+	Join lines into polylines	Çizgileri çoklu çizgi olarak birleştir
+	Justification	İki Yana Yaslama
+	Justify	İki Yana Yasla
+	Kerf	Kesim payı
+	Keyboard Shortcuts	Klavye Kısayolları
+	Keyboard Shortcuts…	Klavye Kısayolları…
+	Landscape	Yatay
+	Language	Dil
+	Lasso Select	Kement Seçimi
+	Layer	Katman
+	Layers	Katmanlar
+	Left	Sol
+	Libraries	Kütüphaneler
+	Library	Kütüphane
+	Library…	Kitaplık…
+	Light	Hafif
+	Line	Hat
+	Line Spacing	Satır Aralığı
+	Lines	Çizgiler
+	Lock	Kilit
+	Lock Guides	Kılavuzları Kilitle
+	Low	Düşük
+	Maintenance	Bakım
+	Make Compound Path	Bileşik Yol Yap
+	Make Guides	Kılavuzlar Oluşturun
+	Make and Expand	Yap ve Genişlet
+	Make with Mesh…	Mesh ile Yap…
+	Make with Top Object	Üst Nesneyle Yap
+	Matless compatible material	Mat gerektirmeyen uyumlu malzeme
+	Measure	Ölçü
+	Merge	Birleştir
+	Merge…	Birleştir…
+	Millimetres	Milimetre
+	Minus Back	Eksi Geri
+	Minus Front	Eksi Ön
+	Mirror	Yansıt
+	Mirror on material	Malzeme üzerinde aynala
+	Missing clipboard image.	Panodaki görüntü eksik.
+	Model	Model
+	Modify	Değiştir
+	More new operation actions	Diğer yeni işlem eylemleri
+	Move	Taşı
+	Move…	Taşı…
+	NOVA Kesim Nightly uses a separate settings profile and cannot run in portable mode.	NOVA Kesim Nightly ayrı bir ayar profili kullanır ve taşınabilir modda çalışamaz.
+	NOVA Kesim cannot start	NOVA Kesim başlatılamıyor
+	NOVA Kesim could not prepare its launch profile and has not started.	NOVA Kesim açılış profilini hazırlayamadı ve başlamadı.
+	Name	Ad
+	New from Template…	Şablondan yeni…
+	New operation from all selected	Tüm seçilenlerden yeni işlem
+	New profile	Yeni profil
+	New…	Yeni…
+	Next Object Above	Yukarıdaki Sonraki Nesne
+	Next Object Below	Sonraki Nesne Aşağıda
+	No Craft artwork on the clipboard.	Panoda uygun çizim yok.
+	No Fill	Dolgu Yok
+	No Recent Documents	Son Kullanılan Belge Yok
+	No custom words yet. Add words above to ignore them during spell check.	Henüz özel sözcük yok. Yazım denetiminde yok sayılmaları için yukarıya sözcük ekle.
+	No matching shortcuts.	Eşleşen kısayol yok.
+	No selection	Seçim yok
+	No straight punctuation found.	Düz noktalama bulunamadı.
+	Nonbreaking Space	Bölünemez Boşluk
+	Normal Screen Mode	Normal Ekran Modu
+	Nothing visible to copy.	Kopyalanacak görünür bir şey yok.
+	Object	Nesne
+	Objects	Nesneler
+	Offset	Kaydırma
+	Offset Path…	Ofset Yolu…
+	Offset…	Kaydırma…
+	Opacity	Opaklık
+	Open	Aç
+	Open Paths	Yolları Aç
+	Open folder	Klasörü aç
+	Open…	Aç…
+	Operations	İşlemler
+	Options…	Seçenekler…
+	Orientation	Oryantasyon
+	Ornaments	Süsler
+	Other Layers	Diğer Katmanlar
+	Outline	Ana Hat
+	Outline Stroke	Anahat Konturu
+	Outline only	Yalnızca anahat
+	Outline view	Anahat görünümü
+	PNG: Autotrace (cut round transparency)	PNG: Otomatik izle (saydamlığın çevresinden kes)
+	Packet size	Paket boyutu
+	Page	Sayfa
+	Page Setup	Sayfa Ayarları
+	Page Size	Sayfa Boyutu
+	Page width	Sayfa genişliği
+	Pair the cutter in system settings, then find it by name.	Kesiciyi sistem ayarlarından eşleştir, sonra adıyla bul.
+	Panel mode	Panel modu
+	Panels	Paneller
+	Paragraph	Paragraf
+	Paste	Yapıştır
+	Paste in Back	Arkaya Yapıştır
+	Paste in Front	Öne Yapıştır
+	Paste in Place	Yerine Yapıştır
+	Paste without Formatting	Formatlamadan Yapıştır
+	Pasted compatible artwork. Some objects or styling were simplified or omitted.	Uyumlu çizim yapıştırıldı. Bazı nesneler veya stiller sadeleştirildi ya da atlandı.
+	Path	Yol
+	Paths	Yollar
+	Pattern	Desen
+	Pause	Duraklat
+	Pen	Kalem
+	Perpendicular	Dik
+	Pixel Preview	Piksel Önizlemesi
+	Placed Images	Yerleştirilen Görüntüler
+	Place…	Yerleştir…
+	Points	Punto
+	Polygon	Çokgen
+	Portrait	Dikey
+	Preferences	Tercihler
+	Preferences…	Tercihler…
+	Preparation surface	Hazırlık yüzeyi
+	Presentation Mode	Sunum Modu
+	Preset Details	Hazır Ayar Ayrıntıları
+	Pressure	Basınç
+	Preview	Önizleme
+	Preview cancelled	Önizleme iptal edildi
+	Preview kerf compensation	Kesim payı telafisini önizle
+	Preview updating…	Önizleme güncelleniyor…
+	Print	Yazdır
+	Print Cut Lines	Kesim Çizgilerini Yazdır
+	Print Preview	Baskı Önizleme
+	Print resolution	Yazdırma çözünürlüğü
+	Print…	Yazdır…
+	Properties	Özellikler
+	Punctuation	Noktalama işaretleri
+	Quality	Kalite
+	Quit	Çıkış
+	Radial	Radyal
+	Rasterize…	Rasterleştir…
+	Reading the preview…	Önizleme okunuyor…
+	Recent	Son
+	Recent ({count})	Son Kullanılanlar ({count})
+	Recent Fonts	Son Yazı Tipleri
+	Recolor	Yeniden renklendir
+	Recolor Artwork	Resmi Yeniden Renklendir
+	Rectangle	Dikdörtgen
+	Redo	Yinele
+	Reference only. This does not select or configure a device.	Yalnızca bilgi içindir. Bir cihazı seçmez veya ayarlamaz.
+	Reference vendor	Bilgi alınan üretici
+	Refresh preview	Önizlemeyi yenile
+	Registered Trademark Symbol	Kayıtlı Ticari Marka Sembolü
+	Registration Marks	Kayıt İşaretleri
+	Regular	Normal
+	Release	Sürüm
+	Release Compound Path	Bileşik Yolu Serbest Bırak
+	Release Guides	Sürüm Kılavuzları
+	Remaining cutter jobs cancelled.	Kalan kesici işleri iptal edildi.
+	Remove this portable marker and restart NOVA Kesim Nightly:	Bu taşınabilir işaret dosyasını kaldır ve NOVA Kesim Nightly'yi yeniden başlat:
+	Rename	Yeniden adlandır
+	Replaces each selected shape's bounding box with an evenly spaced grid of cut rectangles.	Seçili her şeklin sınırlayıcı kutusunu eşit aralıklı kesim dikdörtgenlerinden bir ızgarayla değiştirir.
+	Replicate	Çoğalt
+	Reselect	Yeniden Seç
+	Reset	Sıfırla
+	Reset Bounding Box	Sınırlayıcı Kutuyu Sıfırla
+	Reset Rotate View	Döndürme Görünümünü Sıfırla
+	Reset Workspace	Çalışma Alanını Sıfırla
+	Reset with Warp…	Warp ile Sıfırla…
+	Restore	Geri yükle
+	Restore Factory Defaults…	Fabrika Ayarlarına Dön…
+	Reverse Path Direction	Yol Yönünü Ters Çevir
+	Revert	Geri Döndür
+	Right	Sağ
+	Rotate	Döndür
+	Rotate 180°	180° Döndür
+	Rotate 90° Clockwise	90° Saat Yönünde Döndür
+	Rotate View	Görünümü Döndür
+	Rotate view	Görünümü döndür
+	Rotate…	Döndür…
+	Rounded Rectangle	Yuvarlatılmış Dikdörtgen
+	Row	Satır
+	Row Gutter	Satır Aralığı
+	Rulers	Cetveller
+	Runs as	Çalışma biçimi
+	Same	Aynı
+	Saturation	Doygunluk
+	Save	Kaydet
+	Save As…	Farklı Kaydet…
+	Save Selection…	Seçimi Kaydet…
+	Save a Copy…	Bir Kopyasını Kaydet…
+	Save as PDF…	PDF olarak kaydet…
+	Save as Template…	Şablon Olarak Kaydet…
+	Save the document before showing it in a folder.	Klasörde göstermeden önce belgeyi kaydet.
+	Scale	Ölçekle
+	Scale Text Attributes	Metin Niteliklerini Ölçeklendir
+	Scale…	Ölçek…
+	Segments	Segmentler
+	Select	Seç
+	Select All	Tümünü Seç
+	Select by Color	Renge Göre Seç
+	Selections	Seçimler
+	Send Backward	Arkaya Gönder
+	Send to Back	En Arkaya Gönder
+	Sending	Gönderme
+	Sentence case	Cümle durumu
+	Serpentine	Kıvrımlı
+	Set AutoBlade depth	AutoBlade derinliğini ayarla
+	Shape	Şekil
+	Shapes fully inside	Tamamen içeride kalan şekiller
+	Shapes touching the box	Kutuya değen şekiller
+	Shear	Kesme
+	Shear…	Kesme…
+	Sheet Height	Sayfa Yüksekliği
+	Sheet Width	Sayfa Genişliği
+	Show All	Tümünü Göster
+	Show Grid	Izgarayı Göster
+	Show Guides	Kılavuzları Göster
+	Show Hidden Characters	Gizli Karakterleri Göster
+	Show Registration Marks	Hizalama İşaretlerini Göster
+	Show Rulers	Cetvelleri Göster
+	Show grid	Izgarayı göster
+	Show guides	Kılavuzları göster
+	Show in Folder	Klasörde Göster
+	Show print preview	Baskı önizlemesini göster
+	Sides	Kenarlar
+	Simplify	Basitleştir
+	Size	Boyut
+	Smart Guides	Akıllı Kılavuzlar
+	Smart Punctuation	Akıllı Noktalama
+	Smart Punctuation…	Akıllı Noktalama…
+	Smart quotes (“ ” ‘ ’)	Akıllı tırnaklar (“ ” ‘ ’)
+	Smooth	Pürüzsüz
+	Snap to Grid	Izgaraya Yapış
+	Snap to Point	Noktaya Yasla
+	Solid fill	Düz dolgu
+	Space+drag or middle-drag to pan · wheel to zoom	Kaydırmak için Boşluk+sürükle veya orta tuşla sürükle · yakınlaştırmak için tekerlek
+	Spacing	Aralık
+	Spelling	Yazım
+	Spelling…	Yazım Denetimi…
+	Spiral	Sarmal
+	Split Into Grid…	Izgaraya Böl…
+	Star	Yıldız
+	Start Recording	Kaydı Başlat
+	Start angle	Başlangıç açısı
+	Status	Durum
+	Stencil	Şablon
+	Stray Points	Kaçak Noktalar
+	Stroke	Kontur
+	Stroke Color	Kontur Rengi
+	Stroke Weight	Kontur Kalınlığı
+	Stroke width	Çizgi kalınlığı
+	Style	Stil
+	Subtract	Çıkar
+	Swatches	Renk Örnekleri
+	Switch Theme	Temayı Değiştir
+	Symbols	Semboller
+	Templates	Şablonlar
+	Text	Metin
+	Text Fill Color	Metin Dolgu Rengi
+	Text Stroke Color	Metin Kontur Rengi
+	Text size	Metin boyutu
+	The clipboard is unavailable during synthetic input.	Yapay giriş sırasında pano kullanılamaz.
+	The image transform cannot be represented in NOVA Kesim.	Görüntü dönüşümü NOVA Kesim'de gösterilemiyor.
+	The page extends beyond this mat’s usable cut area.	Sayfa bu matın kullanılabilir kesim alanını aşıyor.
+	The selected groups are too deeply nested.	Seçili gruplar çok fazla iç içe geçmiş.
+	The selected machine has no direct connection for this job.	Seçili makinenin bu iş için doğrudan bağlantısı yok.
+	The selection is too large for the clipboard.	Seçim pano için çok büyük.
+	The tool and strategy this profile applies to operations.	Bu profilin işlemlere uyguladığı araç ve strateji.
+	These exports include vector paths only.	Bu dışa aktarmalar yalnızca vektör yollarını içerir.
+	Thickness	Kalınlık
+	This profile uses file export in Make.	Bu profil Üret bölümünde dosya dışa aktarmayı kullanır.
+	Threshold	Eşik
+	Tile Area	Döşeme Alanı
+	Title Case	Başlık Durumu
+	Toggle tool rail columns	Araç çubuğu sütunlarını değiştir
+	Tolerance	Tolerans
+	Too many clipboard image pixels.	Panodaki görüntüde çok fazla piksel var.
+	Tool	Araç
+	Tools	Araçlar
+	Tools: action after tool use	Araçlar: kullanım sonrası eylem
+	Trace	İz
+	Track enhancing	İz iyileştirme
+	Tracking	İzleme
+	Transform	Dönüştür
+	Transform Again	Yeniden Dönüştür
+	Transform Each…	Her Birini Dönüştür…
+	Transform each object about its own centre	Her nesneyi kendi merkezine göre dönüştür
+	Transparency	Saydamlık
+	Trim View	Görünümü Kırp
+	Tutorials	Öğreticiler
+	Twist	Büküm
+	Type	Metin
+	Type on a Path	Bir Yola Yazın
+	UPPERCASE	BÜYÜK HARF
+	Undo	Geri Al
+	Ungroup	Grubu çöz
+	Ungroup selected	Seçilenlerin grubunu çöz
+	Unite	Birleşin
+	Units	Birimler
+	Unlock All	Tümünün Kilidini Aç
+	Unsaved	Kaydedilmedi
+	Untitled	Adsız
+	Update Selection	Seçimi Güncelle
+	Use cut area as page size	Kesim alanını sayfa boyutu yap
+	Use default hairline	Varsayılan kıl çizgiyi kullan
+	Variation	Varyasyon
+	Vertical	Dikey
+	Vertical Distribute Bottom	Dikey Dağıtım Alt
+	Vertical Distribute Center	Dikey Dağıtım Merkezi
+	Vertical Distribute Space	Dikey Dağıtım Alanı
+	Vertical Distribute Top	Dikey Dağıt Üst
+	View	Görünüm
+	Visibility	Görünürlük
+	Warning: {count} shape(s) extend past the page and their parts outside it are on no sheet. Move them onto the page or enlarge it	Uyarı: {count} şekil sayfanın dışına taşıyor ve dışarıda kalan parçaları hiçbir sayfada yer almıyor. Şekilleri sayfaya taşı veya sayfayı büyüt
+	Warp	Çarpıt
+	Weld overlapping offsets	Üst üste binen ofsetleri kaynaştır
+	Weld overlapping shapes when cutting	Keserken üst üste binen şekilleri kaynaştır
+	When drag selecting	Sürükleyerek seçerken
+	Width	Genişlik
+	Window	Pencere
+	Zoom	Yakınlaştır
+	Zoom In	Yakınlaştır
+	Zoom Out	Uzaklaştır
+	Zoom to Selection	Seçimi Yakınlaştır
+	lowercase	küçük harf
+	the library is at its profile limit: the rest were not extracted	kitaplık profil sınırına ulaştı: kalanlar çıkarılmadı

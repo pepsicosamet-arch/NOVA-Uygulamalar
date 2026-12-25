@@ -66,7 +66,9 @@ jobs:
         shell: bash
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: uygulamalar/${{ matrix.u.klasor }}
+          sparse-checkout: |
+            uygulamalar/${{ matrix.u.klasor }}
+            ceviri
           persist-credentials: false
       - name: Çeviri kataloğu sürümü
         id: i18n
@@ -81,7 +83,10 @@ jobs:
           persist-credentials: false
       - if: steps.i18n.outputs.rev != ''
         shell: bash
-        run: echo "CRAFT_I18N_DIR=${{ github.workspace }}/craft-i18n" >> "$GITHUB_ENV"
+        run: |
+          # NOVA'nın kendi Türkçe sözlükleri ortak katalogların üzerine eklenir
+          cp -r "$GITHUB_WORKSPACE/ceviri/locales/." "$GITHUB_WORKSPACE/craft-i18n/locales/"
+          echo "CRAFT_I18N_DIR=${{ github.workspace }}/craft-i18n" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
@@ -119,6 +124,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     env:
       ETIKET: paket-${{ github.run_number }}
       GH_TOKEN: ${{ github.token }}
@@ -148,6 +155,15 @@ jobs:
           # Bu sefer derlenmeyen uygulamalar son yayındaki sürümüyle kalır.
           curl -fsSL --retry 3 -o onceki.json "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/katalog.json" || rm -f onceki.json
           python3 araclar/katalog.py cikti "$ETIKET" onceki.json
+      - name: Kaynak imzası
+        # Dosyaların bu depodaki koddan, bu iş akışıyla üretildiğini kriptografik olarak kanıtlar.
+        # Doğrulama: gh attestation verify <dosya> -R pepsicosamet-arch/NOVA-Uygulamalar
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            cikti/*.exe
+            cikti/*.msi
+            cikti/*.zip
       - name: Yayın
         run: |
           gh release create "$ETIKET" cikti/* --target "$GITHUB_SHA" --latest --title "NOVA paketi ${{ github.run_number }}" \

@@ -19,7 +19,7 @@ pub struct Language {
 }
 
 /// The languages the interface offers; the first is the fallback.
-pub static LANGUAGES: [Language; 2] = [Language { code: "en", name: "English" }, Language { code: "ar", name: "العربية" }];
+pub static LANGUAGES: [Language; 3] = [Language { code: "en", name: "English" }, Language { code: "tr", name: "Türkçe" }, Language { code: "ar", name: "العربية" }];
 
 /// The embedded catalogs, offering only [`LANGUAGES`].
 static I18N: LazyLock<Arc<I18n>> = LazyLock::new(|| {

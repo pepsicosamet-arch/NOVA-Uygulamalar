@@ -16,6 +16,7 @@ pub const LANGUAGE_COMMANDS: &[UiCommand] = &[
     ("app.language.portuguese", crate::i18n::Locale::PtBr.name(), None, "Edit>Language"),
     ("app.language.finnish", crate::i18n::Locale::Fi.name(), None, "Edit>Language"),
     ("app.language.swedish", crate::i18n::Locale::Sv.name(), None, "Edit>Language"),
+    ("app.language.turkish", crate::i18n::Locale::Tr.name(), None, "Edit>Language"),
     ("app.language.vietnamese", crate::i18n::Locale::Vi.name(), None, "Edit>Language"),
     ("app.language.russian", crate::i18n::Locale::Ru.name(), None, "Edit>Language"),
     ("app.language.ukrainian", crate::i18n::Locale::Uk.name(), None, "Edit>Language"),
@@ -52,6 +53,7 @@ pub fn language_from_command(id: &str) -> Option<crate::i18n::Locale> {
         "app.language.swedish" => Some(crate::i18n::Locale::Sv),
         "app.language.finnish" => Some(crate::i18n::Locale::Fi),
         "app.language.indonesian" => Some(crate::i18n::Locale::Id),
+        "app.language.turkish" => Some(crate::i18n::Locale::Tr),
         "app.language.vietnamese" => Some(crate::i18n::Locale::Vi),
         _ => None,
     }

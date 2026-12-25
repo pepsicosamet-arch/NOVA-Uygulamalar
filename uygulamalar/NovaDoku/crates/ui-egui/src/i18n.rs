@@ -37,10 +37,11 @@ pub struct Language {
     pub english: &'static str,
 }
 
-const COUNT: usize = 11;
+const COUNT: usize = 12;
 
 pub static LANGUAGES: [Language; COUNT] = [
     Language { code: "en", name: "English", english: "English" },
+    Language { code: "tr", name: "Türkçe", english: "Turkish" },
     Language { code: "fr", name: "Français", english: "French" },
     Language { code: "de", name: "Deutsch", english: "German" },
     Language { code: "es", name: "Español", english: "Spanish" },

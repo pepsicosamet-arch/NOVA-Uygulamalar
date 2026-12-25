@@ -1,33 +1,74 @@
 # NOVA Doku Türkçe sözlüğü. Sütunlar: bağlam <TAB> İngilizce kaynak <TAB> Türkçe
 	"{layer}" can't be filled: select a paint layer or a layer's mask	"{layer}" doldurulamıyor: bir boya katmanı veya katman maskesi seç
 	"{layer}" has no paint yet: the filter changes what you paint on it.	"{layer}" katmanında henüz boya yok: filtre, üzerine boyadığını değiştirir.
+	(built in)	(yerleşik)
+	(default)	(varsayılan)
+	({count} resources, {outdated} outdated)	({count} kaynak, {outdated} güncel değil)
 	0 turns autosave off. Copies go to {folder}	0 otomatik kaydetmeyi kapatır. Kopyalar {folder} klasörüne gider
+	1 differing setting	1 farklı ayar
 	1 effect	1 efekt
+	1 map of {set} failed.	{set} kümesinde 1 harita başarısız.
+	1 resource changed on disk	1 kaynak diskte değişti
+	1 unit =	1 birim =
+	16 bit images	16 bit görüntüler
+	16f bits	16f bit
 	2D view only	Yalnızca 2B görünüm
 	32 bits (float)	32 bit (kayan nokta)
+	32f bits	32f bit
+	3D Assets	3B Varlıklar
 	3D MESH	3B MESH
+	3D Position	3B Konum
+	3D Position End	3B Konum Bitişi
+	3D Position Start	3B Konum Başlangıcı
 	3D mesh	3B mesh
 	3D meshes	3B mesh'ler
+	3D projection settings	3B izdüşüm ayarları
 	3D texture painting: layers, masks, smart materials, mesh map baking and export.	3B doku boyama: katmanlar, maskeler, akıllı malzemeler, mesh haritası pişirme ve dışa aktarma.
 	3D view only	Yalnızca 3B görünüm
 	3D/2D views	3B/2B görünümler
+	8 bit images	8 bit görüntüler
+	8 bits + dithering	8 bit + titreşimleme
+	A bake is already running	Zaten bir pişirme sürüyor
+	A checker over the UV layout.	UV yerleşiminin üzerinde dama deseni.
 	A click fills what is under it; a dragged rectangle fills what it selects as it grows	Tıklama altındakini doldurur; sürüklenen dikdörtgen büyüdükçe seçtiğini doldurur
+	A copy is being opened	Bir kopya açılıyor
+	A custom OpenColorIO configuration file	Özel bir OpenColorIO yapılandırma dosyası
 	A folder blends its children (pass-through). Set per-channel opacity in the layer rows.	Klasör, alt öğelerini karıştırır (geçişli). Kanal başına opaklığı katman satırlarından ayarla.
+	A gradient across the mesh.	Mesh boyunca bir gradyan.
+	A gradient around a point on the mesh.	Mesh üzerindeki bir noktanın çevresinde gradyan.
+	A gradient between two points on the mesh.	Mesh üzerindeki iki nokta arasında gradyan.
+	A gradient in from the UV islands' borders.	UV adalarının kenarlarından içeriye gradyan.
 	A layout named {name} already exists. Replace it?	{name} adında bir yerleşim zaten var. Değiştirilsin mi?
+	A mask anchor reads as its mask's gray.	Maske bağlantısı, maskesinin grisi olarak okunur.
+	A project is already loading	Zaten bir proje yükleniyor
+	A project is loading	Bir proje yükleniyor
+	A project is loading. Drop the files again when it is open.	Bir proje yükleniyor. Açılınca dosyaları yeniden bırak.
+	A project save is already running	Proje zaten kaydediliyor
+	A random value per UV island.	UV adası başına rastgele bir değer.
+	A window started with --control is not restarted.	--control ile başlatılan pencere yeniden başlatılmaz.
 	ACES filmic	ACES filmik
+	AI Agents	Yapay Zekâ Ajanları
+	AI apps on this computer then reach this window through texturecraft-cli mcp, which finds it by itself.	Bu bilgisayardaki yapay zekâ uygulamaları bu pencereye texturecraft-cli mcp üzerinden ulaşır; pencereyi kendisi bulur.
+	AO Depth	Ortam Kapanması Derinliği
+	AO Intensity	Ortam Kapanması Yoğunluğu
+	AO Radius	Ortam Kapanması Yarıçapı
 	AO intensity	Ortam kapanması yoğunluğu
+	AUTOSAVE	OTOMATİK KAYDETME
 	About NOVA Doku	NOVA Doku Hakkında
 	About NOVA Doku...	NOVA Doku Hakkında...
 	About TextureCraft	NOVA Doku Hakkında
 	About TextureCraft...	NOVA Doku Hakkında...
+	About {option}	{option} hakkında
 	Accent color	Vurgu rengi
 	Add High-Poly Meshes	Yüksek Poligonlu Mesh Ekle
 	Add an anchor point to a layer below to use its stack as a mask.	Alttaki bir katmana bağlantı noktası ekleyerek onun yığınını maske olarak kullan.
 	Add anchor point	Bağlantı noktası ekle
 	Add as decal (view center)	Çıkartma olarak ekle (görünümün merkezi)
+	Add bitmap mask	Bit eşlem maskesi ekle
 	Add black mask	Siyah maske ekle
 	Add channel	Kanal ekle
 	Add color	Renk ekle
+	Add color selection	Renk seçimi ekle
 	Add compare mask	Karşılaştırma maskesi ekle
 	Add effect	Efekt ekle
 	Add fill	Dolgu ekle
@@ -38,32 +79,56 @@
 	Add levels	Düzeyler ekle
 	Add mask	Maske ekle
 	Add mask with color selection	Renk seçimiyle maske ekle
+	Add mask with height combination	Yükseklik birleşimli maske ekle
+	Add or remove channels	Kanal ekle veya kaldır
 	Add output	Çıkış ekle
 	Add paint	Boya ekle
 	Add paint layer	Boya katmanı ekle
+	Add resources	Kaynak ekle
+	Add smart material	Akıllı malzeme ekle
 	Add smart material from the shelf	Raftan akıllı malzeme ekle
+	Add swatch	Renk örneği ekle
+	Add the location	Konumu ekle
 	Add to the layer content	Katman içeriğine ekle
 	Add to the mask	Maskeye ekle
+	Add to the material library	Malzeme kitaplığına ekle
 	Add white mask	Beyaz maske ekle
 	Add...	Ekle...
+	Add/Sub	Ekle/Çıkar
+	Added {name} to the library	{name} kitaplığa eklendi
 	Adjustments	Ayarlamalar
 	Advanced settings	Gelişmiş ayarlar
+	Affects	Etkilenen
+	Agents can't connect now.	Ajanlar şu anda bağlanamaz.
+	Albedo Dark Range Threshold	Albedo Koyu Aralık Eşiği
 	Aligned	Hizalı
 	Aligned: the offset set by the first stroke is kept. V + click sets a new source.	Hizalı: ilk darbenin belirlediği kayma korunur. V + tıklama yeni kaynak belirler.
 	Alignment	Hizalama
 	Alignment and culling	Hizalama ve ayıklama
 	All	Tümü
+	All Axis	Tüm Eksenler
+	All channels	Tüm kanallar
+	All files ({count})	Tüm dosyalar ({count})
 	All layers	Tüm katmanlar
+	All selected texture sets processed	Seçili tüm doku kümeleri işlendi
 	Alpha	Alfa
+	Alpha rotation	Alfa döndürmesi
+	Alpha shape	Alfa şekli
+	Alpha source	Alfa kaynağı
 	Alphas	Alfalar
 	Also bound to {item} ({menu})	{item} ({menu}) için de atanmış
+	Also write <mesh>.usd next to the textures: the whole mesh, with a material per texture set that reads the exported textures	Dokuların yanına <mesh>.usd dosyasını da yaz: tüm mesh ve doku kümesi başına, dışa aktarılan dokuları okuyan bir malzeme
 	Alt + LMB drag	Alt + sol tuşla sürükleme
 	Alt+click: show only this layer. Alt+Shift+click: without its mask.	Alt+tıklama: yalnızca bu katmanı göster. Alt+Shift+tıklama: maskesi olmadan.
 	Amber	kehribar
 	Ambient	Ortam
 	Ambient Occlusion	Ortam Kapanması
 	Ambient occlusion	Ortam kapanması
+	Ambient occlusion mixing	Ortam kapanması karışımı
+	An image turned gray.	Griye çevrilmiş bir görüntü.
 	Anchor point	Tutturma noktası
+	Anchor point name	Bağlantı noktası adı
+	Anchor points	Bağlantı noktaları
 	Anchor: {name}	Bağlantı: {name}
 	Anchor: {name} ({channel})	Bağlantı: {name} ({channel})
 	Angle (degrees)	Açı (derece)
@@ -71,59 +136,128 @@
 	Angle fade to	Açı solma bitişi
 	Angle jitter	Açı oynaması
 	Angle span	Açı aralığı
+	Anisotropy Angle	Anizotropi Açısı
 	Anisotropy angle	Anizotropi açısı
 	Anisotropy level	Anizotropi düzeyi
+	Answer the project exit prompt before starting another bake	Yeni bir pişirme başlatmadan önce proje çıkış sorusunu yanıtla
 	Antialiasing	Kenar yumuşatma
 	Aperture	Diyafram
+	Applies on restart.	Yeniden başlatınca geçerli olur.
+	Apply Checked to All Texture Sets	İşaretlileri Tüm Doku Kümelerine Uygula
+	Apply Checked to More Texture Sets	İşaretlileri Diğer Doku Kümelerine Uygula
+	Apply Checked to More Texture Sets...	İşaretlileri Diğer Doku Kümelerine Uygula...
 	Apply Diffusion	Yayılma Uygula
+	Apply To Alpha	Alfaya Uygula
 	Apply smart mask {name}	{name} akıllı maskesini uygula
+	Apply to All Texture Sets	Tüm Doku Kümelerine Uygula
+	Apply to all Texture Sets	Tüm Doku Kümelerine Uygula
+	Apply triangulation	Üçgenlemeyi uygula
+	Apply {map} Settings to More Texture Sets	{map} Ayarlarını Diğer Doku Kümelerine Uygula
 	ArtCraft website...	NOVA web sitesi...
+	Asset library	Varlık kitaplığı
 	Assets	Varlıklar
+	Assets filter panes	Varlık süzgeç bölmeleri
+	Assets panel	Varlıklar paneli
+	Assets panes	Varlık bölmeleri
+	Atlas preview: {file}	Atlas önizlemesi: {file}
 	Attenuation	Zayıflama
+	Author URL	Yazar URL'si
 	Auto	Otomatik
+	Auto GPU memory budget	Otomatik GPU bellek bütçesi
 	Auto Tonemapping	Otomatik Ton Eşleme
+	Auto Tonemapping (per UV Tile)	Otomatik Ton Eşleme (UV Karosu Başına)
+	Auto detect color spaces	Renk uzaylarını otomatik algıla
+	Auto-rebake {map}	{map} haritasını otomatik yeniden pişir
+	Auto-unwrap	Otomatik UV açma
+	Auto-unwrap options	Otomatik UV açma seçenekleri
+	Automatic (Experimental)	Otomatik (Deneysel)
 	Automatic (from the mesh UVs)	Otomatik (mesh UV'lerinden)
+	Automatic recovery may be unavailable for this session: {error}	Bu oturumda otomatik kurtarma kullanılamayabilir: {error}
+	Automatic updates	Otomatik güncellemeler
 	Autosave every	Otomatik kaydetme sıklığı
+	Autosave to {path} failed: {error}	{path} konumuna otomatik kaydedilemedi: {error}
+	Autosaved {time}	Otomatik kayıt: {time}
 	Autosaves, smart materials, presets, templates and UI layouts go to the data folder. A new folder applies on restart; files already saved stay where they are.	Otomatik kayıtlar, akıllı malzemeler, hazır ayarlar, şablonlar ve arayüz yerleşimleri veri klasörüne gider. Yeni klasör yeniden başlatınca geçerli olur; kaydedilmiş dosyalar yerinde kalır.
 	Average Normals	Ortalama Normaller
 	Axis	Eksen
 	Axis position	Eksen konumu
+	Axis settings	Eksen ayarları
+	BAKING OPTIONS	PİŞİRME SEÇENEKLERİ
 	BBox	Sınır kutusu
 	BSphere	Sınır küresi
 	Back to painting	Boyamaya dön
 	Back view	Arka görünüm
 	Backface culling	Arka yüzleri gizle
+	Background color	Arka plan rengi
+	Bake	Pişir
+	Bake ({n})	Pişir ({n})
 	Bake Mesh Maps	Mesh Haritalarını Pişir
+	Bake Running	Pişirme Sürüyor
 	Bake Selected Textures ({n})	Seçili Dokuları Pişir ({n})
+	Bake Settings	Pişirme Ayarları
 	Bake an ID map (F8) to pick colors from the mesh.	Mesh'ten renk seçmek için bir ID haritası pişir (F8).
 	Bake mesh maps	Mesh haritalarını pişir
 	Bake mesh maps (F8) for curvature, AO and thickness based generators.	Eğrilik, ortam kapanması ve kalınlık tabanlı üreteçler için mesh haritalarını pişir (F8).
+	Bake this texture set's mesh maps in the background	Bu doku kümesinin mesh haritalarını arka planda pişir
+	Bake turns this map on in the bake settings first.	Pişir, önce bu haritayı pişirme ayarlarında açar.
+	Bake {map} Only	Yalnızca {map} Haritasını Pişir
+	Baked	Pişirildi
 	Baked Lighting	Pişirilmiş Aydınlatma
+	Baked map files	Pişirilmiş harita dosyaları
 	Baked maps imported: {count}	İçe aktarılan pişirilmiş harita: {count}
+	Baked {maps} maps in {time}	{maps} harita {time} sürede pişirildi
+	Baked {maps} maps in {time}, {failed} failed.	{maps} harita {time} sürede pişirildi, {failed} başarısız.
+	Bakes cast their rays on the graphics card when one is available. Off, they run on the CPU.	Pişirme, varsa ışınlarını ekran kartında izler. Kapalıyken CPU'da çalışır.
 	Baking	Pişirme
+	Baking Log	Pişirme Günlüğü
+	Baking Log Tabs	Pişirme Günlüğü Sekmeleri
+	Baking Process	Pişirme Süreci
 	Baking Visualization	Pişirme Görselleştirmesi
 	Baking {map} ({n}/{total})	{map} pişiriliyor ({n}/{total})
 	Baking {map} ({n}/{total}), texture set {set} of {sets}	{map} pişiriliyor ({n}/{total}), doku kümesi {set} / {sets}
+	Base Surface	Temel Yüzey
 	Base color	Temel renk
+	Base color can't be removed	Temel renk kaldırılamaz
 	Base color is the diffuse color, Specular the F0 color and Glossiness 1 - roughness (add these channels in the texture set settings).	Temel renk yayınık renktir, Yansıma F0 rengidir, Parlaklık 1 - pürüzlülüktür (bu kanalları doku kümesi ayarlarından ekle).
 	Base color, Metallic, Roughness and Specular level.	Temel renk, Metallik, Pürüzlülük ve Yansıma düzeyi.
+	Base metalness	Temel metallik
+	Based on each Texture Set's size	Her Doku Kümesinin boyutuna göre
 	Based on each texture set's size	Her doku kümesinin boyutuna göre
+	Based on output template	Çıkış şablonuna göre
 	Basic settings	Temel ayarlar
+	Bent Normal	Bükülmüş Normal
+	Bent Normal Diffuse Amount	Bükülmüş Normal Yayınık Miktarı
+	Bent Normal Specular Amount	Bükülmüş Normal Yansıma Miktarı
 	Bent Normals	Bükülmüş Normaller
+	Bent normals	Bükülmüş normaller
 	Bevel	Eğim
+	Bevel Wrap	Eğim Sarması
+	Big	Büyük
+	Bilinear | HQ	Çift doğrusal | Yüksek kalite
+	Bilinear | Sharp	Çift doğrusal | Keskin
+	Bit depth of output {number}	{number}. çıkışın bit derinliği
+	Bitmap import color space defaults	Bit eşlem içe aktarma renk uzayı varsayılanları
 	Black	En Kalın
+	Blend Color in Linear	Rengi Doğrusal Karıştır
 	Blending	Karıştırma
 	Blending mode of the displayed channel	Gösterilen kanalın karışım modu
+	Blending options	Karışım seçenekleri
+	Blue channel	Mavi kanal
 	Blur	Bulanıklaştırma
 	Blur Directional	Yönlü Bulanıklık
 	Blur and sharpen	Bulanıklaştırma ve keskinleştirme
+	Bottom background	Alt arka plan
 	Bottom view	Alt görünüm
 	Bounces	Sekmeler
 	Bricks	Tuğlalar
 	Brightness	Parlaklık
 	Brush	Fırça
+	Brush alpha: {name}	Fırça alfası: {name}
 	Brush flow (left/right) and angle (up/down)	Fırça akışı (sol/sağ) ve açısı (yukarı/aşağı)
 	Brush name	Fırça adı
+	Brush preset	Fırça hazır ayarı
+	Brush presets	Fırça hazır ayarları
+	Brush preview	Fırça önizlemesi
 	Brush size	Fırça boyutu
 	Brush size (left/right) and hardness (up/down)	Fırça boyutu (sol/sağ) ve sertliği (yukarı/aşağı)
 	Brush size (wheel up smaller, down larger)	Fırça boyutu (tekerlek yukarı küçültür, aşağı büyütür)
@@ -132,33 +266,79 @@
 	Brushed lines	Fırçalanmış çizgiler
 	Brushes	Fırçalar
 	Built-in (read-only): duplicate it to edit	Yerleşik (salt okunur): düzenlemek için çoğalt
+	Built-in assets have no file to export	Yerleşik varlıkların dışa aktarılacak dosyası yok
 	Built-in mesh	Yerleşik mesh
+	Built-in shape	Yerleşik şekil
 	Built-in templates are read-only: duplicate one to edit it	Yerleşik şablonlar salt okunurdur: düzenlemek için birini çoğalt
 	Built-in: {mesh}	Yerleşik: {mesh}
 	By Mesh Name	Mesh Adına Göre
+	CAMERA OPTIONS	KAMERA SEÇENEKLERİ
+	CPU compositing	CPU birleştiriyor
+	CPU is selected for layer compositing in Settings.	Ayarlar'da katman birleştirme için CPU seçili.
+	CPU preparing UV padding	CPU, UV dolgu payını hazırlıyor
+	Cache directory	Önbellek klasörü
 	Cage	Kafes
 	Cage Scene	Kafes Sahnesi
+	Cage Surface Opacity	Kafes Yüzeyi Opaklığı
 	Cage Type	Kafes Türü
+	Cage Wireframe Opacity	Kafes Tel Opaklığı
+	Cage distances	Kafes uzaklıkları
 	Cage: {name}	Kafes: {name}
 	Camera	Kamera
+	Camera name	Kamera adı
+	Camera rotation	Kamera döndürme
 	Camera settings	Kamera ayarları
 	Cancel the stroke	Darbeyi iptal et
+	Canceled	İptal edildi
+	Canceled loading {name}	{name} yüklemesi iptal edildi
+	Cannot remove the default library.	Varsayılan kitaplık kaldırılamaz.
+	Cast shadows	Gölge düşür
+	Cast shadows settings	Gölge ayarları
 	Cavities	Oyuklar
 	Cell size (texels at 2K)	Hücre boyutu (2K'da teksel)
 	Cells	Hücreler
+	Change the UV tiles of a texture set in Texture Set Settings	Bir doku kümesinin UV karolarını Doku Kümesi Ayarları'ndan değiştir
 	Change them in Texture Set Settings	Bunları Doku Kümesi Ayarları'ndan değiştir
+	Changing the mesh or normal format can recalculate texture channels.	Mesh'i veya normal biçimini değiştirmek doku kanallarını yeniden hesaplatabilir.
 	Channel	Kanal
+	Channel Input	Kanal Girişi
+	Channel formats	Kanal biçimleri
+	Channel menu	Kanal menüsü
+	Channel options	Kanal seçenekleri
 	Channel source: uniform value, procedural, image or anchor	Kanal kaynağı: tek değer, yordamsal, görüntü veya bağlantı
 	Channels	Kanallar
 	Channels dragged	Sürüklenen kanallar
+	Channels mapping	Kanal eşlemesi
 	Check All	Tümünü İşaretle
+	Check All Mesh Maps	Tüm Mesh Haritalarını İşaretle
+	Check All Texture Sets	Tüm Doku Kümelerini İşaretle
+	Check all	Tümünü işaretle
 	Check for Updates...	Güncellemeleri Denetle...
+	Check {map} for More Texture Sets	{map} Haritasını Diğer Doku Kümelerinde İşaretle
 	Checker	Dama
+	Checker Color	Dama Rengi
+	Checker Color Mode	Dama Renk Modu
+	Checker Grid Opacity	Dama Izgarası Opaklığı
+	Checker Grid Tile	Dama Izgarası Döşemesi
+	Checker mask	Dama maskesi
 	Choose another mesh file for the project. It is read when you press OK.	Proje için başka bir mesh dosyası seç. Tamam'a bastığında okunur.
+	Choose files and assign their roles	Dosyaları seç ve rollerini ata
+	Choose how the input maps are named in this editor.	Bu düzenleyicide giriş haritalarının nasıl adlandırılacağını seç.
+	Choose the data folder	Veri klasörünü seç
+	Choose the drag axis for the 3D view and the Zoom buttons in both views.	3B görünüm ve iki görünümdeki Yakınlaştırma düğmeleri için sürükleme eksenini seç.
+	Choose the folder	Klasörü seç
+	Choose the output folder	Çıkış klasörünü seç
 	Choosing or reimporting a mesh recomputes all channels.	Mesh seçmek veya yeniden içe aktarmak tüm kanalları yeniden hesaplar.
 	Clamp	Sınırla
+	Clear All Cage Paint Strokes	Tüm Kafes Boya Darbelerini Temizle
+	Clear All Skew Paint Strokes	Tüm Eğrilik Boya Darbelerini Temizle
+	Clear all overrides	Tüm geçersiz kılmaları temizle
+	Clear channel	Kanalı temizle
 	Clear mask	Maskeyi temizle
 	Clear recent projects	Son projeleri temizle
+	Clear selected	Seçilenleri temizle
+	Clear stencil	Şablonu temizle
+	Clear {map}	{map} haritasını temizle
 	Click (Path tool)	Tıklama (Yol aracı)
 	Click a mesh part to show or hide the selected layer on it.	Seçili katmanı bir mesh parçasında göstermek veya gizlemek için parçaya tıkla.
 	Click the first point (Path tool)	İlk noktaya tıkla (Yol aracı)
@@ -169,21 +349,32 @@
 	Click: turn this channel on or off. Alt+click: this channel only	Tıklama: bu kanalı aç veya kapat. Alt+tıklama: yalnızca bu kanal
 	Clone	Klon
 	Clone on {layer}	{layer} üzerinde klonla
+	Clone source	Klon kaynağı
 	Clone: pick the point to copy from	Klon: kopyalanacak noktayı seç
+	Close the window and go back to the settings it opened with	Pencereyi kapat ve açıldığı ayarlara dön
 	Closed path	Kapalı yol
+	Closing the project stops the bake.	Projeyi kapatmak pişirmeyi durdurur.
 	Cloud	Bulut
 	Clouds	Bulutlar
+	Coat IOR	Kaplama kırılma indisi
 	Coat normal	Kaplama normali
 	Coat roughness	Kaplama pürüzlülüğü
 	Coat weight	Kaplama ağırlığı
+	Collecting the exported files	Dışa aktarılan dosyalar toplanıyor
 	Color	Renk
 	Color Generator	Renk Üreteci
+	Color Quantity	Renk Sayısı
 	Color Source	Renk Kaynağı
+	Color Source Mode	Renk Kaynağı Modu
+	Color Variation	Renk Çeşitliliği
 	Color burn	Renk yanması
 	Color dodge	Renk soldurma
+	Color management	Renk yönetimi
+	Color maps only: normal, roughness, metallic and other data maps stay linear	Yalnızca renk haritaları: normal, pürüzlülük, metallik ve diğer veri haritaları doğrusal kalır
 	Color of the light that travels under the surface (each channel goes as far as its value)	Yüzeyin altında ilerleyen ışığın rengi (her kanal kendi değeri kadar ilerler)
 	Color picker	Renk seçici
 	Color selection	Renk seçimi
+	Color settings	Renk ayarları
 	Color space	Renk alanı
 	Color to replace	Değiştirilecek renk
 	Colors near the first shift towards the second, keeping their shading.	Birinciye yakın renkler, gölgelemesi korunarak ikinciye kayar.
@@ -193,27 +384,60 @@
 	Common Parameters	Ortak Parametreler
 	Common Settings	Ortak Ayarlar
 	Compare mask	Karşılaştırma maskesi
+	Compiling GPU shaders… {done} of {total}	GPU gölgelendiricileri derleniyor… {done} / {total}
 	Compositing	Birleştirme
+	Compute tangent space per fragment	Teğet uzayını piksel başına hesapla
+	Compute the tangent space of normal maps per pixel instead of per vertex	Normal haritalarının teğet uzayını köşe başına değil piksel başına hesapla
+	Configuration	Yapılandırma
+	Configuration file	Yapılandırma dosyası
 	Constant	Sabit
+	Constant {value}	Sabit {value}
 	Constants	Sabitler
+	Constrained rotation	Kısıtlı döndürme
 	Contained center: fill polygons whose center is in the rectangle	Merkezi içeride: merkezi dikdörtgenin içinde kalan poligonları doldur
 	Content effects	İçerik efektleri
+	Contents: Reset to defaults	İçerik: Varsayılanlara sıfırla
+	Continue from the previous stroke	Önceki darbeden devam et
 	Continue with the sample project	Örnek projeyle devam et
 	Contrast/Luminosity	Karşıtlık/Parlaklık
+	Controls how strongly transmissive surfaces bend light. When the checkbox below is on, it also controls dielectric reflectance.	Işık geçiren yüzeylerin ışığı ne kadar büktüğünü belirler. Aşağıdaki kutu işaretliyken yalıtkan yansımasını da belirler.
+	Converted map list	Dönüştürülen harita listesi
 	Converted maps	Dönüştürülen haritalar
+	Convex Edge Influence	Dışbükey Kenar Etkisi
+	Convex edges and cavities.	Dışbükey kenarlar ve oyuklar.
 	Cooked at {size} px	{size} px boyutunda hesaplandı
+	Cooked material maps and packages for NOVA Malzeme go to its work folder.	NOVA Malzeme için hesaplanan malzeme haritaları ve paketler çalışma klasörüne gider.
 	Copper	Bakır
 	Copy RGB values	RGB değerlerini kopyala
 	Copy effect	Efekti kopyala
 	Copy from	Şuradan kopyala
 	Copy layer(s)	Katmanları kopyala
 	Copy mask to clipboard	Maskeyi panoya kopyala
+	Copy settings to	Ayarları şuraya kopyala
+	Copy the active texture set's bake settings to every texture set. Each keeps its Include in Bake choice.	Etkin doku kümesinin pişirme ayarlarını tüm doku kümelerine kopyala. Her biri kendi Pişirmeye Dahil Et seçimini korur.
 	Copy the selected layer alone (its empty parts copy nothing)	Seçili katmanı tek başına kopyala (boş kısımları bir şey kopyalamaz)
 	Copy to all texture sets	Tüm doku kümelerine kopyala
 	Copy what the texture set shows	Doku kümesinin gösterdiğini kopyala
 	Coral	Mercan
 	Cores kept for the UI	Arayüze ayrılan çekirdekler
+	Cores that saving, export, import, baking and previews leave free so the window stays responsive.	Pencere yanıt vermeye devam etsin diye kaydetme, dışa aktarma, içe aktarma, pişirme ve önizlemelerin boş bıraktığı çekirdekler.
+	Corner point (Shift+click places one)	Köşe noktası (Shift+tıklama yerleştirir)
 	Cosine	Kosinüs
+	Could not create the session log	Oturum günlüğü oluşturulamadı
+	Could not export the log: {error}	Günlük dışa aktarılamadı: {error}
+	Could not import a path that is not UTF-8: {path}	UTF-8 olmayan bir yol içe aktarılamadı: {path}
+	Could not look for unsaved work: {error}	Kaydedilmemiş çalışma aranamadı: {error}
+	Could not open the folder: {error}	Klasör açılamadı: {error}
+	Could not open the log: {error}	Günlük açılamadı: {error}
+	Could not open {folder}: {error}	{folder} açılamadı: {error}
+	Could not prepare the sample project: {error}	Örnek proje hazırlanamadı: {error}
+	Could not read the autosave copy: {error}	Otomatik kayıt kopyası okunamadı: {error}
+	Could not read {file} as a picture	{file} resim olarak okunamadı
+	Could not record the paint stroke: {error}	Boya darbesi kaydedilemedi: {error}
+	Could not save project: {error}	Proje kaydedilemedi: {error}
+	Could not show {folder}: {error}	{folder} gösterilemedi: {error}
+	Could not update the session log	Oturum günlüğü güncellenemedi
+	Could not use a path that is not UTF-8: {path}	UTF-8 olmayan bir yol kullanılamadı: {path}
 	Couldn't encode the render	İşlenen görüntü kodlanamadı
 	Couldn't export textures: {error}	Dokular dışa aktarılamadı: {error}
 	Couldn't export the mesh: {error}	Mesh dışa aktarılamadı: {error}
@@ -225,9 +449,12 @@
 	Couldn't save {name}: {error}	{name} kaydedilemedi: {error}
 	Count	Sayım
 	Count per stamp	Damga başına adet
+	Coverage Rule	Kaplama Kuralı
 	Crate	Sandık
 	Create smart mask	Akıllı maske oluştur
 	Create smart material	Akıllı malzeme oluştur
+	Creating a project stops the bake.	Proje oluşturmak pişirmeyi durdurur.
+	Cropped to Shape	Şekle Kırpılmış
 	Ctrl + LMB drag	Ctrl + sol tuşla sürükleme
 	Ctrl + RMB drag	Ctrl + sağ tuşla sürükleme
 	Ctrl + Shift + LMB	Ctrl + Shift + sol tuş
@@ -237,8 +464,19 @@
 	Ctrl+right-drag in a view sets the size and hardness, Ctrl+left-drag the flow and angle.	Görünümde Ctrl+sağ tuşla sürükleme boyutu ve sertliği, Ctrl+sol tuşla sürükleme akışı ve açıyı ayarlar.
 	Cube	Küp
 	Current layer	Geçerli katman
+	Current preset:	Geçerli hazır ayar:
 	Curvature	Eğrilik
+	Curvature Intensity	Eğrilik Yoğunluğu
+	Curvature Type	Eğrilik Türü
+	Curve Offset	Eğri Kayması
+	Curve Shape	Eğri Şekli
+	Custom Color Variation	Özel Renk Çeşitliliği
 	Custom File	Özel Dosya
+	Custom Gradient	Özel Gradyan
+	Custom Grunge	Özel Kirlenme
+	Custom Wear Pattern	Özel Aşınma Deseni
+	Custom previews need the desktop app	Özel önizlemeler için masaüstü uygulaması gerekir
+	Custom unit scale	Özel birim ölçeği
 	Cut effect	Efekti kes
 	Cut layer(s)	Katmanları kes
 	Cyan / red	Camgöbeği / kırmızı
@@ -248,35 +486,60 @@
 	Darken (Min)	Koyulaştır (En Az)
 	Data folder	Veri klasörü
 	Decal	Çıkartma
+	Decal channel	Çıkartma kanalı
 	Decal projection	Çıkartma izdüşümü
 	Default	Varsayılan
+	Default (System Language)	Varsayılan (Sistem Dili)
+	Default UV scale for materials	Malzemeler için varsayılan UV ölçeği
 	Default camera	Varsayılan kamera
+	Default library	Varsayılan kitaplık
+	Delete Template	Şablonu Sil
+	Delete copy	Kopyayı sil
+	Delete preset {name}	{name} hazır ayarını sil
 	Delete template	Şablonu sil
+	Delete the autosave copy of {name}? This cannot be undone.	{name} otomatik kayıt kopyası silinsin mi? Bu geri alınamaz.
 	Delete the layout {name}?	{name} yerleşimi silinsin mi?
 	Delete the selected template	Seçili şablonu sil
 	Delete the template "{name}"? Its file is removed and this cannot be undone.	"{name}" şablonu silinsin mi? Dosyası kaldırılır ve bu geri alınamaz.
+	Delete this brush	Bu fırçayı sil
 	Delete this camera	Bu kamerayı sil
 	Deleted template "{name}"	"{name}" şablonu silindi
 	Denoise	Gürültü gider
 	Depth	Derinlik
+	Depth culling	Derinlik ayıklama
 	Depth of field	Alan derinliği
 	Depth of field (viewport and Rendering mode)	Alan derinliği (görünüm alanı ve İşleme modu)
 	Depth of the sharp plane along the view (0: the orbit center)	Net düzlemin görünüm boyunca derinliği (0: yörünge merkezi)
+	Description of {name}	{name} açıklaması
+	Descriptions	Açıklamalar
 	Detail sizes	Ayrıntı boyutları
 	Details	Ayrıntılar
 	Details saved to {file}	Ayrıntılar {file} dosyasına kaydedildi
+	Detected maps	Algılanan haritalar
+	Dielectric Reflectance	Yalıtkan Yansıması
 	Difference	Fark
+	Dilation (pixels)	Genişletme (piksel)
 	Dilation + default background color	Genişletme + varsayılan arka plan rengi
+	Dilation + diffusion	Genişletme + yayılma
 	Dilation + transparent	Genişletme + saydam
 	Dilation Width	Genişletme Miktarı
+	Dilation in pixels	Piksel olarak genişletme
 	Dilation infinite	Sınırsız genişletme
+	Direct3D 12 with the default shader compiler compiles the compositor shader too slowly, so layers composite on the CPU. Set WGPU_DX12_COMPILER=Dxc or TEXTURECRAFT_GPU_COMPOSITE_DX12=1 to use the GPU anyway.	Varsayılan gölgelendirici derleyicisiyle Direct3D 12, birleştirici gölgelendiricisini çok yavaş derliyor; bu yüzden katmanlar CPU'da birleştiriliyor. Yine de GPU'yu kullanmak için WGPU_DX12_COMPILER=Dxc veya TEXTURECRAFT_GPU_COMPOSITE_DX12=1 ayarla.
+	DirectX	DirectX
 	DirectX normal map	DirectX normal haritası
+	Directions	Yönler
 	Dirt	Kir
+	Dirt Coverage	Kir Kaplaması
+	Dirt Definition	Kir Belirginliği
 	Disable	Devre dışı bırak
 	Discard changes	Değişiklikleri at
 	Dismiss	Kapat
+	Displacement & tessellation	Yer değiştirme ve mozaikleme
 	Displacement (height channel)	Yer değiştirme (yükseklik kanalı)
 	Display	Ekran
+	Display Debug	Hata Ayıklamayı Göster
+	Display Gradient (Debug)	Gradyanı Göster (Hata Ayıklama)
 	Display Settings	Görüntüleme Ayarları
 	Display material	Malzemeyi göster
 	Display next channel	Sonraki kanalı göster
@@ -284,11 +547,13 @@
 	Display previous channel	Önceki kanalı göster
 	Display previous mesh map	Önceki mesh haritasını göster
 	Distance	Uzaklık
+	Distance Map Multiplier	Uzaklık Haritası Çarpanı
 	Distance-Based	Uzaklığa Göre
 	Distort	Çarpıt
 	Distribution	Dağıtım
 	Divide	Böl
 	Document resolution	Belge çözünürlüğü
+	Document resolution (px)	Belge çözünürlüğü (px)
 	Documentation...	Belgeler...
 	Don't save	Kaydetme
 	Done on CPU: {n} / {max} samples, {s} s	CPU'da bitti: {n} / {max} örnek, {s} sn
@@ -304,31 +569,56 @@
 	Draws {name} of texture set "{set}". Edits to the source show in every instance.	"{set}" doku kümesindeki {name} öğesini çizer. Kaynakta yapılan düzenlemeler her örnekte görünür.
 	Drop an image from the Assets panel here to use it as the stencil	Şablon olarak kullanmak için Varlıklar panelinden buraya bir görüntü bırak
 	Drop an image from the Assets panel here to use it as this mesh map	Bu mesh haritası olarak kullanmak için Varlıklar panelinden buraya bir görüntü bırak
+	Drop an input map onto a channel to assign it to that output.	Bir giriş haritasını o çıkışa atamak için bir kanalın üzerine bırak.
+	Drop files to open or import them	Açmak veya içe aktarmak için dosyaları bırak
 	Dry streaks	Kuru çizgiler
+	Dual	İkili
 	Duplicate effect	Efekti çoğalt
 	Duplicate layer(s)	Katmanları çoğalt
+	Duplicate output {number}	{number}. çıkışı çoğalt
 	Duplicate the selected template	Seçili şablonu çoğalt
+	Each UV tile becomes a texture set of its own	Her UV karosu kendi başına bir doku kümesi olur
+	Each material keeps its UV tiles in one texture set, and strokes paint across tiles	Her malzeme UV karolarını tek doku kümesinde tutar ve darbeler karolar arasında boyar
 	Edge Contrast	Kenar Karşıtlığı
 	Edge Detect	Kenar Algılama
 	Edge Distance	Kenar Uzaklığı
+	Edge Falloff	Kenar Azalması
 	Edge Protection	Kenar Koruma
+	Edge settings	Kenar ayarları
 	Edges	Kenarlar
 	Edges and cavities	Kenarlar ve oyuklar
 	Edit	Düzen
+	Edit Description	Açıklamayı Düzenle
+	Edit Name	Adı Düzenle
+	Edit Shortcuts...	Kısayolları Düzenle...
 	Edit keyboard shortcuts...	Klavye kısayollarını düzenle...
 	Edit path {n}	{n}. yolu düzenle
 	Edit quick mask	Hızlı maskeyi düzenle
 	Editing quick mask: paint where painting is allowed (U to finish)	Hızlı maske düzenleniyor: boyamaya izin verilen yerleri boya (bitirmek için U)
 	Editing the quick mask: fills paint where painting is allowed. Press U to finish.	Hızlı maske düzenleniyor: dolgular boyamaya izin verilen yerleri boyar. Bitirmek için U'ya bas.
 	Editing the quick mask: strokes paint where painting is allowed. Press U to finish.	Hızlı maske düzenleniyor: darbeler boyamaya izin verilen yerleri boyar. Bitirmek için U'ya bas.
+	Editing {count} texture sets. Showing settings for {set}.	{count} doku kümesi düzenleniyor. {set} ayarları gösteriliyor.
 	Emissive	Işıma
+	Empty (writes black)	Boş (siyah yazar)
+	Empty (writes white)	Boş (beyaz yazar)
+	Empty this input	Bu girişi boşalt
+	Enable GPU raytracing	GPU ışın izlemeyi etkinleştir
 	Enable Seams	Dikişleri Etkinleştir
+	Enable anisotropy	Anizotropiyi etkinleştir
+	Enable live preview baking process	Canlı önizlemeli pişirmeyi etkinleştir
 	Enable or disable the effect	Efekti etkinleştir veya devre dışı bırak
+	Enable override for map {number} ({pattern})	{number}. harita ({pattern}) için geçersiz kılmayı etkinleştir
+	Enable override for {setting}	{setting} için geçersiz kılmayı etkinleştir
 	Enable quick mask	Hızlı maskeyi etkinleştir
+	Enable specular color	Yansıma rengini etkinleştir
+	Enable transmission	Geçirgenliği etkinleştir
+	Enlarge preview	Önizlemeyi büyüt
 	Enter a finite number	Sonlu bir sayı gir
+	Environment Map	Ortam Haritası
 	Environment blur	Ortam bulanıklığı
 	Environment exposure (EV)	Ortam pozlaması (EV)
 	Environment map	Ortam haritası
+	Environment map color space	Ortam haritası renk uzayı
 	Environment opacity	Ortam opaklığı
 	Environment rotation	Ortam döndürmesi
 	Environment settings	Ortam ayarları
@@ -337,46 +627,91 @@
 	Erase mask of {layer}	{layer} maskesini sil
 	Erase on {layer}	{layer} üzerinde sil
 	Esc (Path tool)	Esc (Yol aracı)
+	Every few minutes, reads again the images whose files changed since this project imported them. Each update is one undo step.	Birkaç dakikada bir, bu projeye aktarıldıktan sonra dosyası değişen görüntüleri yeniden okur. Her güncelleme bir geri alma adımıdır.
+	Every high poly file so far loaded.	Şimdiye kadarki tüm yüksek poligon dosyaları yüklendi.
+	Every map so far baked without a problem.	Şimdiye kadarki tüm haritalar sorunsuz pişti.
+	Every part so far has its partner.	Şimdiye kadarki tüm parçaların eşi var.
 	Exclusion	Dışlama
 	Expand or collapse the folder	Klasörü genişlet veya daralt
 	Export	Dışa Aktar
+	Export MaterialX	MaterialX dışa aktar
+	Export Mesh	Mesh'i Dışa Aktar
 	Export Mesh...	Mesh'i Dışa Aktar...
 	Export Textures...	Dokuları Dışa Aktar...
+	Export USD asset	USD varlığı dışa aktar
+	Export color spaces	Dışa aktarma renk uzayları
 	Export mask to file...	Maskeyi dosyaya aktar...
 	Export mesh	Mesh'i dışa aktar
+	Export parameters	Dışa aktarma parametreleri
+	Export progress	Dışa aktarma ilerlemesi
+	Export resource...	Kaynağı dışa aktar...
+	Export shader settings	Gölgelendirici ayarlarını dışa aktar
+	Export size	Dışa aktarma boyutu
+	Export stopped: another project was opened	Dışa aktarma durdu: başka bir proje açıldı
+	Export stopped: the planned files for {set} changed	Dışa aktarma durdu: {set} için planlanan dosyalar değişti
+	Export stopped: {error}	Dışa aktarma durdu: {error}
 	Export template	Şablonu dışa aktar
 	Export templates	Şablonları dışa aktar
 	Export textures	Dokuları dışa aktar
 	Export the selected template (.json)	Seçili şablonu dışa aktar (.json)
+	Export {row}	{row} öğesini dışa aktar
 	Exported mesh to {path}	Mesh {path} konumuna aktarıldı
 	Exported template "{name}" to {path}	"{name}" şablonu {path} konumuna aktarıldı
+	Exported the log	Günlük dışa aktarıldı
+	Exported the log to {path}	Günlük {path} konumuna aktarıldı
 	Exported {n} textures to {folder}	{n} doku {folder} klasörüne aktarıldı
+	Exporting resources needs the desktop app	Kaynakları dışa aktarmak için masaüstü uygulaması gerekir
+	Extends Outside Shape	Şeklin Dışına Uzanır
+	Extract Direction	Yönü Çıkar
 	F0 from specular level	Yansıma düzeyinden F0
+	FILES	DOSYALAR
 	Fabric weave	Kumaş dokuması
 	Face Normals Based	Yüzey Normallerine Göre
+	Failures are listed in the Log.	Hatalar Günlük'te listelenir.
 	Field of view (deg)	Görüş alanı (derece)
 	File ID	Dosya ID'si
+	File bit depth	Dosya bit derinliği
+	File format	Dosya biçimi
+	File name of output {number}	{number}. çıkışın dosya adı
+	File name pattern	Dosya adı kalıbı
 	File name without extension; variables insert names	Uzantısız dosya adı; değişkenler adları ekler
 	File not found	Dosya bulunamadı
 	File type	Dosya türü
+	File type of output {number}	{number}. çıkışın dosya türü
+	Files and console	Dosyalar ve konsol
+	Files saved	Dosyalar kaydedildi
+	Files to export	Dışa aktarılacak dosyalar
 	Fill	Doldur
+	Fill (Match per UV Tile)	Dolgu (UV Karosu Başına Eşle)
 	Fill layer	Dolgu katmanı
+	Fill layers of applied materials are scaled in physical size instead of UV space	Uygulanan malzemelerin dolgu katmanları UV uzayı yerine fiziksel boyutla ölçeklenir
 	Fill mode	Dolgu modu
 	Fill only polygons the camera sees (3D view)	Yalnızca kameranın gördüğü poligonları doldur (3B görünüm)
 	Fill the closed path (lasso)	Kapalı yolu doldur (kement)
 	Fill the path (close it first)	Yolu doldur (önce kapat)
 	Filter	Filtre
+	Filter by path	Yola göre süz
+	Filter by type	Türe göre süz
+	Filter by usage	Kullanıma göre süz
+	Filter effect	Filtre efekti
 	Filter the remaining noise while keeping edges and texture detail	Kenarları ve doku ayrıntısını koruyarak kalan gürültüyü süz
+	Filtering and edges	Süzme ve kenarlar
 	Filters	Filtreler
 	Fine noise	İnce gürültü
 	Fingerprints	Parmak izleri
 	Finish or cancel the path first; it is in the 2D view	Önce yolu bitir veya iptal et; yol 2B görünümde
 	Finish or cancel the path first; it is in the 3D view	Önce yolu bitir veya iptal et; yol 3B görünümde
+	Finished writing this texture set	Bu doku kümesinin yazımı bitti
 	Fit the input range to the histogram	Giriş aralığını histograma sığdır
+	Fix the template edit to save it	Kaydetmek için şablon düzenlemesini düzelt
 	Flatten layer	Katmanı düzleştir
+	Flattened layers	Düzleştirilmiş katmanlar
+	Flip copy	Kopyayı çevir
 	Flip the copy's image	Kopyanın görüntüsünü çevir
 	Flips the image's green channel, for normal maps made with Y pointing down	Y ekseni aşağı bakan normal haritaları için görüntünün yeşil kanalını çevirir
+	Floating point images	Kayan noktalı görüntüler
 	Flow	Akış
+	Flow Axis	Akış Ekseni
 	Flow and opacity	Akış ve opaklık
 	Flow jitter	Akış oynaması
 	Focus distance	Odak uzaklığı
@@ -387,24 +722,49 @@
 	Follow Newest Map	En Yeni Haritayı İzle
 	Follow path	Yolu izle
 	Font	Yazı tipi
+	For assets with parameters: an update whose parameters were renamed or removed would change your texturing, so it is skipped. NOVA Doku doesn't update assets with parameters from their files yet, so there is nothing to skip.	Parametreli varlıklar için: parametreleri yeniden adlandırılan veya kaldırılan bir güncelleme dokunu değiştireceği için atlanır. NOVA Doku parametreli varlıkları henüz dosyalarından güncellemiyor, bu yüzden atlanacak bir şey yok.
 	For the whole project: how normal map images set as mesh maps are read (set them again after a change), and the default for export	Tüm proje için: mesh haritası olarak ayarlanan normal haritalarının nasıl okunacağı (değişiklikten sonra yeniden ayarla) ve dışa aktarma varsayılanı
+	Four maps with opacity in color	Opaklığı renkte olan dört harita
 	Frame texture set	Doku kümesini çerçevele
 	Free and open source (MIT OR Apache-2.0), written in Rust.	Ücretsiz ve açık kaynak (MIT OR Apache-2.0), Rust ile yazıldı.
+	Free rotation	Serbest döndürme
 	From template	Şablondan
 	From template / project	Şablondan / projeden
+	Front to Back	Önden Arkaya
 	Front view	Ön görünüm
 	Full	Tam
 	Full Scene	Tüm Sahne
 	GGX specular with height-correlated Smith visibility, Lambert diffuse, split-sum image-based lighting with spherical-harmonics irradiance and horizon fading.	Yüksekliğe bağlı Smith görünürlüklü GGX yansıma, Lambert yayınık, küresel harmonik ışınımlı ve ufuk solmalı, bölünmüş toplam görüntü tabanlı aydınlatma.
+	GPU (Automatic)	GPU (Otomatik)
+	GPU cache: {usage}	GPU önbelleği: {usage}
+	GPU compositing	GPU birleştiriyor
+	GPU compositing is unavailable on this device.	Bu aygıtta GPU ile birleştirme kullanılamıyor.
 	GPU error: {error}	GPU hatası: {error}
+	GPU memory budget	GPU bellek bütçesi
+	GPU raytracing not available for your hardware.	Donanımında GPU ışın izleme kullanılamıyor.
+	GPU uses the CPU on unsupported devices or layer stacks. CPU forces software composition.	GPU, desteklenmeyen aygıtlarda veya katman yığınlarında CPU'yu kullanır. CPU, yazılımla birleştirmeyi zorunlu kılar.
 	Gamma	Gama
+	General Export Parameters	Genel Dışa Aktarma Parametreleri
+	General Properties	Genel Özellikler
 	General export parameters	Genel dışa aktarma parametreleri
 	General properties	Genel özellikler
+	Generate UVs for meshes that have none	UV'si olmayan mesh'ler için UV oluştur
+	Generate a fresh UV layout even when the mesh already has UVs. Meshes without UVs are always unwrapped.	Mesh'in UV'si olsa bile yeni bir UV yerleşimi oluştur. UV'si olmayan mesh'ler her zaman açılır.
 	Generate from Mesh	Mesh'ten Üret
 	Generate from Normal Map	Normal Haritasından Üret
+	Generated colors	Üretilen renkler
 	Generator	Üreteç
 	Geometry and UVs only	Yalnızca geometri ve UV'ler
 	Geometry mask	Geometri maskesi
+	GiB	GiB
+	Global Balance	Genel Denge
+	Global Blur	Genel Bulanıklık
+	Global Contrast	Genel Karşıtlık
+	Global Invert	Genel Ters Çevirme
+	Global offset X	Genel X kayması
+	Global offset Y	Genel Y kayması
+	Global opacity	Genel opaklık
+	Global settings	Genel ayarlar
 	Glossiness	Parlaklık
 	Glossiness from roughness	Pürüzlülükten parlaklık
 	Glow	Işıma
@@ -418,105 +778,197 @@
 	Go to camera 8	8. kameraya git
 	Go to camera 9	9. kameraya git
 	Gradient	Degrade
+	Gradient Input Position	Gradyan Giriş Konumu
 	Gradient Map	Degrade Eşlemesi
+	Gradient Orientation	Gradyan Yönü
+	Gradient Source	Gradyan Kaynağı
 	Gravity	Yerçekimi
 	Gray	Gri
 	Gray + A	Gri + A
 	Gray 50%	Gri %50
+	Gray value	Gri değer
 	Grayscale	Gri Tonlamalı
+	Grayscale Conversion	Gri Tona Dönüştürme
+	Grayscale Mode	Gri Ton Modu
+	Grayscale Type	Gri Ton Türü
+	Grayscale source	Gri ton kaynağı
+	Green channel	Yeşil kanal
 	Green channel convention of normal maps: OpenGL (Y+) or DirectX (Y-). Imported and exported normal maps follow it.	Normal haritalarının yeşil kanal kuralı: OpenGL (Y+) veya DirectX (Y-). İçe ve dışa aktarılan normal haritaları buna uyar.
+	Grime in cavities.	Oyuklarda biriken kir.
 	Ground Plane	Zemin Düzlemi
 	Ground Plane Offset	Zemin Düzlemi Kayması
+	Ground plane settings	Zemin düzlemi ayarları
 	Group layer(s)	Katmanları grupla
 	Grunge	Grunge
+	H and V Tiling	Yatay ve Dikey Döşeme
 	HDR environments	HDR ortamlar
 	HSL Perceptive	HSL Algısal
 	Half	Yarım
 	Hammered	Çekiçlenmiş
 	Hard light	Sert ışık
 	Hardness	Sertlik
+	Hardware support acceleration	Donanım hızlandırma
 	Height	Yükseklik
+	Height Details Intensity	Yükseklik Ayrıntısı Yoğunluğu
+	Height combination	Yükseklik birleşimi
 	Height offset	Yükseklik kayması
+	Height to Normal Intensity	Yükseklikten Normale Yoğunluk
+	Height to normal method	Yükseklikten normale yöntemi
 	Height to normal strength	Yükseklikten normale güç
+	Hide All Descriptions	Tüm Açıklamaları Gizle
+	Hide Baking Meshes	Pişirme Mesh'lerini Gizle
+	Hide Empty Descriptions	Boş Açıklamaları Gizle
+	Hide Texture Set	Doku Kümesini Gizle
 	Hide UI	Arayüzü gizle
 	Hide all	Tümünü gizle
+	Hide non-applicable folders	Uygulanamayan klasörleri gizle
+	Hide projection gizmos	İzdüşüm tutamaçlarını gizle
 	Hide while painting	Boyarken gizle
 	High	Yüksek
+	High (64 spp)	Yüksek (64 spp)
 	High Definition Mesh (HP)	Yüksek Ayrıntılı Mesh (HP)
 	High Pass	Yüksek Geçiş
 	High Poly Mesh Suffix	Yüksek Poligonlu Mesh Son Eki
+	High Poly Parameters	Yüksek Poligon Parametreleri
 	High Poly Scene	Yüksek Poligonlu Sahne
+	High poly files of the latest bake	Son pişirmenin yüksek poligon dosyaları
+	High poly mesh ({suffix})	Yüksek poligonlu mesh ({suffix})
 	High poly: {name}	Yüksek poligon: {name}
 	High-Poly Parameters	Yüksek Poligon Parametreleri
+	Highlight Glossiness	Vurgu Parlaklığı
+	Highlight Level	Vurgu Düzeyi
 	Highlights	Parlak Tonlar
 	Histogram Range	Histogram Aralığı
 	Histogram Scan	Histogram Tarama
 	Histogram Shift	Histogram Kaydırma
+	Histogram view	Histogram görünümü
 	History	Geçmiş
 	Hit-test	İsabet sınaması
 	Hold S: left-drag rotates, right-drag scales, middle-drag moves the stencil.	S'yi basılı tut: sol tuşla sürükleme şablonu döndürür, sağ tuş ölçekler, orta tuş taşır.
 	Hold V and click the mesh to set the clone source	Klon kaynağını belirlemek için V'yi basılı tutup mesh'e tıkla
 	Hold V and click the mesh to set the source, then paint elsewhere to copy it.	Kaynağı belirlemek için V'yi basılı tutup mesh'e tıkla, sonra kopyalamak için başka bir yere boya.
+	Hold and drag to slide the projection; Shift or the right button turns it, the wheel scales it	İzdüşümü kaydırmak için basılı tutup sürükle; Shift veya sağ tuş döndürür, tekerlek ölçekler
+	Horizontal Angle	Yatay Açı
+	Horizontal mask	Yatay maske
 	How a rectangle selects polygons	Dikdörtgenin poligonları nasıl seçeceği
 	How far light travels under the surface, as a fraction of the mesh size (where the Scattering weight channel is painted)	Işığın yüzey altında ne kadar ilerlediği, mesh boyutunun oranı olarak (Saçılma ağırlığı kanalının boyandığı yerlerde)
+	How far the warp projection reaches into the mesh, in front of and behind its frame, in lengths of the frame's longer side. It bounds the fill only when cropped to its shape.	Çarpıtma izdüşümünün, çerçevesinin önünde ve arkasında mesh'in içine ne kadar uzandığı; çerçevenin uzun kenarı cinsinden. Dolguyu yalnızca şekline kırpıldığında sınırlar.
+	How often the automatic updates above run.	Yukarıdaki otomatik güncellemelerin çalışma sıklığı.
 	How strongly transmissive surfaces bend light (where the Transmission channel is painted): water 1.33, glass 1.5, diamond 2.42	Işık geçiren yüzeylerin ışığı ne kadar büktüğü (Geçirgenlik kanalının boyandığı yerlerde): su 1.33, cam 1.5, elmas 2.42
 	Hue Shift	Ton Değiştirme
 	Hue shift (degrees)	Ton kaydırma (derece)
 	ID	ID
+	ID Mask	ID Maskesi
+	INTERFACE OPTIONS	ARAYÜZ SEÇENEKLERİ
 	Ignore Backface	Arka Yüzü Yok Say
 	Ignore Backface Suffix	Arka Yüzü Yok Say Son Eki
+	Ignore stencil for the next brush stroke	Sonraki fırça darbesinde şablonu yok say
+	Image inputs	Görüntü girişleri
 	Image: {name}	Görüntü: {name}
 	Import HDR...	HDR içe aktar...
 	Import MaterialX material...	MaterialX malzemesi içe aktar...
+	Import PBR Textures	PBR Dokularını İçe Aktar
+	Import Resources	Kaynakları İçe Aktar
 	Import a template (.json)	Şablon içe aktar (.json)
 	Import an image (File > Import resources) to project it onto the mesh.	Mesh'e yansıtmak için bir görüntü içe aktar (Dosya > Kaynakları içe aktar).
 	Import baked maps	Pişirilmiş haritaları içe aktar
+	Import cameras	Kameraları içe aktar
 	Import images to use them in fills and masks	Dolgularda ve maskelerde kullanmak için görüntü içe aktar
 	Import material...	Malzeme içe aktar...
+	Import mesh normal maps and baked maps for all materials.	Tüm malzemeler için mesh normal haritalarını ve pişirilmiş haritaları içe aktar.
 	Import resources...	Kaynakları içe aktar...
 	Import settings	İçe aktarma ayarları
 	Import...	İçe Aktar...
+	Imported image	İçe aktarılan görüntü
 	Imported template "{name}"	"{name}" şablonu içe aktarıldı
 	Imported {name}	İçe aktarıldı: {name}
+	Include	Dahil et
+	Include all	Tümünü dahil et
 	Include in Bake	Pişirmeye Dahil Et
+	Include {map}	{map} haritasını dahil et
+	Include {row} in bake	{row} öğesini pişirmeye dahil et
+	Include {set}	{set} kümesini dahil et
+	Includes randomness	Rastgelelik içerir
 	Index of refraction	Kırılma indisi
+	Input Image	Giriş Görüntüsü
+	Input distribution	Giriş dağılımı
 	Input high	Giriş üst
 	Input low	Giriş alt
+	Input map list	Giriş haritası listesi
 	Input maps	Giriş haritaları
 	Insert a variable	Değişken ekle
 	Instance	Örnek
+	Instance name	Örnek adı
+	Instance of	Şunun örneği:
 	Instantiate across texture sets	Doku kümeleri arasında örnekle
 	Intensity (texels at 2K)	Yoğunluk (2K'da teksel)
 	Interface	Arayüz
 	Interface scale	Arayüz ölçeği
 	Intersection: fill polygons the rectangle touches	Kesişim: dikdörtgenin değdiği poligonları doldur
+	Interstice X	X aralığı
+	Interstice X random	Rastgele X aralığı
+	Interstice Y	Y aralığı
+	Interstice Y random	Rastgele Y aralığı
 	Inverse Subtract	Ters Çıkarma
+	Inverse direction	Yönü ters çevir
 	Inverse divide	Ters bölme
+	Invert Checked Mesh Maps	İşaretli Mesh Haritalarını Ters Çevir
+	Invert Checked Texture Sets	İşaretli Doku Kümelerini Ters Çevir
+	Invert Show/Hide	Göster/Gizle Durumunu Ters Çevir
+	Invert all	Tümünü ters çevir
 	Invert mask	Maskeyi ters çevir
 	Invert mask background	Maske arka planını ters çevir
 	Invert mask value	Maske değerini ters çevir
 	Invert quick mask	Hızlı maskeyi ters çevir
 	Invert show/hide	Göster/gizle durumunu ters çevir
+	Jitter preview	Oynama önizlemesi
 	Jitters	Oynamalar
 	Join the ArtCraft community on Discord	Discord'da NOVA topluluğuna katılın
 	Join the community (Discord)...	Topluluğa katıl (Instagram)...
+	Keep Baking	Pişirmeyi Sürdür
+	Keep Raised Edges Clean	Yükselen Kenarları Temiz Tut
+	Keep Recesses Clean	Girintileri Temiz Tut
+	Keep UV tiles together per material	UV karolarını malzeme başına bir arada tut
 	Keep editing	Düzenlemeyi sürdür
+	Keep the cameras stored in the mesh file	Mesh dosyasındaki kameraları koru
+	Keep these settings for the next export and close the window	Bu ayarları sonraki dışa aktarma için sakla ve pencereyi kapat
+	Keeps the prepared high poly meshes in the local cache directory, so loading the same files again starts sooner.	Hazırlanan yüksek poligonlu mesh'leri yerel önbellek klasöründe tutar, böylece aynı dosyalar yeniden daha hızlı yüklenir.
 	Key light (shadow-casting light, direct only)	Ana ışık (gölge düşüren ışık, yalnızca doğrudan)
 	Keyboard	Klavye
 	Keyboard shortcuts	Klavye kısayolları
+	LAYER STACK OPTIONS	KATMAN YIĞINI SEÇENEKLERİ
+	LIBRARY LOCATIONS	KİTAPLIK KONUMLARI
 	LMB	Sol tuş
 	LMB drag on a point (Path tool)	Noktayı sol tuşla sürükleme (Yol aracı)
+	Layer compositing	Katman birleştirme
 	Layer mask	Katman maskesi
 	Layer memory: {mb} MB	Katman belleği: {mb} MB
+	Layer toolbar	Katman araç çubuğu
+	Layers below	Alttaki katmanlar
+	Layers here	Buradaki katmanlar
+	Layers under the pointer	İmlecin altındaki katmanlar
+	Layers: CPU	Katmanlar: CPU
+	Layers: GPU	Katmanlar: GPU
+	Layers: GPU + CPU	Katmanlar: GPU + CPU
+	Layers: idle	Katmanlar: boşta
 	Layouts	Düzenler
 	Lazy mouse	Tembel fare
 	Lazy mouse distance	Tembel fare uzaklığı
 	Leather grain	Deri damarı
+	Leaves out faces turned away from the projector, so the fill doesn't run onto their back.	Yansıtıcıya arkası dönük yüzleri dışarıda bırakır, böylece dolgu arkalarına taşmaz.
+	Left source	Sol kaynak
 	Left view	Sol görünüm
+	Legacy works in linear sRGB. OpenColorIO manages color through a configuration	Eski yöntem doğrusal sRGB'de çalışır. OpenColorIO rengi bir yapılandırmayla yönetir
 	Lens size: how quickly things blur away from the focus distance	Lens boyutu: odak uzaklığından uzaklaştıkça bulanıklaşma hızı
 	Levels	Düzeyler
+	Levels - {target}	Düzeyler - {target}
+	Library alpha	Kitaplık alfası
+	Library folder	Kitaplık klasörü
+	Library folders	Kitaplık klasörleri
+	Library locations can't be added/removed when a project is opened.	Proje açıkken kitaplık konumu eklenemez veya kaldırılamaz.
 	Lifetime (steps)	Ömür (adım)
 	Light / direction	Işık / yön
+	Light Attenuation	Işık Zayıflaması
 	Light azimuth (degrees)	Işık azimutu (derece)
 	Light elevation (degrees)	Işık yüksekliği (derece)
 	Light intensity	Işık yoğunluğu
@@ -529,11 +981,28 @@
 	List of exports	Dışa aktarma listesi
 	Load Cage	Kafes Yükle
 	Load UI Layout	Arayüz Yerleşimi Yükle
+	Load this preset into the active texture set	Bu hazır ayarı etkin doku kümesine yükle
+	Load this preset into the selected texture sets	Bu hazır ayarı seçili doku kümelerine yükle
 	Loaded UI layout {path}	Arayüz yerleşimi yüklendi: {path}
+	Loading	Yükleniyor
+	Loading {name}...	{name} yükleniyor...
+	Local cache budget (in MB)	Yerel önbellek bütçesi (MB)
+	Local cache directory	Yerel önbellek klasörü
+	Locations	Konumlar
 	Lock Output Size	Çıkış Boyutunu Kilitle
+	Lock Size	Boyutu Kilitle
 	Log	Günlük
+	Log channel	Günlük kanalı
+	Log lines	Günlük satırları
+	Log menu	Günlük menüsü
 	Low	Düşük
+	Low (16 spp)	Düşük (16 spp)
 	Low Poly Mesh Suffix	Düşük Poligonlu Mesh Son Eki
+	Low poly mesh ({suffix})	Düşük poligonlu mesh ({suffix})
+	Low-resolution material preview	Düşük çözünürlüklü malzeme önizlemesi
+	Luminance by number	Numaraya göre parlaklık
+	Luminance by scale	Ölçeğe göre parlaklık
+	Luminance random	Rastgele parlaklık
 	Luminosity	Parlaklık
 	MASK: {layer}	MASKE: {layer}
 	MMB drag / Alt + MMB	Orta tuşla sürükleme / Alt + orta tuş
@@ -541,49 +1010,93 @@
 	Made by the ArtCraft team and community.	Samet Şahin tarafından, NOVA ekibinin ve topluluğunun açık kaynak çalışması temel alınarak yapıldı.
 	Magenta / green	Macenta / yeşil
 	Main shader	Ana gölgelendirici
+	Manage Layouts	Yerleşimleri Yönet
 	Manage layouts	Yerleşimleri yönet
 	Manage layouts...	Yerleşimleri yönet...
 	Manipulator size	Yönlendirici boyutu
 	Manual	Manuel
+	Manual scaling	Elle ölçekleme
+	Map Preview	Harita Önizlemesi
+	Map actions	Harita eylemleri
+	Map bit depth	Harita bit derinliği
+	Map file type	Harita dosya türü
+	Map size	Harita boyutu
+	Maps of the latest bake	Son pişirmenin haritaları
 	Marble veins	Mermer damarları
 	Mask	Maske
 	Mask Editor: Edge wear	Maske Düzenleyici: Kenar aşınması
+	Mask Threshold	Maske Eşiği
 	Mask copied to the clipboard	Maske panoya kopyalandı
 	Mask effects	Maske efektleri
+	Mask fill	Maske dolgusu
 	Mask value (gray)	Maske değeri (gri)
 	Mask with height	Yükseklikle maskele
+	Mask: CPU	Maske: CPU
+	Mask: GPU	Maske: GPU
 	MatFinish Grind	Yüzey: Taşlanmış
 	MatFinish Hammered	Yüzey: Çekiçlenmiş
 	MatFinish Raw	Yüzey: Ham
 	MatFinish Sanded	Yüzey: Zımparalanmış
 	Match	Eşleştir
+	Matched parts of the latest bake	Son pişirmenin eşleşen parçaları
+	Matching by Name	Ada Göre Eşleme
 	Material	Malzeme
 	Material Color	Malzeme Rengi
 	Material ball	Malzeme küresi
+	Material color space default	Malzeme renk uzayı varsayılanı
 	Material finish	Malzeme yüzeyi
+	Material mode	Malzeme modu
+	Material preview	Malzeme önizlemesi
+	Material preview shader	Malzeme önizleme gölgelendiricisi
 	MaterialCraft material	NOVA Malzeme malzemesi
 	MaterialX materials	MaterialX malzemeleri
 	Materials	Malzemeler
+	Materials keep their own name	Malzemeler kendi adını korur
+	Materials need no usage	Malzemeler için kullanım gerekmez
+	Max (Lighten)	En Çok (Açıklaştır)
+	Max CPU threads for work	İşler için en fazla CPU iş parçacığı
 	Max Frontal Distance	En Fazla Ön Uzaklık
 	Max Occluder Distance	En Fazla Kapatıcı Uzaklığı
+	Max RAM for file work	Dosya işleri için en fazla RAM
 	Max RAM while saving	Kaydederken en fazla RAM
 	Max Rear Distance	En Fazla Arka Uzaklık
 	Max project size on open	Açılışta en büyük proje boyutu
 	Maximum	Maksimum
 	Maximum decompressed project data. Increase this limit to open larger projects.	Açılmış proje verisinin üst sınırı. Daha büyük projeleri açmak için bu sınırı artır.
+	Maximum size for all Texture Sets	Tüm Doku Kümeleri için en büyük boyut
+	Medium (32 spp)	Orta (32 spp)
 	Medium dark	Orta koyu
 	Medium light	Orta açık
+	Memory for maps NOVA Doku can rebuild: generator fields, curvature and micro details, layers below the painted one, path tiles and thumbnails. On Auto they are kept while the system has memory to spare and the least recently used go first when it gets tight or they pass Max RAM for file work. A number caps them in MB as well.	NOVA Doku'nun yeniden oluşturabileceği haritalar için bellek: üreteç alanları, eğrilik ve mikro ayrıntılar, boyananın altındaki katmanlar, yol karoları ve küçük resimler. Otomatik'te, sistemde boş bellek oldukça saklanırlar; bellek daralınca veya Dosya işleri için en fazla RAM aşılınca en uzun süredir kullanılmayanlar önce gider. Bir sayı, bunları MB olarak da sınırlar.
+	Mesh + Height + Normal	Mesh + Yükseklik + Normal
+	Mesh Export Options	Mesh Dışa Aktarma Seçenekleri
 	Mesh ID	Mesh ID'si
+	Mesh ID / Polygroup	Mesh ID / Poligon Grubu
 	Mesh Map Bakers	Mesh Haritası Pişiricileri
+	Mesh Map Bakers Menu	Mesh Haritası Pişirici Menüsü
+	Mesh Map Bakers Presets	Mesh Haritası Pişirici Hazır Ayarları
 	Mesh Map Settings	Mesh Haritası Ayarları
+	Mesh Maps	Mesh Haritaları
 	Mesh Normals Based	Mesh Normallerine Göre
+	Mesh export mode	Mesh dışa aktarma modu
 	Mesh fill	Mesh dolgusu
+	Mesh map	Mesh haritası
+	Mesh map list	Mesh haritası listesi
 	Mesh map: {map}	Mesh haritası: {map}
 	Mesh maps	Mesh haritaları
 	Mesh maps baked	Mesh haritaları pişirildi
+	Mesh only	Yalnızca mesh
+	Mesh wireframe	Mesh tel kafesi
 	Meshes	Mesh'ler
+	Metal / Roughness	Metal / Pürüzlülük
+	Metal Reflectance Range	Metal Yansıma Aralığı
 	Metallic	Metalik
 	Method	Yöntem
+	Micro Details	Mikro Ayrıntılar
+	Micro Height	Mikro Yükseklik
+	Micro Normal	Mikro Normal
+	Middle size horizontal	Yatay orta boyut
+	Middle size vertical	Dikey orta boyut
 	Midtones	Orta tonlar
 	Min Occluder Distance	En Az Kapatıcı Uzaklığı
 	Minimum	Minimum
@@ -596,90 +1109,180 @@
 	More in Assets > Alphas: click one, or drag it here	Daha fazlası Varlıklar > Alfalar'da: birine tıkla veya buraya sürükle
 	Mosaic	Mozaik
 	Move down	Aşağı taşı
+	Move on model	Model üzerinde taşı
 	Move up	Yukarı taşı
 	Moves the surface by the height channel on a finer copy of the mesh, at the height to normal strength (viewport only: painting follows the base surface)	Yüzeyi, mesh'in daha ince bir kopyasında yükseklik kanalına ve yükseklikten normale gücüne göre taşır (yalnızca görünüm alanı: boyama temel yüzeyi izler)
 	Multiply	Çoğalt
 	My brushes	Fırçalarım
 	My smart masks	Akıllı maskelerim
 	My smart materials	Akıllı malzemelerim
+	NOVA Doku Nightly could not record session health in its profile; abnormal-exit detection is unavailable.	NOVA Doku Nightly oturum durumunu profiline kaydedemedi; beklenmedik kapanma algılanamaz.
+	NOVA Doku Nightly is updated by NOVA Launcher.	NOVA Doku Nightly'yi NOVA Launcher günceller.
+	NOVA Doku Nightly keeps its data in its own profile.	NOVA Doku Nightly verilerini kendi profilinde tutar.
 	NOVA Doku PBR - Metallic Roughness	NOVA Doku PBR - Metalik Pürüzlülük
 	NOVA Doku PBR - Specular Glossiness	NOVA Doku PBR - Yansıma Parlaklığı
+	NOVA Doku already restarted once after the graphics driver reset the GPU	Ekran kartı sürücüsü GPU'yu sıfırladıktan sonra NOVA Doku zaten bir kez yeniden başladı
+	NOVA Doku did not close normally. These autosave copies may hold work your saved projects lack.	NOVA Doku düzgün kapanmadı. Bu otomatik kayıt kopyaları, kaydedilmiş projelerinde olmayan çalışmalar içerebilir.
 	NOVA Doku had to close:	NOVA Doku kapanmak zorunda kaldı:
+	NOVA Doku keeps meshes as triangles, so the exported mesh is always triangulated.	NOVA Doku mesh'leri üçgen olarak tutar, bu yüzden dışa aktarılan mesh her zaman üçgenlenmiştir.
 	NOVA Doku project	NOVA Doku projesi
 	NOVA Doku project or mesh	NOVA Doku projesi veya mesh
 	NOVA Malzeme material	NOVA Malzeme malzemesi
 	NOVA website...	NOVA web sitesi...
 	Name each file after its texture set, like Body_normal.png	Her dosyayı doku kümesine göre adlandır, örneğin Body_normal.png
+	Name filter:	Ad süzgeci:
 	Name of the layout	Yerleşimin adı
+	Naming pattern	Adlandırma kalıbı
 	Navigation buttons	Gezinme düğmeleri
+	Needs an Ambient occlusion mesh map	Ortam kapanması mesh haritası gerekir
+	Neutral Material	Nötr Malzeme
 	Never	Asla
+	New Assets panel	Yeni Varlıklar paneli
+	New Project	Yeni Proje
 	New project	Yeni proje
 	New project...	Yeni proje...
 	New template	Yeni şablon
 	No GPU renderer available	Kullanılabilir GPU işleyicisi yok
 	No High-Poly Meshes	Yüksek Poligonlu Mesh Yok
 	No Parameters	Parametre Yok
+	No Tiling	Döşeme Yok
 	No UV tiles	UV karosu yok
+	No assets match	Eşleşen varlık yok
+	No description	Açıklama yok
+	No file selected	Dosya seçilmedi
+	No files were written	Hiçbir dosya yazılmadı
 	No font on this system can show this language	Bu sistemdeki hiçbir yazı tipi bu dili gösteremiyor
+	No high poly part pairs with {part} by name, so it bakes from none.	Adı {part} ile eşleşen yüksek poligon parçası yok, bu yüzden hiçbirinden pişmez.
+	No known saved project	Bilinen kayıtlı proje yok
+	No layer here	Burada katman yok
+	No layers need compositing.	Birleştirilecek katman yok.
+	No low poly part matches {names}	{names} ile eşleşen düşük poligon parçası yok
+	No low poly part pairs with {part} by name, so no texture set bakes from it.	Adı {part} ile eşleşen düşük poligon parçası yok, bu yüzden hiçbir doku kümesi ondan pişmez.
+	No match	Eşleşme yok
 	No outputs yet: add one above, then drag input maps onto its channels.	Henüz çıkış yok: yukarıdan bir tane ekle, sonra giriş haritalarını kanallarına sürükle.
 	No padding (passthrough)	Dolgu payı yok (geçişli)
+	No project is open	Açık proje yok
+	No properties found	Özellik bulunamadı
 	No recent projects yet	Henüz son proje yok
+	No resource is outdated	Güncel olmayan kaynak yok
+	No resources match the filters	Süzgeçlerle eşleşen kaynak yok
 	No saved layouts	Kayıtlı yerleşim yok
+	No saved presets	Kayıtlı hazır ayar yok
+	No session log file is available	Oturum günlüğü dosyası yok
+	No source file	Kaynak dosya yok
+	Noise Amount	Gürültü Miktarı
+	Noise Scale	Gürültü Ölçeği
 	Noise amount	Gürültü miktarı
 	Noise scale	Gürültü ölçeği
+	Non-square expansion	Kare olmayan genişleme
 	None	Yok
 	Normal	Normal
+	Normal Details Type	Normal Ayrıntısı Türü
 	Normal DirectX	Normal DirectX
+	Normal Intensity	Normal Yoğunluğu
 	Normal Invert	Normali Ters Çevir
 	Normal OpenGL	Normal OpenGL
+	Normal format	Normal biçimi
 	Normal from height	Yükseklikten normal
 	Normal map combine	Normal haritası birleştirme
 	Normal map detail	Normal haritası ayrıntısı
+	Normal map filename: <texture set>_normal	Normal haritası dosya adı: <doku kümesi>_normal
 	Normal map format	Normal haritası biçimi
 	Normal map inverse detail	Normal haritası ters ayrıntısı
+	Normal mixing	Normal karışımı
 	Normal: painting uses the flat normal	Normal: boyama düz normali kullanır
 	Normalization	Normalleştirme
 	Normalization Scale	Normalleştirme Ölçeği
 	Normalization Type	Normalleştirme Türü
+	Normalized	Normalleştirilmiş
 	Not aligned: every stroke starts at the source. V + click sets a new source.	Hizasız: her darbe kaynaktan başlar. V + tıklama yeni kaynak belirler.
+	Not available with Fill (Match per UV Tile)	Dolgu (UV Karosu Başına Eşle) ile kullanılamaz
+	Not available with UV projection	UV izdüşümüyle kullanılamaz
+	Not baked	Pişirilmedi
+	Not baked yet	Henüz pişirilmedi
+	Not enough GPU memory to show texture set "{name}" fully: lower the Texture resolution in Display Settings › Render settings. Painting and export are not affected.	"{name}" doku kümesini tam göstermek için GPU belleği yetersiz: Görüntüleme Ayarları › İşleme ayarları'ndan Doku çözünürlüğünü düşür. Boyama ve dışa aktarma etkilenmez.
 	Not enough GPU memory to show texture set "{name}" fully: lower the viewport Texture resolution in Settings. Painting and export are not affected.	"{name}" doku kümesini tam göstermek için GPU belleği yetersiz: Ayarlar'dan görünüm alanı Doku çözünürlüğünü düşür. Boyama ve dışa aktarma etkilenmez.
+	Not enough GPU memory to show {count} texture sets fully ({names}): lower the Texture resolution in Display Settings › Render settings. Painting and export are not affected.	{count} doku kümesini tam göstermek için GPU belleği yetersiz ({names}): Görüntüleme Ayarları › İşleme ayarları'ndan Doku çözünürlüğünü düşür. Boyama ve dışa aktarma etkilenmez.
 	Not enough GPU memory to show {count} texture sets fully ({names}): lower the viewport Texture resolution in Settings. Painting and export are not affected.	{count} doku kümesini tam göstermek için GPU belleği yetersiz ({names}): Ayarlar'dan görünüm alanı Doku çözünürlüğünü düşür. Boyama ve dışa aktarma etkilenmez.
 	Not exported: no source in this texture set	Dışa aktarılmadı: bu doku kümesinde kaynak yok
+	Not imported from a file: no file to reload from	Dosyadan içe aktarılmadı: yeniden yüklenecek dosya yok
 	Not imported: {files}	İçe aktarılmadı: {files}
 	Not saved: {error}	Kaydedilmedi: {error}
+	Not used by the shader	Gölgelendirici kullanmıyor
+	Nothing recognised in this folder	Bu klasörde tanınan bir şey yok
+	Number of recent projects to remember. 0 disables recent-project history.	Hatırlanacak son proje sayısı. 0 son proje geçmişini kapatır.
+	Occluded areas.	Kapanan bölgeler.
 	Off	Kapalı
 	Offset	Kaydırma
+	Offset U	U Kayması
+	Offset V	V Kayması
+	Offset random	Rastgele kayma
+	Offset random seed	Rastgele kayma tohumu
 	Offset right	Sağa kaydır
 	Offset up	Yukarı kayma
 	Offset {axis}	{axis} kayması
 	Offsets the textures by the height channel, at the height to normal strength	Dokuları, yükseklikten normale gücüne göre yükseklik kanalıyla kaydırır
 	On	Açık
+	On: smooth area-weighted normals from the exported geometry. Off: the project's stored normals. The project itself is not changed.	Açık: dışa aktarılan geometriden alan ağırlıklı yumuşak normaller. Kapalı: projede saklanan normaller. Projenin kendisi değişmez.
 	On: the offset from the first stroke is kept. Off: every stroke starts at the source point.	Açık: ilk darbedeki kayma korunur. Kapalı: her darbe kaynak noktasından başlar.
+	One Axis	Tek Eksen
+	One or several errors have been found in Shortcuts settings	Kısayol ayarlarında bir veya daha fazla hata bulundu
 	Only Same Mesh Name	Yalnızca Aynı Mesh Adı
+	Only display the selected material when painting	Boyarken yalnızca seçili malzemeyi göster
+	Only one texture set	Yalnızca bir doku kümesi
+	Only the cage and the high poly meshes of the selected texture set show.	Yalnızca seçili doku kümesinin kafesi ve yüksek poligonlu mesh'leri görünür.
+	Open Sample Project	Örnek Projeyi Aç
+	Open a project to check its resources	Kaynaklarını denetlemek için bir proje aç
+	Open a project to import resources. Importing into the asset library is not available yet.	Kaynak içe aktarmak için bir proje aç. Varlık kitaplığına içe aktarma henüz kullanılamıyor.
 	Open in MaterialCraft	NOVA Malzeme'de aç
 	Open in NOVA Malzeme	NOVA Malzeme'de aç
+	Open output directory	Çıkış klasörünü aç
+	Open project	Proje aç
 	Open sample project...	Örnek proje aç...
+	Open the Baking Log	Pişirme Günlüğünü Aç
+	Open the {name} settings	{name} ayarlarını aç
 	Open...	Aç...
+	OpenColorIO configuration	OpenColorIO yapılandırması
+	OpenColorIO is not available yet. The project uses Legacy.	OpenColorIO henüz kullanılamıyor. Proje Eski yöntemi kullanıyor.
 	Opened in MaterialCraft: use File > Send to TextureCraft there to bring your changes back	NOVA Malzeme'de açıldı: değişikliklerini geri getirmek için orada Dosya > NOVA Doku'ya gönder'i kullan
 	Opened in NOVA Malzeme: use File > Send to NOVA Doku there to bring your changes back	NOVA Malzeme'de açıldı: değişikliklerini geri getirmek için orada Dosya > NOVA Doku'ya gönder'i kullan
 	Opened {name}	{name} açıldı
+	Opening a project stops the bake.	Proje açmak pişirmeyi durdurur.
 	Optional channels add a clear coat (Coat weight, Coat roughness, Coat normal), sheen (Sheen weight, color, roughness), anisotropy (Anisotropy level, angle), subsurface scattering (Scattering weight) and transmission (Transmission).	İsteğe bağlı kanallar şeffaf kaplama (Kaplama ağırlığı, Kaplama pürüzlülüğü, Kaplama normali), kumaş parlaması (ağırlık, renk, pürüzlülük), anizotropi (Anizotropi düzeyi, açısı), yüzey altı saçılması (Saçılma ağırlığı) ve geçirgenlik (Geçirgenlik) ekler.
+	Optional prefix/path...	İsteğe bağlı ön ek/yol...
 	Orbit	Yörünge
 	Orbit (3D view)	Yörünge (3B görünüm)
 	Orbit: press and drag to turn the view around the model	Yörünge: görünümü modelin çevresinde döndürmek için basıp sürükle
 	Orthographic	Ortografik
+	Out of date	Güncel değil
+	Out of date: {map}	Güncel değil: {map}
+	Output Height	Çıkış Yüksekliği
 	Output Size	Çıkış Boyutu
+	Output Width	Çıkış Genişliği
 	Output directory	Çıkış klasörü
 	Output high	Çıkış üst
 	Output low	Çıkış alt
+	Output map	Çıkış haritası
+	Output map list	Çıkış haritası listesi
+	Output maps	Çıkış haritaları
 	Output template	Çıkış şablonu
 	Output templates	Çıkış şablonları
+	Output value	Çıkış değeri
 	Overlay	Kaplama
 	Overlay opacity	Kaplama opaklığı
+	Override environment map color space	Ortam haritasının renk uzayını geçersiz kıl
+	Override every item	Tüm öğeleri geçersiz kıl
+	Override(s) active	Geçersiz kılma etkin
+	Own file type	Kendi dosya türü
 	PBR - Metallic Roughness (NOVA Doku)	PBR - Metalik Pürüzlülük (NOVA Doku)
 	PBR - Metallic Roughness (TextureCraft)	PBR - Metalik Pürüzlülük (NOVA Doku)
+	PBR - Metallic Roughness Alpha blend	PBR - Metalik Pürüzlülük Alfa karışımı
+	PBR - Specular Glossiness	PBR - Yansıma Parlaklığı
 	PNG image	PNG görüntüsü
+	PREVIEW OPTIONS	ÖNİZLEME SEÇENEKLERİ
 	PROJECT SETTINGS	PROJE AYARLARI
+	Packed (occlusion, roughness, metallic)	Birleşik (kapanma, pürüzlülük, metallik)
+	Packed maps with a scattering mask	Saçılma maskeli birleşik haritalar
 	Padding	İç boşluk
 	Paint	Boya
 	Paint Cage	Kafesi Boya
@@ -688,19 +1291,25 @@
 	Paint chips	Boya dökülmeleri
 	Paint layer	Boya katmanı
 	Paint mask of {layer}	{layer} maskesini boya
+	Paint meshes whose UVs span several UV tiles (UDIMs)	UV'leri birkaç UV karosuna (UDIM) yayılan mesh'leri boya
 	Paint on the mesh to edit the layer content.	Katman içeriğini düzenlemek için mesh'i boya.
+	Paint on the mesh to edit this mask.	Bu maskeyi düzenlemek için mesh'i boya.
 	Paint on the mesh to edit this mask. Use the Material tab's mask value for gray.	Bu maskeyi düzenlemek için mesh'i boya. Gri için Malzeme sekmesindeki maske değerini kullan.
 	Paint on {layer}	{layer} üzerine boya
 	Paint with the current tool	Geçerli araçla boya
+	Painted bake map	Boyalı pişirme haritası
 	Painted layer pixels {pixels} MB, composited channels {composites} MB, compositing cache {cache} MB	Boyalı katman pikselleri {pixels} MB, birleştirilen kanallar {composites} MB, birleştirme önbelleği {cache} MB
+	Painted skew	Boyalı eğrilik
 	Painted strokes follow the surface when the new mesh's UVs differ	Yeni mesh'in UV'leri farklıysa boya darbeleri yüzeyi izler
 	Painting	Boyama
 	Painting is paused while a bake is shown. Cancel the bake or wait for it to finish.	Pişirme gösterilirken boyama duraklatılır. Pişirmeyi iptal et veya bitmesini bekle.
+	Paints only the surface the projector sees first; parts hidden behind it stay unpainted.	Yalnızca yansıtıcının ilk gördüğü yüzeyi boyar; arkasında kalan parçalar boyanmaz.
 	Pan	Kaydır
 	Pan: press and drag to move the view	Kaydırma: görünümü taşımak için basıp sürükle
 	Parallax occlusion (height channel)	Paralaks kapanması (yükseklik kanalı)
 	Parameters change in the desktop app, with MaterialCraft installed	Parametreler, NOVA Malzeme yüklüyken masaüstü uygulamasında değiştirilir
 	Parameters change in the desktop app, with NOVA Malzeme installed	Parametreler, NOVA Malzeme yüklüyken masaüstü uygulamasında değiştirilir
+	Parse file name	Dosya adını çözümle
 	Partial mask values follow the layer's height: high parts show first	Kısmi maske değerleri katmanın yüksekliğini izler: önce yüksek kısımlar görünür
 	Particle brush (slides down the surface)	Parçacık fırçası (yüzeyden aşağı kayar)
 	Particle brush: particles slide down the surface	Parçacık fırçası: parçacıklar yüzeyden aşağı kayar
@@ -718,13 +1327,23 @@
 	Path: move the point	Yol: noktayı taşı
 	Path: remove the selected or last point	Yol: seçili veya son noktayı kaldır
 	Paths stay editable: pick one to move its points or change its brush and material, and the sublayer repaints at once. Add paths with the Path tool.	Yollar düzenlenebilir kalır: noktalarını taşımak veya fırçasını ve malzemesini değiştirmek için birini seç, alt katman hemen yeniden boyanır. Yol aracıyla yol ekle.
+	Pattern Influence	Desen Etkisi
+	Pattern Repeats	Desen Yinelemesi
+	Pattern input {number}	Desen girişi {number}
 	Pattern scale	Desen ölçeği
+	Pen pressure	Kalem basıncı
 	Per Material	Malzeme Başına
+	Perceptive	Algısal
 	Perlin noise	Perlin gürültüsü
 	Perspective	Perspektif
+	Physical size	Fiziksel boyut
+	Pick an image to paint through	Üzerinden boyanacak bir görüntü seç
 	Pick color	Renk seç
 	Pick focus in the viewport	Odağı görünüm alanından seç
+	Pick on the mesh	Mesh üzerinde seç
 	Pick point	Nokta seç
+	Pick the {overlay} Color from the Screen	{overlay} rengini ekrandan seç
+	Pick {name} on the mesh	Mesh üzerinde {name} seç
 	Pin light	Noktasal parlak ışık
 	Pink	Pembe
 	Place as decal	Çıkartma olarak yerleştir
@@ -733,113 +1352,213 @@
 	Planar projection	Düzlemsel izdüşüm
 	Plane	Düzlem
 	Polygon fill	Poligon dolgusu
+	Polygon fill box	Poligon dolgu kutusu
 	Pores	Gözenekler
+	Position Gradient	Konum Gradyanı
 	Position X	Konum X
 	Position Y	Konum Y
 	Position gradient	Konum gradyanı
 	Position jitter	Konum oynaması
+	Position random X	Rastgele X konumu
+	Position random Y	Rastgele Y konumu
+	Post effects	Son efektler
+	Post effects: Reset to defaults	Son efektler: Varsayılanlara sıfırla
 	Posterize	Posterleştir
+	Preparing texture export	Doku dışa aktarımı hazırlanıyor
 	Preserve stroke positions on mesh	Darbelerin mesh üzerindeki konumunu koru
 	Preset	Ön ayar
 	Press a key...	Bir tuşa bas...
+	Preview of channel {channel}	{channel} kanalının önizlemesi
+	Preview of {file}	{file} önizlemesi
+	Preview the Selected Map	Seçili Haritayı Önizle
+	Procedural	Yordamsal
 	Procedurals	Yordamsallar
 	Project	Proje
+	Project :	Proje :
+	Project Configuration	Proje Yapılandırması
 	Project Configuration...	Proje Yapılandırması...
 	Project Mesh (LP)	Proje Mesh'i (LP)
 	Project configuration	Proje yapılandırması
+	Project name	Proje adı
+	Project name must be 1 to {max} characters after trimming, without control characters.	Proje adı, kırpıldıktan sonra 1 ile {max} karakter arasında olmalı ve denetim karakteri içermemeli.
+	Project on Three Axes	Üç Eksende Yansıt
 	Project opened	Proje açıldı
 	Project template	Proje şablonu
+	Project: {path}	Proje: {path}
 	Projection	İzdüşüm
+	Projection Blend Hardness	İzdüşüm Karışım Sertliği
+	Projection gizmo	İzdüşüm tutamacı
 	Projection mask of {layer}	{layer} maskesine yansıtma
 	Projection on {layer}	{layer} üzerine yansıtma
 	Projection paints in the 3D view	Yansıtma 3B görünümde boyar
+	Projection preview	İzdüşüm önizlemesi
 	Projection: move the stencil	Yansıtma: şablonu taşı
 	Projection: rotate the stencil	Yansıtma: şablonu döndür
 	Projection: scale the stencil	Yansıtma: şablonu ölçekle
 	Projects and meshes	Projeler ve mesh'ler
 	Properties	Özellikler
+	Put in front of the resource's name. Characters other than letters, digits and _ . - become _	Kaynağın adının önüne eklenir. Harf, rakam ve _ . - dışındaki karakterler _ olur
+	Put the parameters and the resolution back to the defaults; the image inputs stay	Parametreleri ve çözünürlüğü varsayılana döndür; görüntü girişleri kalır
 	Put the stencil back in the middle of the view at its starting size and rotation	Şablonu başlangıç boyutu ve açısıyla görünümün ortasına geri koy
 	Quarter	Çeyrek
+	Queued 1 file for import	1 dosya içe aktarma sırasına alındı
+	Queued {count} files for import	{count} dosya içe aktarma sırasına alındı
 	Quick mask	Hızlı maske
 	Quick mask stroke	Hızlı maske darbesi
+	Quincunx flip	Şaşırtmalı çevirme
 	Quit	Çıkış
+	Quitting stops the bake.	Çıkmak pişirmeyi durdurur.
+	R, G and B can only be joined when they read the same map and are inverted alike	R, G ve B yalnızca aynı haritayı okuyor ve aynı şekilde ters çevriliyorsa birleştirilebilir
+	RAM cache: {usage}	RAM önbelleği: {usage}
 	RENDERING	İŞLEME
+	RESOURCES	KAYNAKLAR
 	RMB drag	Sağ tuşla sürükleme
+	Radial copies	Radyal kopyalar
 	Radial settings	Radyal ayarlar
 	Radial symmetry	Radyal simetri
 	Radius	Yarıçap
 	Radius (texels at 2K)	Yarıçap (2K'da teksel)
+	Random mask	Rastgele maske
+	Randomize seeds	Tohumları rastgeleleştir
 	Range	Aralık
 	Raw curvature	Ham eğrilik
 	Re-cook	Yeniden hesapla
+	Read an imported image's color space from its file name	İçe aktarılan görüntünün renk uzayını dosya adından oku
 	Read the mesh file again, keeping the layers and painted strokes	Katmanları ve boya darbelerini koruyarak mesh dosyasını yeniden oku
+	Read-only template	Salt okunur şablon
 	Reads the curvature map as baked: changing the mode or a size turns detail sizes on.	Eğrilik haritasını pişirildiği gibi okur: modu veya bir boyutu değiştirmek ayrıntı boyutlarını açar.
+	Reads your saved assets from disk again every few minutes, so new and changed ones show here.	Kayıtlı varlıklarını birkaç dakikada bir diskten yeniden okur, böylece yeni ve değişenler burada görünür.
 	Rebind any menu item, tool or command	Herhangi bir menü öğesine, araca veya komuta yeni kısayol ata
+	Rebuild mesh UVs	Mesh UV'lerini yeniden oluştur
 	Recent projects	Son projeler
+	Recent projects limit	Son projeler sınırı
+	Recompute vertex normals	Köşe normallerini yeniden hesapla
 	Records the stack up to this layer. Fill effects in masks (and fill layers) above can read it as a source.	Yığını bu katmana kadar kaydeder. Üstteki maskelerin dolgu efektleri (ve dolgu katmanları) bunu kaynak olarak okuyabilir.
+	Recover Unsaved Work	Kaydedilmemiş Çalışmayı Kurtar
+	Recovering {name}...	{name} kurtarılıyor...
 	Rectangle fill	Dikdörtgen dolgu
+	Red channel	Kırmızı kanal
+	Red, green and blue	Kırmızı, yeşil ve mavi
+	Refresh resources	Kaynakları yenile
 	Reimport mesh	Mesh'i yeniden içe aktar
 	Relative to Bounding Box	Sınırlayıcı Kutuya Göre
 	Relative to Low Mesh	Düşük Poligonlu Mesh'e Göre
+	Relative to Low Mesh (per UV Tile)	Düşük Poligonlu Mesh'e Göre (UV Karosu Başına)
 	Relative to Min/Max	En Az/En Çok'a Göre
+	Relative to Min/Max (per UV Tile)	En Az/En Çok'a Göre (UV Karosu Başına)
 	Relative to Ray Distances	Işın Uzaklıklarına Göre
 	Relative to the bounding box diagonal.	Sınırlayıcı kutunun köşegenine göre.
 	Remove	Kaldır
 	Remove Cage	Kafesi Kaldır
+	Remove R {r} G {g} B {b}	Kaldır: R {r} G {g} B {b}
 	Remove Skew Correction	Eğrilik Düzeltmesini Kaldır
 	Remove channel	Kanalı kaldır
+	Remove custom preview	Özel önizlemeyi kaldır
 	Remove effect	Efekti kaldır
 	Remove last	Sonuncuyu kaldır
 	Remove layer	Katmanı kaldır
 	Remove layer(s)	Katmanları kaldır
 	Remove mask	Maskeyi kaldır
+	Remove output {number}	{number}. çıkışı kaldır
 	Remove point	Noktayı kaldır
 	Remove resolution override	Çözünürlük geçersiz kılmasını kaldır
 	Remove resource	Kaynağı kaldır
+	Remove selected resources	Seçili kaynakları kaldır
 	Remove skew correction	Eğrilik düzeltmesini kaldır
+	Remove swatch	Renk örneğini kaldır
 	Remove the shortcut	Kısayolu kaldır
 	Remove this output	Bu çıkışı kaldır
 	Remove unused resources...	Kullanılmayan kaynakları kaldır...
+	Remove {channel}	{channel} kanalını kaldır
 	Rename the selected template	Seçili şablonu yeniden adlandır
+	Rename this brush	Bu fırçayı yeniden adlandır
 	Render on the CPU	CPU'da işle
 	Rendering	İşleme
 	Rendering (path traced)	İşleme (yol izlemeli)
+	Rendering mode shows the 3D view only	İşleme modu yalnızca 3B görünümü gösterir
 	Rendering on CPU: {n} / {max} samples, {s} s	CPU'da işleniyor: {n} / {max} örnek, {s} sn
 	Rendering on GPU: {n} / {max} samples, {s} s	GPU'da işleniyor: {n} / {max} örnek, {s} sn
+	Rendering the selected maps	Seçili haritalar işleniyor
 	Rendering, path traced	İşleme, yol izlemeli
+	Repeat horizontally	Yatayda yinele
+	Repeat vertically	Dikeyde yinele
 	Replace	Değiştir
 	Replace Color	Rengi Değiştir
+	Replace Layout	Yerleşimi Değiştir
 	Replace layout	Yerleşimi değiştir
+	Replace with the current brush	Geçerli fırçayla değiştir
 	Replacement color	Yeni renk
+	Replaces the mesh's vertex normals with newly computed ones in the exported file.	Dışa aktarılan dosyada mesh'in köşe normallerini yeni hesaplananlarla değiştirir.
 	Report a bug...	Hata bildir...
 	Rescan the library folder	Kitaplık klasörünü yeniden tara
+	Reserved for {action}	{action} için ayrılmış
 	Reset	Sıfırla
+	Reset Cage	Kafesi Sıfırla
+	Reset Cage Parameters	Kafes Parametrelerini Sıfırla
+	Reset Common Settings	Ortak Ayarları Sıfırla
+	Reset Fill	Dolguyu Sıfırla
+	Reset Filtering and edges	Süzme ve kenarları sıfırla
+	Reset Name to Original	Adı Özgün Hâline Sıfırla
 	Reset Painted Cage	Boyalı Kafesi Sıfırla
+	Reset Skew Correction	Eğrilik Düzeltmesini Sıfırla
+	Reset Skew Correction Parameters	Eğrilik Düzeltme Parametrelerini Sıfırla
 	Reset UI	Arayüzü sıfırla
 	Reset all	Tümünü sıfırla
+	Reset and Clear All	Sıfırla ve Tümünü Temizle
+	Reset frame	Çerçeveyi sıfırla
 	Reset panel layout	Panel düzenini sıfırla
+	Reset query	Sorguyu sıfırla
 	Reset stencil	Şablonu sıfırla
 	Reset the panels, view layout, zoom and every other view setting to their defaults? Settings and shortcuts stay. To reset only the panels, use Reset panel layout.	Paneller, görünüm düzeni, yakınlaştırma ve diğer tüm görünüm ayarları varsayılana dönsün mü? Ayarlar ve kısayollar kalır. Yalnızca panelleri sıfırlamak için Panel yerleşimini sıfırla'yı kullan.
+	Reset the panels, view settings and interface language to their defaults? Other preferences and shortcuts stay.	Paneller, görünüm ayarları ve arayüz dili varsayılana dönsün mü? Diğer tercihler ve kısayollar kalır.
 	Reset to defaults	Varsayılanlara sıfırla
+	Reset to the default folder	Varsayılan klasöre sıfırla
 	Reset to {shortcut}	{shortcut} kısayoluna sıfırla
+	Reset {section}	{section} bölümünü sıfırla
+	Resize Assets filter panes	Varlık süzgeç bölmelerini boyutlandır
+	Resize Assets filter panes and grid	Varlık süzgeç bölmelerini ve ızgarayı boyutlandır
 	Resizing	Yeniden boyutlandırma
+	Resizing textures	Dokular yeniden boyutlandırılıyor
+	Resolution X	X Çözünürlüğü
+	Resolution Y	Y Çözünürlüğü
+	Resolution mode	Çözünürlük modu
+	Resource kinds	Kaynak türleri
+	Resources Updater	Kaynak Güncelleyici
+	Resources used in project	Projede kullanılan kaynaklar
 	Restore	Geri yükle
 	Restore Defaults	Varsayılanları Geri Yükle
+	Restore defaults	Varsayılanları geri yükle
 	Restore every default shortcut	Tüm varsayılan kısayolları geri yükle
+	Restore the default export parameters	Varsayılan dışa aktarma parametrelerini geri yükle
+	Restore the export defaults and select every texture	Dışa aktarma varsayılanlarını geri yükle ve tüm dokuları seç
 	Return to Painting Mode	Boyama Moduna Dön
+	Return to the preset's view	Hazır ayarın görünümüne dön
 	Return to this step	Bu adıma dön
+	Reverse rendering order	Çizim sırasını ters çevir
+	Right source	Sağ kaynak
 	Right view	Sağ görünüm
 	Right-click a layer > Create smart mask	Bir katmana sağ tıkla > Akıllı maske oluştur
 	Right-click a layer > Create smart material	Bir katmana sağ tıkla > Akıllı malzeme oluştur
 	Rotation	Döndürme
 	Rotation (degrees)	Döndürme (derece)
+	Rotation 45°	45° döndürme
+	Rotation random	Rastgele döndürme
+	Rotation speed	Döndürme hızı
+	Rough	Pürüzlü
 	Roughness	Pürüzlülük
 	Roughness from glossiness	Parlaklıktan pürüzlülük
 	Round	Yuvarlak
 	Rounded cube	Yuvarlatılmış küp
+	Rust Coverage	Pas Kaplaması
+	Rust in occluded areas, running down in drips.	Kapanan bölgelerde aşağı doğru akan pas.
+	S + left-drag rotates (with Shift in 15° steps), S + right-drag scales, S + middle-drag moves the stencil	S + sol tuşla sürükleme döndürür (Shift ile 15° adımlarla), S + sağ tuş ölçekler, S + orta tuş şablonu taşır
 	S + left-drag rotates (with Shift in 15° steps), S + right-drag scales, S + middle-drag moves; or use Position X / Y.	S + sol tuşla sürükleme döndürür (Shift ile 15° adımlarla), S + sağ tuş ölçekler, S + orta tuş taşır; veya Konum X / Y'yi kullan.
+	SPARSE VIRTUAL TEXTURE	SEYREK SANAL DOKU
+	Safe Rotation	Güvenli Döndürme
 	Samples	Örnekler
+	Samples per Streak	Akıntı Başına Örnek
 	Sampling Radius	Örnekleme Yarıçapı
+	Save Layout	Yerleşimi Kaydet
 	Save UI Layout	Arayüz Yerleşimini Kaydet
 	Save a copy...	Kopyasını kaydet...
 	Save as...	Farklı kaydet...
@@ -848,17 +1567,34 @@
 	Save current layout...	Geçerli yerleşimi kaydet...
 	Save current project as template	Geçerli projeyi şablon olarak kaydet
 	Save layout	Yerleşimi kaydet
+	Save preprocessed scene files	Ön işlenmiş sahne dosyalarını kaydet
 	Save render...	İşlenen görüntüyü kaydet...
+	Save template	Şablonu kaydet
 	Save the changes to {name} before closing?	Kapatmadan önce {name} üzerindeki değişiklikler kaydedilsin mi?
 	Save the changes to {name} first?	Önce {name} üzerindeki değişiklikler kaydedilsin mi?
+	Save the current search	Geçerli aramayı kaydet
+	Save the settings of each shader instance in a JSON file	Her gölgelendirici örneğinin ayarlarını bir JSON dosyasına kaydet
 	Save view as camera	Görünümü kamera olarak kaydet
 	Saved UI layout {path}	Arayüz yerleşimi kaydedildi: {path}
 	Saved layout {name}	{name} yerleşimi kaydedildi
+	Saved presets	Kayıtlı hazır ayarlar
+	Saved search	Kayıtlı arama
+	Saved searches	Kayıtlı aramalar
+	Saved texture {file}	{file} dokusu kaydedildi
 	Saved {path}	{path} kaydedildi
 	Saving UI layouts to files is available in the desktop app	Arayüz yerleşimini dosyaya kaydetme masaüstü uygulamasında kullanılabilir
+	Saving project	Proje kaydediliyor
+	Saving templates to files is available in the desktop app	Şablonları dosyaya kaydetme masaüstü uygulamasında kullanılabilir
+	Saving texture files	Doku dosyaları kaydediliyor
 	Saving uses the other cores and at most this share of the free RAM. At least one core always works.	Kaydetme, diğer çekirdekleri ve boş RAM'in en çok bu kadarını kullanır. En az bir çekirdek her zaman çalışır.
 	Scale	Ölçekle
 	Scale / tiling	Ölçek / döşeme
+	Scale X, Y and Z together	X, Y ve Z'yi birlikte ölçekle
+	Scale amount	Ölçek miktarı
+	Scale material fills in real-world units	Malzeme dolgularını gerçek dünya birimleriyle ölçekle
+	Scale random	Rastgele ölçek
+	Scale random seed	Rastgele ölçek tohumu
+	Scale unit	Ölçek birimi
 	Scaling Divisor	Ölçekleme Böleni
 	Scatter color	Saçılma rengi
 	Scatter radius	Saçılma yarıçapı
@@ -866,36 +1602,63 @@
 	Scratches	Çizikler
 	Screen	Ekran
 	Screenshot of the viewport	Görünüm alanının ekran görüntüsü
+	Seam settings	Dikiş ayarları
 	Seams Intensity	Dikiş Yoğunluğu
 	Search all assets	Tüm varlıklarda ara
 	Search commands or keys	Komutları veya tuşları ara
 	Secondary Rays	İkincil Işınlar
 	Seed	Tohum
+	Select a 3D mesh first	Önce bir 3B mesh seç
+	Select a UI layout file.	Bir arayüz yerleşimi dosyası seç.
 	Select a layer	Bir katman seçin
+	Select a layer to paint on	Boyanacak bir katman seç
 	Select a paint layer or a layer's mask to fill	Doldurmak için bir boya katmanı veya katman maskesi seç
+	Select a preview shader	Bir önizleme gölgelendiricisi seç
 	Select an output template	Bir çıkış şablonu seç
+	Select every texture set, UV tile and output map	Tüm doku kümelerini, UV karolarını ve çıkış haritalarını seç
+	Select new resource	Yeni kaynak seç
 	Select source	Kaynak seç
 	Select the layer content	Katman içeriğini seç
+	Select the layer under the cursor	İmlecin altındaki katmanı seç
 	Select the mask (Alt+click: show it in the viewport)	Maskeyi seç (Alt+tıklama: görünüm alanında göster)
+	Select {map} map	{map} haritasını seç
 	Select...	Seç...
 	Selection mode	Seçim modu
 	Self Intersection	Kendiyle Kesişme
 	Self Occlusion	Kendini Kapatma
+	Separate R, G and B	R, G ve B'yi ayır
+	Separate coat, sheen and scattering maps	Ayrı kaplama, kumaş parlaması ve saçılma haritaları
+	Set custom preview...	Özel önizleme ayarla...
+	Set the size of one unit yourself	Bir birimin boyutunu kendin belirle
+	Set {setting} to {value} to pair parts by name.	Parçaları ada göre eşlemek için {setting} ayarını {value} yap.
 	Settings	Ayarlar
 	Settings...	Ayarlar...
+	Shader Instance	Gölgelendirici Örneği
 	Shader Settings	Gölgelendirici Ayarları
 	Shader instance	Gölgelendirici örneği
+	Shader model	Gölgelendirici modeli
+	Shader of {name}	{name} gölgelendiricisi
+	Shader parameters	Gölgelendirici parametreleri
+	Shader pipeline cache file: {size}	Gölgelendirici hattı önbellek dosyası: {size}
 	Shadows	Gölgeler
+	Shape crop	Şekle kırpma
+	Share of free memory that saving and imports may use. 0 % uses at least 1 %	Kaydetme ve içe aktarmanın kullanabileceği boş bellek payı. % 0 en az % 1 kullanır
 	Sharpen	Keskinleştir
+	Sheen	Kumaş parlaması
 	Sheen color	Kumaş parlaması rengi
 	Sheen color × weight	Kumaş parlaması rengi × ağırlığı
 	Sheen roughness	Kumaş parlaması pürüzlülüğü
 	Sheen weight	Kumaş parlaması ağırlığı
+	Shelf	Raf
 	Shift + LMB	Shift + sol tuş
 	Shift + RMB drag	Shift + sağ tuşla sürükleme
 	Shift + wheel	Shift + tekerlek
+	Shift + {button}	Shift + {button}
 	Shortcuts list...	Kısayol listesi...
+	Show All Descriptions	Tüm Açıklamaları Göster
+	Show Texture Set	Doku Kümesini Göster
 	Show UV wireframe in the 2D view	UV tel kafesini 2B görünümde göster
+	Show a quick preview after opening or resizing until the detailed CPU tiles or the first GPU composite are ready. Turn off to see the finished result as it arrives.	Açtıktan veya yeniden boyutlandırdıktan sonra, ayrıntılı CPU karoları ya da ilk GPU birleşimi hazır olana kadar hızlı bir önizleme göster. Sonucu geldikçe bitmiş hâliyle görmek için kapat.
 	Show all	Tümünü göster
 	Show at startup	Başlangıçta göster
 	Show axis	Ekseni göster
@@ -903,21 +1666,52 @@
 	Show cursor	İmleci göster
 	Show entire mesh	Tüm mesh'i göster
 	Show for Selected Texture Set Only	Yalnızca Seçili Doku Kümesi İçin Göster
+	Show in	Şurada göster
+	Show in Explorer...	Gezgin'de göster...
+	Show in Finder...	Finder'da göster...
+	Show in file manager...	Dosya yöneticisinde göster...
 	Show intersection	Kesişimi göster
+	Show keyboard helper	Klavye yardımcısını göster
 	Show log...	Günlüğü göster...
 	Show on all parts	Tüm parçalarda göster
+	Show only rows with an issue	Yalnızca sorunlu satırları göster
+	Show only the selected texture set	Yalnızca seçili doku kümesini göster
 	Show or hide texture sets	Doku kümelerini göster veya gizle
 	Show or hide the layer	Katmanı göster veya gizle
 	Show or hide the texture set	Doku kümesini göster veya gizle
 	Show plane	Düzlemi göster
+	Show projection gizmos	İzdüşüm tutamaçlarını göster
 	Show wireframe in the 3D view	Tel kafesi 3B görünümde göster
+	Show world axes	Dünya eksenlerini göster
+	Show {map} in the Viewport	{map} Haritasını Görünüm Alanında Göster
+	Showing files needs the desktop app	Dosyaları göstermek için masaüstü uygulaması gerekir
+	Shown	Gösterilen
 	Signed addition (AddSub)	İşaretli toplama (AddSub)
+	Single channel	Tek kanal
+	Six maps with a negative-Y normal	Negatif Y normalli altı harita
 	Size	Boyut
+	Size (cm)	Boyut (cm)
+	Size Space	Boyut Uzayı
+	Size X	X Boyutu
+	Size Y	Y Boyutu
 	Size in screen space	Ekran uzayında boyut
 	Size jitter	Boyut titreşimi
+	Size mode	Boyut modu
+	Size of UV tile {udim}	{udim} UV karosunun boyutu
+	Size of map {number} ({pattern})	{number}. haritanın ({pattern}) boyutu
 	Size of the textures the viewport shows: lower uses less GPU memory with large texture sets. Painting and export keep full resolution.	Görünüm alanındaki dokuların boyutu: düşük değer, büyük doku kümelerinde daha az GPU belleği kullanır. Boyama ve dışa aktarma tam çözünürlükte kalır.
+	Size of {name}	{name} boyutu
+	Size random X	Rastgele X boyutu
+	Size random Y	Rastgele Y boyutu
 	Skew Correction	Eğrilik Düzeltmesi
 	Skew Correction Method	Eğrilik Düzeltme Yöntemi
+	Skew Correction applies once a high poly mesh is loaded.	Eğrilik Düzeltmesi, yüksek poligonlu bir mesh yüklenince geçerli olur.
+	Skew Correction is not available while the low poly mesh is used as the high poly mesh.	Düşük poligonlu mesh yüksek poligonlu mesh olarak kullanılırken Eğrilik Düzeltmesi kullanılamaz.
+	Skew Correction needs Average Normals turned on in the cage settings.	Eğrilik Düzeltmesi için kafes ayarlarında Ortalama Normaller açık olmalı.
+	Skew Correction needs a distance-based cage: a custom cage file sets the ray directions itself.	Eğrilik Düzeltmesi uzaklığa dayalı bir kafes gerektirir: özel kafes dosyası ışın yönlerini kendisi belirler.
+	Skew Correction needs a distance-based cage: the automatic cage is fitted to the high poly as it is.	Eğrilik Düzeltmesi uzaklığa dayalı bir kafes gerektirir: otomatik kafes yüksek poligona olduğu gibi oturtulur.
+	Skip assets when their parameters mismatch	Parametreleri uyuşmayan varlıkları atla
+	Sky Intensity	Gökyüzü Yoğunluğu
 	Slope Blur	Eğim Bulanıklığı
 	Slope scale	Eğim ölçeği
 	Smart mask saved to {path}	Akıllı maske {path} konumuna kaydedildi
@@ -927,52 +1721,121 @@
 	Smooth	Pürüzsüz
 	Smudge	Parmakla dağıt
 	Smudge on {layer}	{layer} üzerinde parmakla dağıt
+	Snooze Autosave	Otomatik Kaydetmeyi Ertele
 	Soft light	Yumuşak açık
+	Software and GL adapters composite layers on the CPU.	Yazılım ve GL bağdaştırıcıları katmanları CPU'da birleştirir.
 	Solo layer	Katmanı tek göster
 	Solo layer without its mask	Katmanı maskesi olmadan tek göster
 	Solo: {layer}	Tek: {layer}
 	Solo: {layer} (mask ignored)	Tek: {layer} (maske yok sayılıyor)
 	Source	Kaynak
 	Source  U {u}  V {v}	Kaynak  U {u}  V {v}
+	Source Balance	Kaynak Dengesi
+	Source Blur	Kaynak Bulanıklığı
+	Source Channel	Kaynak Kanal
+	Source Color	Kaynak Renk
+	Source Color Mode	Kaynak Renk Modu
+	Source Contrast	Kaynak Karşıtlığı
+	Source Parameters	Kaynak Parametreleri
+	Source Tiling	Kaynak Döşemesi
+	Source histograms	Kaynak histogramları
+	Source: none	Kaynak: yok
+	Sources	Kaynaklar
+	Specific	Belirli
+	Speck Definition	Benek Belirginliği
+	Speck Softness	Benek Yumuşaklığı
 	Specular	Yansıma
+	Specular / Glossiness	Yansıma / Parlaklık
+	Specular Glossiness uses the Specular color channel for reflectance.	Yansıma Parlaklığı, yansıma için Yansıma rengi kanalını kullanır.
 	Specular level	Yansıma düzeyi
+	Specular roughness	Yansıma pürüzlülüğü
 	Sphere	Küre
 	Spherical projection	Küresel izdüşüm
+	Splits every face with more than three corners into triangles; triangles stay as they are.	Üçten fazla köşesi olan her yüzü üçgenlere böler; üçgenler olduğu gibi kalır.
 	Spray	Sprey
 	Spread Angle	Yayılma Açısı
+	Spread of both sources	İki kaynağın dağılımı
 	Square	Kare
 	Stamp depth	Damga derinliği
+	Stamp preview	Damga önizlemesi
+	Standard sRGB color space	Standart sRGB renk uzayı
 	Star	Yıldız
+	Start From Black	Siyahtan Başla
 	Start window	Başlangıç penceresi
 	Starting render...	İşleme başlatılıyor...
+	Status:	Durum:
 	Stencil	Şablon
+	Stencil placement	Şablon yerleşimi
+	Stencils	Şablonlar
 	Steps	Adımlar
+	Stop Bake and Close	Pişirmeyi Durdur ve Kapat
+	Stop Bake and Create	Pişirmeyi Durdur ve Oluştur
+	Stop Bake and Open	Pişirmeyi Durdur ve Aç
+	Stop Bake and Quit	Pişirmeyi Durdur ve Çık
+	Stop Painting	Boyamayı Durdur
+	Straight line	Düz çizgi
+	Streak Reach	Akıntı Uzunluğu
+	Streak Softness	Akıntı Yumuşaklığı
 	Streaks	Çizgiler
 	Strength	Güç
 	Stripes	Şeritler
 	Stroke opacity	Darbe opaklığı
 	Style	Stil
+	Subdivision Count	Alt Bölme Sayısı
+	Subdivision Mode	Alt Bölme Modu
 	Submesh	Alt mesh
 	Subsampling 2x2	Alt örnekleme 2x2
 	Subsampling 4x4	Alt örnekleme 4x4
 	Subsampling 8x8	Alt örnekleme 8x8
+	Subsurface radius	Yüzey altı yarıçapı
+	Subsurface scatter anisotropy	Yüzey altı saçılma anizotropisi
 	Subsurface scattering	Yüzey altı saçılması
 	Subtract	Çıkar
+	Sun Color	Güneş Rengi
+	Sun Intensity	Güneş Yoğunluğu
+	Surfaces facing a light.	Işığa bakan yüzeyler.
+	Surfaces facing along the world's axes.	Dünya eksenleri boyunca bakan yüzeyler.
+	Swatch menu	Renk örneği menüsü
 	Symmetry	Simetri
 	Symmetry color display	Simetri rengi gösterimi
+	Symmetry mode	Simetri modu
+	Symmetry random	Rastgele simetri
 	Symmetry settings	Simetri ayarları
+	Sync All Settings to All Texture Sets	Tüm Ayarları Tüm Doku Kümeleriyle Eşitle
+	Sync All Settings to More Texture Sets	Tüm Ayarları Diğer Doku Kümeleriyle Eşitle
+	Sync All Settings to More Texture Sets...	Tüm Ayarları Diğer Doku Kümeleriyle Eşitle...
+	Sync Settings...	Ayarları Eşitle...
+	Synchronize Common Settings	Ortak Ayarları Eşitle
+	Synchronize {map} Settings	{map} Ayarlarını Eşitle
+	System fonts	Sistem yazı tipleri
 	System title bar (applies on restart)	Sistem başlık çubuğu (yeniden başlatınca geçerli olur)
 	Tangent | Wrap	Teğet | Sarma
+	Target Color Mode	Hedef Renk Modu
 	Template name	Şablon adı
+	Templates set the starting channels, resolution, normal map format and shader settings.	Şablonlar başlangıç kanallarını, çözünürlüğü, normal haritası biçimini ve gölgelendirici ayarlarını belirler.
 	Temporal anti-aliasing (refines the 3D view while it is still)	Zamansal kenar yumuşatma (3B görünüm hareketsizken iyileştirir)
+	Tensor Smoothness	Tensör Yumuşaklığı
 	Text	Metin
+	Text to draw	Çizilecek metin
+	Texture Opacity	Doku Opaklığı
 	Texture Set Settings	Doku Kümesi Ayarları
 	Texture Sets	Doku Kümeleri
+	Texture axes	Doku eksenleri
+	Texture export complete	Doku dışa aktarımı tamamlandı
+	Texture outline	Doku anahattı
 	Texture resolution	Doku çözünürlüğü
+	Texture set	Doku kümesi
 	Texture set '{name}' is not active for painting. Select it in the Texture Sets list.	'{name}' doku kümesi boyama için etkin değil. Doku Kümeleri listesinden seç.
 	Texture set channels	Doku kümesi kanalları
+	Texture set list menu	Doku kümesi listesi menüsü
+	Texture set list settings	Doku kümesi listesi ayarları
+	Texture set overrides	Doku kümesi geçersiz kılmaları
 	Texture set resolution	Doku kümesi çözünürlüğü
+	Texture set tools	Doku kümesi araçları
+	Texture set {set}	{set} doku kümesi
 	Texture sets	Doku kümeleri
+	Texture sets to bake	Pişirilecek doku kümeleri
+	Texture sets {first} and {second} both export {file}: add $textureSet to the template's file names or rename a texture set	{first} ve {second} doku kümelerinin ikisi de {file} dosyasını yazıyor: şablonun dosya adlarına $textureSet ekle veya bir doku kümesini yeniden adlandır
 	TextureCraft PBR - Metallic Roughness	NOVA Doku PBR - Metalik Pürüzlülük
 	TextureCraft PBR - Specular Glossiness	NOVA Doku PBR - Yansıma Parlaklığı
 	TextureCraft had to close:	NOVA Doku kapanmak zorunda kaldı:
@@ -982,36 +1845,115 @@
 	Textures embedded; for game engines and most viewers	Dokular gömülü; oyun motorları ve çoğu görüntüleyici için
 	Textures packaged; for USD tools and AR Quick Look	Dokular pakette; USD araçları ve AR Quick Look için
 	That name is taken	Bu ad kullanılıyor
+	The AI agent settings were not saved: {error}	Yapay zekâ ajanı ayarları kaydedilmedi: {error}
+	The GPU composites over cached material from the CPU.	GPU, CPU'dan gelen önbellekteki malzemenin üzerine birleştiriyor.
+	The GPU compositor cannot take this material. See the app log for details.	GPU birleştirici bu malzemeyi işleyemiyor. Ayrıntılar için uygulama günlüğüne bak.
 	The GPU couldn't render this scene: {error}	GPU bu sahneyi işleyemedi: {error}
+	The GPU renderer is unavailable.	GPU işleyicisi kullanılamıyor.
+	The OpenColorIO configuration that defines the color spaces	Renk uzaylarını tanımlayan OpenColorIO yapılandırması
 	The UV tiles (UDIMs) of each texture set, shown for reference. Change them in Texture Set Settings.	Her doku kümesinin UV karoları (UDIM), bilgi için gösterilir. Doku Kümesi Ayarları'ndan değiştir.
+	The active texture set’s shader can affect the available map names.	Etkin doku kümesinin gölgelendiricisi kullanılabilir harita adlarını etkileyebilir.
+	The active view composites no layers.	Etkin görünüm katman birleştirmiyor.
+	The autosave copy is in use. Try again.	Otomatik kayıt kopyası kullanımda. Yeniden dene.
+	The bake was canceled before this file was loaded.	Bu dosya yüklenmeden önce pişirme iptal edildi.
+	The bake was canceled before this map was kept.	Bu harita saklanmadan önce pişirme iptal edildi.
 	The bake worker stopped	Pişirme işçisi durdu
+	The cage applies once a high poly mesh is loaded.	Kafes, yüksek poligonlu bir mesh yüklenince geçerli olur.
+	The cage changed after this bake.	Bu pişirmeden sonra kafes değişti.
+	The cage is not used while the low poly mesh is used as the high poly mesh.	Düşük poligonlu mesh yüksek poligonlu mesh olarak kullanılırken kafes kullanılmaz.
+	The canceled load is still stopping	İptal edilen yükleme hâlâ duruyor
+	The color space layers are blended in	Katmanların karıştırıldığı renk uzayı
+	The color space of material inputs that do not state one	Renk uzayı belirtmeyen malzeme girişlerinin renk uzayı
+	The color space of sRGB images and colors	sRGB görüntü ve renklerin renk uzayı
+	The common bake settings changed after this bake.	Bu pişirmeden sonra ortak pişirme ayarları değişti.
+	The copy may not be offered for recovery. {error}	Kopya kurtarma için sunulmayabilir. {error}
 	The eraser removes paint from the enabled channels.	Silgi, etkin kanallardaki boyayı kaldırır.
 	The file dialog couldn't be shown: {error}	Dosya penceresi gösterilemedi: {error}
 	The first stroke sets the offset from the source.	İlk darbe kaynağa olan kaymayı belirler.
+	The generator reads a flat value until this map is baked.	Bu harita pişirilene kadar üreteç düz bir değer okur.
+	The graphics card composes the displayed mask.	Gösterilen maskeyi ekran kartı oluşturuyor.
+	The graphics card composes the material.	Malzemeyi ekran kartı oluşturuyor.
+	The graphics driver reset the GPU, and the project could not be saved: {error}. NOVA Doku will restart without it.	Ekran kartı sürücüsü GPU'yu sıfırladı ve proje kaydedilemedi: {error}. NOVA Doku projesiz yeniden başlayacak.
+	The graphics driver reset the GPU, and the recovery copy could not be saved: {error}. NOVA Doku will restart without the project. Check the previous project path at {file}.	Ekran kartı sürücüsü GPU'yu sıfırladı ve kurtarma kopyası kaydedilemedi: {error}. NOVA Doku projesiz yeniden başlayacak. Önceki proje yolunu {file} konumunda denetle.
+	The graphics driver reset the GPU. NOVA Doku will restart.	Ekran kartı sürücüsü GPU'yu sıfırladı. NOVA Doku yeniden başlayacak.
+	The graphics driver reset the GPU. The project was saved to {file}. NOVA Doku will restart and open it.	Ekran kartı sürücüsü GPU'yu sıfırladı. Proje {file} dosyasına kaydedildi. NOVA Doku yeniden başlayıp projeyi açacak.
+	The high poly files changed after this bake.	Bu pişirmeden sonra yüksek poligon dosyaları değişti.
 	The image's alpha cuts the decal's shape; faces turned away and surfaces beyond its depth stay clear.	Görüntünün alfası çıkartmanın şeklini keser; arkaya bakan yüzler ve derinliğinin ötesindeki yüzeyler temiz kalır.
+	The keyboard helper and selected-material view preferences are saved for future use.	Klavye yardımcısı ve seçili malzeme görünümü tercihleri ileride kullanılmak üzere saklanır.
 	The last edit of the template "{name}" is not saved: {error}. Switching away drops it.	"{name}" şablonundaki son düzenleme kaydedilmedi: {error}. Başka şablona geçersen kaybolur.
+	The map preview worker stopped	Harita önizleme işçisi durdu
+	The mesh changed after this bake.	Bu pişirmeden sonra mesh değişti.
 	The mesh file the project is built on. Hover the path to see it in full.	Projenin üzerine kurulduğu mesh dosyası. Tam yolu görmek için üzerine gel.
+	The mesh file the project is built on. Select... chooses another one, read when you press OK.	Projenin üzerine kurulduğu mesh dosyası. Seç... ile başkasını seçersin, Tamam'a basınca okunur.
+	The mesh file to paint. Create is available once one is selected.	Boyanacak mesh dosyası. Bir dosya seçilince Oluştur kullanılabilir.
+	The mesh loading worker stopped	Mesh yükleme işçisi durdu
+	The name $project stands for in export file names. The project file keeps its own name.	Dışa aktarma dosya adlarındaki $project yerine geçen ad. Proje dosyası kendi adını korur.
 	The next click in the 3D view moves the decal there	3B görünümdeki sonraki tıklama çıkartmayı oraya taşır
+	The open project changed while loading, so the loaded project was not opened	Yükleme sırasında açık proje değişti, bu yüzden yüklenen proje açılmadı
+	The parameters are already the defaults	Parametreler zaten varsayılan
+	The pattern inputs are drawn when the shape type is Custom image input.	Desen girişleri, şekil türü Özel görüntü girişi olunca çizilir.
+	The previous NOVA Doku Nightly session did not finish normally. No diagnostics have been sent.	Önceki NOVA Doku Nightly oturumu düzgün bitmedi. Hiçbir tanılama verisi gönderilmedi.
 	The project changed while the dialog was open, so nothing was done	Pencere açıkken proje değişti, bu yüzden hiçbir şey yapılmadı
+	The project changed while the high polys loaded, so they were not added	Yüksek poligonlar yüklenirken proje değişti, bu yüzden eklenmediler
+	The project loader stopped	Proje yükleyicisi durdu
+	The project save worker stopped	Proje kaydetme işçisi durdu
+	The real-world size of one unit of the mesh	Mesh'in bir biriminin gerçek dünyadaki boyutu
 	The resize worker stopped	Yeniden boyutlandırma işçisi durdu
+	The shader settings file was not written: {error}	Gölgelendirici ayar dosyası yazılamadı: {error}
+	The stroke in progress may be missing.	Sürmekte olan darbe eksik olabilir.
+	The template file name must be valid text	Şablon dosya adı geçerli metin olmalı
+	The template path must be valid text	Şablon yolu geçerli metin olmalı
+	The texture set has no covered UV texels.	Doku kümesinde kaplanan UV tekseli yok.
+	The texture set is missing.	Doku kümesi eksik.
+	The texture size of every texture set. It can be changed later.	Her doku kümesinin doku boyutu. Sonradan değiştirilebilir.
+	The viewport and background GPU devices belong to different graphics instances.	Görünüm alanı ve arka plan GPU aygıtları farklı grafik örneklerine ait.
+	The {map} preview can't bake: {error}	{map} önizlemesi pişirilemiyor: {error}
+	The {map} preview failed: {error}	{map} önizlemesi başarısız: {error}
 	There is no mesh file to read again. Select one.	Yeniden okunacak mesh dosyası yok. Bir dosya seç.
 	These are the brush's material channels, the same ones Paint writes and the Material tab shows. A channel the selected layer does not have is skipped.	Bunlar fırçanın malzeme kanallarıdır; Boya aracının yazdığı ve Malzeme sekmesinin gösterdiği kanallarla aynıdır. Seçili katmanda olmayan kanal atlanır.
+	These autosave copies may hold work your saved projects lack.	Bu otomatik kayıt kopyaları, kaydedilmiş projelerinde olmayan çalışmalar içerebilir.
+	These autosave copies of {name} may hold work its saved file lacks.	Bu {name} otomatik kayıt kopyaları, kaydedilmiş dosyada olmayan çalışmalar içerebilir.
+	These settings apply once a high poly mesh is loaded.	Bu ayarlar yüksek poligonlu bir mesh yüklenince geçerli olur.
 	Thickness	Kalınlık
 	Thin areas	İnce bölgeler
+	Thin film	İnce film
+	Thin film thickness	İnce film kalınlığı
+	Thin parts of the mesh.	Mesh'in ince kısımları.
+	This NOVA Malzeme package is stored in the project. Its cooked maps are separate image resources.	Bu NOVA Malzeme paketi projenin içinde saklanır. Hesaplanan haritaları ayrı görüntü kaynaklarıdır.
+	This happens once per material and GPU; the view updates when they are ready.	Bu, malzeme ve GPU başına bir kez olur; hazır olduklarında görünüm güncellenir.
+	This layer	Bu katman
+	This map's bake settings changed after this bake.	Bu pişirmeden sonra bu haritanın pişirme ayarları değişti.
+	This map's own size, which wins over the export size	Bu haritanın kendi boyutu; dışa aktarma boyutundan önce gelir
+	This mask	Bu maske
+	This padding mode does not use a dilation width	Bu dolgu payı modu genişletme miktarı kullanmaz
+	This painting tool uses CPU compositing.	Bu boyama aracı CPU ile birleştirme kullanır.
+	This session uses the graphics driver's allocation limits. Auto frees cached layer inputs and retries when a GPU allocation fails. When the layer cache exceeds the selected budget, NOVA Doku frees inputs from other texture sets, least recently used first. The active texture set keeps its inputs even if they exceed the budget. Compatible desktop texture exports use the CPU when their GPU working buffers exceed the selected budget.	Bu oturum ekran kartı sürücüsünün ayırma sınırlarını kullanır. Otomatik, GPU ayırması başarısız olunca önbellekteki katman girişlerini boşaltıp yeniden dener. Katman önbelleği seçilen bütçeyi aşınca NOVA Doku, en uzun süredir kullanılmayanlardan başlayarak diğer doku kümelerinin girişlerini boşaltır. Etkin doku kümesi, bütçeyi aşsa bile girişlerini korur. GPU çalışma arabellekleri bütçeyi aşan uyumlu doku dışa aktarmaları masaüstünde CPU'yu kullanır.
+	Threads that paint, bake and export. Applies on restart.	Boyayan, pişiren ve dışa aktaran iş parçacıkları. Yeniden başlatınca geçerli olur.
 	Threshold	Eşik
+	Tick Use UV Tile workflow first	Önce UV Karosu iş akışını kullan'ı işaretle
+	Tick a texture set to export	Dışa aktarmak için bir doku kümesi işaretle
 	Tile	Döşe
+	Tile Safe Rotation	Karo Güvenli Döndürme
+	Tile preview	Karo önizlemesi
 	Tiles	Fayans
+	Tiling mode	Döşeme modu
 	Tint	Renk Tonu
 	Title bar	Başlık çubuğu
 	Toggle mask	Maskeyi aç/kapat
 	Tolerance	Tolerans
 	Tone mapping	Ton eşleme
+	Tool shelf	Araç rafı
+	Top To Bottom	Yukarıdan Aşağıya
+	Top background	Üst arka plan
 	Top view	Üst görünüm
 	Torus	Simit
 	Transmission	Geçirgenlik
 	Tri-planar projection	Üç düzlemli izdüşüm
 	Triangle fill	Üçgen dolgusu
 	Triangle fills single triangles, Polygon whole quads and n-gons, Mesh the connected geometry, UV island the UV islands	Üçgen tek üçgenleri, Poligon tam dörtgen ve çokgenleri, Mesh bağlı geometriyi, UV adası UV adalarını doldurur
+	Triplanar	Üç Düzlemli
+	Triplanar Contrast	Üç Düzlemli Karşıtlık
+	Turn off the issues filter to see every row.	Tüm satırları görmek için sorun süzgecini kapat.
 	Turn the environment light (3D view)	Ortam ışığını döndür (3B görünüm)
 	Twill weave	Dimi dokuma
 	Type	Metin
@@ -1024,60 +1966,139 @@
 	USD binary, textures alongside	USD ikili, dokular yanında
 	USD text, textures alongside	USD metin, dokular yanında
 	USDZ with textures	Dokularla birlikte USDZ
+	UV Borders Color	UV Kenarlık Rengi
+	UV Borders Width	UV Kenarlık Genişliği
 	UV Seams	UV Dikişleri
 	UV Tile settings (UDIMs)	UV Karo ayarları (UDIM)
+	UV Wrap	UV Sarma
 	UV checker	UV daması
 	UV island fill	UV adası dolgusu
+	UV padding	UV dolgu payı
 	UV projection	UV izdüşümü
+	UV tile files	UV karosu dosyaları
+	UV tile grid	UV karosu ızgarası
+	UV tile info	UV karosu bilgisi
+	UV tile layout	UV karosu düzeni
 	UV tile {tile} resolution	{tile} UV karosu çözünürlüğü
+	UV tile {udim}	{udim} UV karosu
 	UV tiles	UV karoları
 	UV tiles (UDIM)	UV karoları (UDIM)
 	UV transformations	UV dönüşümleri
+	Ultra (256 spp)	Ultra (256 spp)
+	Uncheck All Mesh Maps	Tüm Mesh Haritalarının İşaretini Kaldır
+	Uncheck All Texture Sets	Tüm Doku Kümelerinin İşaretini Kaldır
+	Uncheck all	Tüm işaretleri kaldır
 	Undo	Geri Al
+	Undo history steps	Geri alma geçmişi adımları
+	Undo steps each project keeps; the oldest are dropped beyond them. 0 keeps every step.	Her projenin sakladığı geri alma adımı; fazlası en eskiden silinir. 0 tüm adımları saklar.
+	Unfinished Template Edit	Tamamlanmamış Şablon Düzenlemesi
 	Unfinished template edit	Tamamlanmamış şablon düzenlemesi
 	Uniform	Tekdüze
 	Uniform value	Tek değer
+	Unit scale	Birim ölçeği
+	Unlit - Emissive	Aydınlatmasız - Işıma
+	Unprocessed	İşlenmemiş
 	Unsaved changes	Kaydedilmemiş değişiklikler
+	Update All	Tümünü Güncelle
+	Update Assets panel	Varlıklar panelini güncelle
+	Update every	Güncelleme sıklığı
+	Update resources used in project	Projede kullanılan kaynakları güncelle
+	Updated {count} resources	{count} kaynak güncellendi
+	Updated {count} resources; could not update {failed}	{count} kaynak güncellendi; {failed} kaynak güncellenemedi
+	Use IOR for specular reflection	Yansıma için kırılma indisini kullan
 	Use Low Poly Mesh as High Poly Mesh	Düşük Poligonlu Mesh'i Yüksek Poligonlu Mesh Olarak Kullan
+	Use Micro Details	Mikro Ayrıntıları Kullan
+	Use Texture	Doku Kullan
+	Use UV Tile workflow	UV Karosu iş akışını kullan
+	Use a separate texture set for each tile	Her karo için ayrı doku kümesi kullan
 	Use an equirectangular .hdr or .exr image as the environment	Eş dikdörtgensel bir .hdr veya .exr görüntüsünü ortam olarak kullan
 	Use as brush alpha	Fırça alfası olarak kullan
+	Use simplified thumbnails (improves performance)	Sadeleştirilmiş küçük resimler kullan (performansı artırır)
 	Use the control channel or `texturecraft-cli render` for screenshots	Ekran görüntüsü için denetim kanalını veya `texturecraft-cli render` komutunu kullan
+	Use the mesh file’s unit scale	Mesh dosyasının birim ölçeğini kullan
 	Use the operating system's window frame and buttons instead of NOVA Doku's own title bar	NOVA Doku'nun kendi başlık çubuğu yerine işletim sisteminin pencere çerçevesini ve düğmelerini kullan
 	Use the operating system's window frame and buttons instead of TextureCraft's own title bar	NOVA Doku'nun kendi başlık çubuğu yerine işletim sisteminin pencere çerçevesini ve düğmelerini kullan
+	Use the unit scale stored in the mesh file	Mesh dosyasında saklanan birim ölçeğini kullan
+	Use thickness map	Kalınlık haritasını kullan
 	Use this brush (keeps its size)	Bu fırçayı kullan (boyutunu korur)
+	Use this brush (with its size)	Bu fırçayı (boyutuyla birlikte) kullan
+	Used on a Mask	Maskede Kullanılıyor
+	User fonts	Kullanıcı yazı tipleri
+	Uses the index of refraction for dielectric reflectance at normal incidence. Specular level adjusts the surface reflection.	Dik gelen ışıkta yalıtkan yansıması için kırılma indisini kullanır. Yansıma düzeyi yüzey yansımasını ayarlar.
+	Validation Mode	Doğrulama Modu
 	Value Bounds Max	Değer Üst Sınırı
 	Value Bounds Min	Değer Alt Sınırı
+	Value bounds	Değer sınırları
 	Version: {version} ({gpu})	Sürüm: {version} ({gpu})
 	Vertex Color	Köşe Rengi
+	Vertical Angle	Dikey Açı
+	Vertical mask	Dikey maske
+	Vertical offset	Dikey kayma
+	Very High (128 spp)	Çok Yüksek (128 spp)
+	Very Low (4 spp)	Çok Düşük (4 spp)
+	View camera	Görünüm kamerası
+	View layout	Görünüm düzeni
+	View mode	Görünüm modu
+	View the UV tiles assigned to each texture set	Her doku kümesine atanan UV karolarını gör
 	View through this camera	Bu kameradan bak
 	Viewer settings	Görüntüleyici ayarları
 	Viewport	Görünüm Penceresi
+	Viewport GPU input cache: {usage}	Görünüm alanı GPU giriş önbelleği: {usage}
+	Viewport Scaling	Görünüm Alanı Ölçeklemesi
 	Viewport and brush (fixed)	Görünüm alanı ve fırça (sabit)
 	Views	Görünümler
 	Visible polygons only	Yalnızca görünür poligonlar
 	Vivid light	Canlı ışık
 	Voronoi	Voronoi
+	Waiting	Bekliyor
+	Waiting for the first material update	İlk malzeme güncellemesi bekleniyor
+	Warning: {message}	Uyarı: {message}
 	Warp	Çarpıt
 	Warp Directional	Yönlü Çarpıtma
+	Warp projection	Çarpıtma izdüşümü
 	Wavefront OBJ with MTL, textures alongside	MTL'li Wavefront OBJ, dokular yanında
+	Wear Coverage	Aşınma Kaplaması
+	Wear Definition	Aşınma Belirginliği
 	WebGPU isn't available in this browser, so NOVA Doku runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.	Bu tarayıcıda WebGPU yok, bu yüzden NOVA Doku WebGL2 ile çalışıyor: İşleme modu CPU'da yol izler (daha yavaş) ve büyük doku kümeleri düşük çözünürlükte görünür. Güncel Chrome, Edge veya Safari'de WebGPU vardır.
 	WebGPU isn't available in this browser, so TextureCraft runs on WebGL2: Rendering mode path traces on the CPU (slower) and large texture sets show at reduced resolution. A current Chrome, Edge or Safari has WebGPU.	Bu tarayıcıda WebGPU yok, bu yüzden NOVA Doku WebGL2 ile çalışıyor: İşleme modu CPU'da yol izler (daha yavaş) ve büyük doku kümeleri düşük çözünürlükte görünür. Güncel Chrome, Edge veya Safari'de WebGPU vardır.
 	What the 3D view shows while the bake runs: the newest finished map, one finished map, or the material. Maps not baked yet show a neutral value.	Pişirme sürerken 3B görünümün göstereceği şey: en yeni biten harita, belirli bir biten harita veya malzeme. Henüz pişmeyen haritalar nötr bir değer gösterir.
 	Wheel / Alt + RMB drag	Tekerlek / Alt + sağ tuşla sürükleme
+	Wheel speed	Tekerlek hızı
+	Which part of {map}?	{map} haritasının hangi bölümü?
 	Width	Genişlik
 	Width (texels at 2K)	Genişlik (2K'da teksel)
+	Wireframe color	Tel kafes rengi
+	With displacement/tessellation	Yer değiştirme/mozaikleme ile
+	Without displacement/tessellation	Yer değiştirme/mozaikleme olmadan
 	Wood grain	Ahşap damarı
+	Working color space	Çalışma renk uzayı
 	Works in texture space, like the blur: it does not cross UV seams.	Bulanıklık gibi doku uzayında çalışır: UV dikişlerini aşmaz.
 	World Space Normal	Dünya Uzayı Normali
+	World axes	Dünya eksenleri
+	World space normal	Dünya uzayı normali
+	Worn fibreglass edges.	Aşınmış cam elyafı kenarlar.
+	Worn metal edges, scratched.	Aşınmış, çizik metal kenarlar.
 	Write 1 minus the value in this channel	Bu kanala değerin 1'den çıkarılmış hâlini yaz
+	Write the selected textures, and the extra files ticked in the settings	Seçili dokuları ve ayarlarda işaretli ek dosyaları yaz
+	X amount	X miktarı
+	Y amount	Y miktarı
 	Yellow / blue	Sarı / mavi
+	You can enable or disable UV tiles later in Texture Set Settings.	UV karolarını sonradan Doku Kümesi Ayarları'ndan açıp kapatabilirsin.
+	Your assets	Varlıkların
 	Zoom	Yakınlaştır
+	Zoom axis	Yakınlaştırma ekseni
+	Zoom speed	Yakınlaştırma hızı
+	Zoom: press and drag down to zoom in, up to zoom out	Yakınlaştırma: yakınlaştırmak için aşağı, uzaklaştırmak için yukarı sürükle
+	Zoom: press and drag left to zoom in, right to zoom out	Yakınlaştırma: yakınlaştırmak için sola, uzaklaştırmak için sağa sürükle
+	Zoom: press and drag right to zoom in, left to zoom out	Yakınlaştırma: yakınlaştırmak için sağa, uzaklaştırmak için sola sürükle
 	Zoom: press and drag up to move closer, down to move away	Yakınlaştırma: yaklaşmak için yukarı, uzaklaşmak için aşağı sürükle
 	Zoom: press and drag up to zoom in, down to zoom out	Yakınlaştırma: yakınlaştırmak için yukarı, uzaklaştırmak için aşağı sürükle
 	a missing layer	eksik bir katman
+	ambient occlusion	ortam kapanması
 	aniso	aniz
 	aniso angle	aniz açısı
 	ao	ok
+	blue channel	mavi kanal
 	coat	kaplama
 	coat nrm	kaplama nrm
 	coat rough	kaplama pürüz
@@ -1085,7 +2106,10 @@
 	emiss	ışıma
 	glTF binary with textures	Dokularla birlikte glTF ikili dosyası
 	gloss	parlak
+	gray value	gri değer
+	green channel	yeşil kanal
 	height	yükseklik
+	mesh map	mesh haritası
 	metal	metal
 	min	dk
 	missing	eksik
@@ -1095,24 +2119,64 @@
 	nrm	nrm
 	off	kapalı
 	op	op
+	red channel	kırmızı kanal
 	rough	pürüz
 	scatter	saçılma
 	sheen	kumaş parl.
 	sheen color	kumaş parl. rengi
 	sheen rough	kumaş parl. pürüz
+	smart mask	akıllı maske
+	smart material	akıllı malzeme
 	spec	yans
 	specular	yansıma
+	the copy was written, but it may not be offered for recovery: {error}	kopya yazıldı, ancak kurtarma için sunulmayabilir: {error}
 	transm	geçir
 	{action} (undone)	{action} (geri alındı)
+	{bytes} B	{bytes} B
+	{channel} format	{channel} biçimi
+	{channel} formats	{channel} biçimleri
+	{channel}: {tooltip}	{channel}: {tooltip}
+	{count} cores in total	Toplam {count} çekirdek
+	{count} differing settings	{count} farklı ayar
 	{count} effects	{count} efekt
+	{count} resources changed on disk	{count} kaynak diskte değişti
 	{file}: add above the selected layer (or drag it into the layer stack or onto the viewport)	{file}: seçili katmanın üstüne ekle (veya katman yığınına ya da görünüm alanına sürükle)
 	{file}: replace the selected layer's mask (or drag it onto a layer in the stack)	{file}: seçili katmanın maskesini değiştir (veya yığındaki bir katmanın üzerine sürükle)
 	{key} + LMB	{key} + sol tuş
 	{key} + LMB drag	{key} + sol tuşla sürükleme
 	{key} + MMB drag	{key} + orta tuşla sürükleme
 	{key} + RMB drag	{key} + sağ tuşla sürükleme
+	{key} + {button}	{key} + {button}
+	{layer} / mask / {name}	{layer} / maske / {name}
+	{map} Settings	{map} Ayarları
+	{map} map not baked	{map} haritası pişirilmedi
+	{map} map out of date	{map} haritası güncel değil
+	{map}, {channel}	{map}, {channel}
+	{names} and {count} more	{names} ve {count} tane daha
+	{name}  +{n} more	{name}  +{n} tane daha
 	{name} copy	{name} kopyası
+	{name} dial	{name} kadranı
+	{name} has changed since this list was made	{name} bu liste oluşturulduktan sonra değişti
+	{name} now reads {path}	{name} artık {path} dosyasını okuyor
 	{n} bits	{n} bit
 	{n} control points. Click the mesh (or the 2D view) to add points and drag them to adjust; click the first point to close the path. Enter paints it with the brush (a closed, filled path fills its inside), Esc cancels.	{n} denetim noktası. Nokta eklemek için mesh'e (veya 2B görünüme) tıkla, ayarlamak için sürükle; yolu kapatmak için ilk noktaya tıkla. Enter fırçayla boyar (kapalı ve dolgulu yol içini doldurur), Esc iptal eder.
+	{n} files ignored	{n} dosya yok sayıldı
 	{n} items share a shortcut; the first one listed wins.	{n} öğe aynı kısayolu paylaşıyor; listedeki ilk öğe geçerlidir.
+	{n} maps of {count} texture sets failed.	{count} doku kümesinde {n} harita başarısız.
+	{n} maps of {set} failed.	{set} kümesinde {n} harita başarısız.
+	{n} output maps will be exported	{n} çıkış haritası dışa aktarılacak
+	{n} textures selected for export	{n} doku dışa aktarmak için seçili
+	{overlay} Color	{overlay} Rengi
 	{pattern} (scale {scale}, seed {seed})	{pattern} (ölçek {scale}, tohum {seed})
+	{settings} Sync	{settings} Eşitlemesi
+	{setting} override	{setting} geçersiz kılması
+	{set}: no high poly part matches {names}	{set}: {names} ile eşleşen yüksek poligon parçası yok
+	{set}: {percent}% of the UV layout overlaps, so those texels bake one place for several	{set}: UV yerleşiminin %{percent} kadarı üst üste biniyor, bu yüzden o tekseller birkaç yer için tek yeri pişirir
+	{set}: {tiles}	{set}: {tiles}
+	{size} ({bytes})	{size} ({bytes})
+	{size} GiB	{size} GiB
+	{size} MiB	{size} MiB
+	{usage} ({count})	{usage} ({count})
+	{used} / {limit}	{used} / {limit}
+	{values} · {count} more	{values} · {count} tane daha
+	{width}x{height} (Texture Set size)	{width}x{height} (Doku Kümesi boyutu)

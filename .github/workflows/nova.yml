@@ -36,15 +36,19 @@ jobs:
           import json, os, sys
           s = os.environ["SECIM"].replace(",", " ").split()
           l = [{"klasor": u["klasor"], "exe": u["exe"][:-4], "on": u["exe"][:-4].replace("-", "_").upper()}
-               for u in json.load(open("launcher/katalog.json"))["uygulamalar"]]
+               for u in json.load(open("launcher/katalog.json"))["uygulamalar"] if not u.get("dis")]
+          # NovaIndirici kendi deposundadır; "Launcher ve yayın" adımında derlenir.
+          yalniz_dis = s == ["NovaIndirici"]
+          s = [x for x in s if x != "NovaIndirici"]
           bilinmeyen = set(s) - {u["klasor"] for u in l}
           if bilinmeyen:
               sys.exit(f"bilinmeyen uygulama: {bilinmeyen}")
-          print("liste=" + json.dumps([u for u in l if not s or u["klasor"] in s]))
+          print("liste=" + json.dumps([] if yalniz_dis else [u for u in l if not s or u["klasor"] in s]))
           PY
 
   uygulama:
     needs: sec
+    if: ${{ needs.sec.outputs.liste != '[]' }}
     name: ${{ matrix.u.klasor }}
     runs-on: windows-latest
     timeout-minutes: 300
@@ -135,6 +139,16 @@ jobs:
           sparse-checkout: |
             launcher
             araclar
+      - uses: actions/checkout@v4
+        with:
+          repository: pepsicosamet-arch/NovaIndirici
+          path: indirici
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/dist/*
+            /dist/latest.json
       - uses: actions/setup-go@v5
         with:
           go-version: stable
@@ -154,6 +168,14 @@ jobs:
         run: |
           # Bu sefer derlenmeyen uygulamalar son yayındaki sürümüyle kalır.
           curl -fsSL --retry 3 -o onceki.json "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/katalog.json" || rm -f onceki.json
+          # NOVA İndirici: yalnızca yeni sürümü çıktıysa kaynağından derlenir.
+          v=$(python3 -c 'import json,re; v=json.load(open("indirici/dist/latest.json"))["version"].lstrip("v"); assert re.fullmatch(r"\d+\.\d+\.\d+", v); print(v)')
+          e=$(python3 -c 'import json,os; print(next((u["surum"] for u in json.load(open("onceki.json"))["uygulamalar"] if u["id"]=="indirici" and u["url"]), "") if os.path.exists("onceki.json") else "")')
+          case "$e" in
+            "$v"|"$v".*) echo "NOVA İndirici $v zaten yayında" ;;
+            *) (cd indirici && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui -X main.AppVersion=$v" -o NOVA-Indirici.exe . \
+                 && zip -q "../cikti/NOVA-Indirici-$v-windows-x64-portable.zip" NOVA-Indirici.exe) ;;
+          esac
           python3 araclar/katalog.py cikti "$ETIKET" onceki.json
       - name: Kaynak imzası
         # Dosyaların bu depodaki koddan, bu iş akışıyla üretildiğini kriptografik olarak kanıtlar.

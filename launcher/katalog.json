@@ -1,6 +1,6 @@
 {
  "tarih": "2026-12-24T23:45:20Z",
- "launcher": "1.2.0",
+ "launcher": "1.3.0",
  "uygulamalar": [
   {
    "id": "foto",
@@ -217,6 +217,19 @@
    "boyut": 45324361,
    "url": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/releases/download/paket-2/craft-anything-0.8.0-windows-x64-portable.zip",
    "sha256": "df2414d4126c6a8225dfe415c789b12034be46683dd67597e02e8edcf9ed0431"
+  },
+  {
+   "id": "indirici",
+   "ad": "NOVA İndirici",
+   "klasor": "NovaIndirici",
+   "tur": "v",
+   "aciklama": "Video ve ses indirme",
+   "exe": "NOVA-Indirici.exe",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
   }
  ]
 }

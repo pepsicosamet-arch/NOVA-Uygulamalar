@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.2.0"
+const surum = "1.3.0"
 
 //go:embed web
 var webFS embed.FS

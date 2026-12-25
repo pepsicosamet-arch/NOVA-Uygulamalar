@@ -60,6 +60,7 @@ def main():
     b = [256, 64, 48, 32, 24, 16]
     png(n, 256).save(kok / "launcher/nova.ico", sizes=[(x, x) for x in b], append_images=[png(n, x) for x in b[1:]])
     for u in json.loads((kok / "launcher/katalog.json").read_text("utf-8"))["uygulamalar"]:
+        if u["id"] not in L: continue  # NOVA İndirici kendi logosunu kullanır
         s = svg(u["id"]); im = {}
         al = lambda w: im.setdefault(w, png(s, w))
         (kok / "araclar/logolar" / f'{u["id"]}.svg').write_text(s, "utf-8")

@@ -94,7 +94,7 @@ func TestKurGuncelleKaldir(t *testing.T) {
 
 func TestKatalogVeAdres(t *testing.T) {
 	y := yeniYonetici(t.TempDir())
-	if len(y.kat.Uygulamalar) != 18 || !gecerli(y.kat) {
+	if len(y.kat.Uygulamalar) != 19 || !gecerli(y.kat) {
 		t.Fatal("gömülü katalog hatalı")
 	}
 	for a, w := range map[string]bool{"https://github.com/x": true, "https://objects.githubusercontent.com/x": true, "http://github.com/x": false, "https://github.com.kotu.example/x": false} {

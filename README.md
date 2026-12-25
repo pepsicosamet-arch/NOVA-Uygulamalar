@@ -2,7 +2,7 @@
 
 # NOVA
 
-18 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
+19 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
 
 ## İndir
 
@@ -31,6 +31,7 @@ Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir.
 | <img src="launcher/web/simge/malzeme.png" width="36"> | [NOVA Malzeme](uygulamalar/NovaMalzeme) | Düğüm tabanlı malzeme üretimi |
 | <img src="launcher/web/simge/kesim.png" width="36"> | [NOVA Kesim](uygulamalar/NovaKesim) | Lazer, vinil ve bıçak kesimi |
 | <img src="launcher/web/simge/atolye.png" width="36"> | [NOVA Atölye](uygulamalar/NovaAtolye) | Yazılım inceleme ve geliştirme |
+| <img src="launcher/web/simge/indirici.png" width="36"> | [NOVA İndirici](https://github.com/pepsicosamet-arch/NovaIndirici) | Video ve ses indirme |
 
 ## Klasörler
 

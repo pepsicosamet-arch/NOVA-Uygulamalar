@@ -95,6 +95,7 @@ fn control(ui: &mut egui::Ui, p: &Property, v: &KV) -> Option<Value> {
             crate::widgets::labelled_checkbox(ui, &mut on, "").changed().then(|| json!(on))
         }
         (KV::Enum(i), ParamUi::Popup { options }) => {
+            let options = &crate::i18n::props::options(options);
             let mut sel = *i as usize;
             craft_ui::ComboBox::from_id_salt(("ls-popup", p.uid)).selected_text(options.get(sel).cloned().unwrap_or_default()).show_ui(ui, |ui| {
                 for (k, o) in options.iter().enumerate() {
@@ -225,7 +226,7 @@ pub fn show(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
                                 if matches!(p.ui, ParamUi::Hidden) {
                                     return;
                                 }
-                                let lbl = ui.label(&p.name);
+                                let lbl = ui.label(crate::i18n::props::prop(&p.name).into_owned());
                                 let v = p.value_at(lt);
                                 if matches!(v, KV::Gradient(_)) {
                                     // The Gradient Editor, over this dialog (a style the dialog

@@ -8,6 +8,8 @@ mod fi;
 mod fr;
 #[path = "../locales/pt-BR/mod.rs"]
 mod pt_br;
+#[path = "../locales/tr/mod.rs"]
+mod tr;
 #[path = "../locales/zh-Hans/mod.rs"]
 mod zh_hans;
 
@@ -33,11 +35,13 @@ pub enum Language {
     SimplifiedChinese,
     #[serde(rename = "fi")]
     Finnish,
+    #[serde(rename = "tr")]
+    Turkish,
 }
 
 impl Language {
     /// All supported languages, in the order they are shown in the language menu.
-    pub const ALL: [Self; 6] = [Self::English, Self::PortugueseBrazil, Self::French, Self::Spanish, Self::SimplifiedChinese, Self::Finnish];
+    pub const ALL: [Self; 7] = [Self::English, Self::Turkish, Self::PortugueseBrazil, Self::French, Self::Spanish, Self::SimplifiedChinese, Self::Finnish];
 
     /// Stable language tag used in preferences and control commands.
     pub const fn id(self) -> &'static str {
@@ -48,6 +52,7 @@ impl Language {
             Self::Spanish => "es",
             Self::SimplifiedChinese => "zh-Hans",
             Self::Finnish => "fi",
+            Self::Turkish => "tr",
         }
     }
 
@@ -60,6 +65,7 @@ impl Language {
             Self::Spanish => "Spanish",
             Self::SimplifiedChinese => "Simplified Chinese",
             Self::Finnish => "Finnish",
+            Self::Turkish => "Turkish",
         }
     }
 
@@ -71,7 +77,7 @@ impl Language {
     pub fn localize_decimal(self, number: &str) -> String {
         match self {
             Self::English => number.to_owned(),
-            Self::PortugueseBrazil | Self::French | Self::Spanish | Self::Finnish => number.replace('.', ","),
+            Self::PortugueseBrazil | Self::French | Self::Spanish | Self::Finnish | Self::Turkish => number.replace('.', ","),
             Self::SimplifiedChinese => number.to_owned(),
         }
     }
@@ -85,6 +91,7 @@ impl Language {
             Self::Spanish => es::translate(source).unwrap_or(source),
             Self::SimplifiedChinese => zh_hans::translate(source).unwrap_or(source),
             Self::Finnish => fi::translate(source).unwrap_or(source),
+            Self::Turkish => tr::translate(source).unwrap_or(source),
         }
     }
 }
@@ -128,6 +135,7 @@ fn error_text_in(language: Language, message: &str, depth: usize) -> String {
         Language::Spanish => es::ERROR_TEMPLATES,
         Language::SimplifiedChinese => zh_hans::ERROR_TEMPLATES,
         Language::Finnish => fi::ERROR_TEMPLATES,
+        Language::Turkish => tr::ERROR_TEMPLATES,
     };
     let mut best: Option<(usize, &str, Vec<(String, String)>)> = None;
     for (template, translation) in templates {

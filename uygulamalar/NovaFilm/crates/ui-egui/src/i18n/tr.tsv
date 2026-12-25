@@ -115,7 +115,7 @@
 	Edit Original	Orijinali Düzenle
 	Edit Subclip…	Alt Klibi Düzenle…
 	Editing	Düzenleme
-	Effect Controls	Efekt Kontrolleri
+	Effect Controls	Efekt Denetimleri
 	Effects	Efektler
 	Ellipse	Elips
 	Enable	Etkinleştir
@@ -435,7 +435,7 @@
 	Done	Tamamlandı
 	No background jobs.	Arka plan işi yok.
 	Recover Unsaved Changes	Kaydedilmemiş Değişiklikleri Kurtar
-	Untitled	Başlıksız
+	Untitled	Adsız
 	NOVA Film was closed while “{name}” had unsaved changes.	“{name}” kaydedilmemiş değişiklikler içerirken NOVA Film kapatıldı.
 	NOVA Film quit unexpectedly while “{name}” had unsaved changes.	“{name}” kaydedilmemiş değişiklikler içerirken NOVA Film beklenmedik şekilde kapandı.
 	Recover unsaved changes from {when}?	{when} tarihli kaydedilmemiş değişiklikler kurtarılsın mı?
@@ -506,11 +506,11 @@
 	Reveal Sequence in Project	Sekansı Projede Göster
 	Video Thumbnails	Video Küçük Resimleri
 	Audio Waveforms	Ses Dalga Formları
-	Delete Preset	Ön Ayarı Sil
-	Export Preset…	Ön Ayarı Dışa Aktar…
-	Import Presets…	Ön Ayarları İçe Aktar…
-	Effect presets	Efekt ön ayarları
-	Save Preset	Ön Ayarı Kaydet
+	Delete Preset	Hazır Ayarı Sil
+	Export Preset…	Hazır Ayarı Dışa Aktar…
+	Import Presets…	Hazır Ayarları İçe Aktar…
+	Effect presets	Efekt hazır ayarları
+	Save Preset	Hazır Ayarı Kaydet
 	Name:	Ad:
 	Type	Tür
 	Scale	Ölçek
@@ -726,7 +726,7 @@
 	Cameras shown in the Multi-Camera view (uncheck to hide).	Çoklu Kamera görünümünde gösterilen kameralar (gizlemek için işareti kaldırın).
 	Recorded {n} multi-camera cut(s)	{n} çoklu kamera kesimi kaydedildi
 	Clamp Signal	Sinyali Sınırla
-	Presets	Ön Ayarlar
+	Presets	Hazır Ayarlar
 	Parade ({kind})	Parade ({kind})
 	Waveform ({kind})	Dalga Formu ({kind})
 	Parade Type	Parade Türü
@@ -857,9 +857,9 @@
 	The selected clips have different audio types. Assign one type to edit them together.	Seçilen kliplerin ses türleri farklı. Birlikte düzenlemek için tek bir tür atayın.
 	Assign an audio type to the selection:	Seçime bir ses türü atayın:
 	Clear Audio Type	Ses Türünü Temizle
-	Preset:	Önayar:
+	Preset:	Hazır ayar:
 	(Custom)	(Özel)
-	Preset name	Önayar adı
+	Preset name	Hazır ayar adı
 	Reduce Noise	Gürültüyü Azalt
 	Reduce Rumble	Uğultuyu Azalt
 	DeHum	Vızıltıyı Gider
@@ -874,7 +874,7 @@
 	Reverb	Yankı
 	Stereo Width	Stereo Genişliği
 	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Müziği hedef süreye göre yeniden miksleme henüz kullanılamıyor. Bunun yerine klibi kırpın ve bir çapraz geçiş ekleyin.
-	Pan	Pan
+	Pan	Pan (Sağ-Sol)
 	Auto-Match	Otomatik Eşle
 	Not matched yet	Henüz eşleşmedi
 	Matches each of the {n} clips on its own.	{n} klibin her birini kendi başına eşler.
@@ -980,7 +980,7 @@
 	Source · {name}	Kaynak · {name}
 	Reset Effect	Efekti Sıfırla
 	Reset Parameter	Parametreyi Sıfırla
-	Save Preset…	Önayarı Kaydet…
+	Save Preset…	Hazır Ayarı Kaydet…
 	Custom Setup	Özel Kurulum
 	Edit…	Düzenle…
 	Show graphs	Grafikleri göster
@@ -1193,7 +1193,7 @@
 	Thumbnails show effects applied	Küçük resimler uygulanan efektleri gösterir
 	Thumbnail controls for all pointing devices	Tüm işaretleme aygıtları için küçük resim kontrolleri
 	Refresh Sort Order	Sıralama Düzenini Yenile
-	Metadata Display…	Metaveri Görünümü…
+	Metadata Display…	Üstveri Görünümü…
 	Save Current View Preset	Geçerli Görünüm Hazır Ayarını Kaydet
 	Restore View Preset	Görünüm Hazır Ayarını Geri Yükle
 	Project View Preset {n}	Proje Görünümü Hazır Ayarı {n}
@@ -1367,8 +1367,8 @@
 	Bass	Bas
 	Behind	Arkada
 	Bessel	Bessel
-	Bevel Alpha	Alfa Eğim
-	Bevel join	Eğimli birleşim
+	Bevel Alpha	Alfa Pah
+	Bevel join	Pahlı birleşim
 	Binauralizer - Ambisonics	Binauralizer - Ambisonics
 	Bins	Klasörler
 	Black	Siyah
@@ -1598,7 +1598,7 @@
 	Detailed Analysis	Ayrıntılı Analiz
 	Device Class	Cihaz Sınıfı
 	Dialogue	Diyalog
-	Diamond	Elmas
+	Diamond	Baklava
 	Difference	Fark
 	Dimensions	Boyutlar
 	Dimmed	Kısılmış
@@ -1631,8 +1631,8 @@
 	Don't label speakers	Konuşmacıları etiketleme
 	Double-click	Çift tıklama
 	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Düşük oynatma çözünürlüğünde taslak kod çözme (H.264: daha hızlı, bazı kareler daha az filtrelenir)
-	Drive	Sürüm
-	Drop Shadow	Alt Gölge
+	Drive	Sürme
+	Drop Shadow	Gölge
 	Dry	Kuru
 	Dry Out	Kuru Çıkış
 	Dry Up a Roomy Voice	Oda Yankılı Sesi Kurut
@@ -2023,7 +2023,7 @@
 	Master Amplitude	Ana Genlik
 	Mastering	Mastering
 	Match frame sets in point	Kareyi eşleme giriş noktasını ayarlar
-	Matte	Matte
+	Matte	Mat
 	Matte Alpha	Matte Alfa
 	Matte Cleanup	Matte Temizleme
 	Matte Generation	Matte Oluşturma

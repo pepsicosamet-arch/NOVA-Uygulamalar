@@ -17,7 +17,7 @@
 	  Cancel  	  İptal  
 	  OK  	  Tamam  
 	 or [	 veya [
-	% of all commits	Tüm commit'lerin yüzdesi
+	% of all commits	Tüm katkıların yüzdesi
 	* Wildcard Match	* Joker Karakter Eşleşmesi
 	*VARIES*	*DEĞİŞKEN*
 	+  |  Top  |  2D Wireframe	+  |  Üst  |  2B Tel Kafes
@@ -202,7 +202,7 @@
 	Command Line History Lines	Komut Satırı Geçmiş Satırları
 	Command Reference	Komut Başvurusu
 	Command line history	Komut satırı geçmişi
-	Commits	Commit'ler
+	Commits	Katkılar
 	Company	Şirket
 	Compare Drawings...	Çizimleri Karşılaştır...
 	Computer-aided design and drafting: an open-source, clean-room CAD application written in pure Rust.	Bilgisayar destekli tasarım ve teknik çizim: saf Rust ile yazılmış, açık kaynaklı, clean-room bir CAD uygulaması.
@@ -415,7 +415,7 @@
 	Find and Replace	Bul ve Değiştir
 	Find...	Bul...
 	First	İlk
-	First commit	İlk commit
+	First commit	İlk katkı
 	Fit Points	Uydurma Noktaları
 	Fix	Sabitle
 	Flatten Objects	Nesneleri Düzleştir
@@ -479,7 +479,7 @@
 	Hide All	Tümünü Gizle
 	Hide All Constraint Bars	Tüm Kısıtlama Çubuklarını Gizle
 	Hide All Dynamic Dimensions	Tüm Dinamik Ölçüleri Gizle
-	Hide NOVA Çizim	NOVA Çizim'ı Gizle
+	Hide NOVA Çizim	NOVA Çizim'i Gizle
 	Hide Layer List	Katman Listesini Gizle
 	Hide Objects	Nesneleri Gizle
 	Hide Others	Diğerlerini Gizle
@@ -544,7 +544,7 @@
 	Language	Dil
 	Largest array	En büyük dizi
 	Last	Son
-	Last commit	Son commit
+	Last commit	Son katkı
 	Layer	Katman
 	Layer Delete	Katman Sil
 	Layer Match	Katman Eşle
@@ -622,7 +622,7 @@
 	Measure Distance	Uzaklık Ölç
 	Measure Geometry	Geometri Ölç
 	Merge Cells	Hücreleri Birleştir
-	Merged PRs	Birleştirilen PR'lar
+	Merged PRs	Birleştirilen katkı istekleri
 	Mid Between 2 Points	İki Noktanın Ortası
 	Midpoint	Orta Nokta
 	Mirror	Aynala
@@ -822,7 +822,7 @@
 	Quick Select...	Hızlı Seçim...
 	QuickCalc	Hızlı Hesap
 	QuickCalc Pick	Hızlı Hesap Seçimi
-	Quit NOVA Çizim	NOVA Çizim'tan Çık
+	Quit NOVA Çizim	NOVA Çizim'den Çık
 	Radius	Yarıçap
 	Raster Image	Raster Görüntü
 	Ray	Işın
@@ -1827,7 +1827,7 @@ menu	View	Görünüm
 	Isometric plane?	İzometrik düzlem?
 	JIS	JIS
 	Jog angle	Kırılma açısı
-	Justification	Gerekçe
+	Justification	Yaslama
 	Keep associative objects	İlişkili nesneleri koru
 	Keep dim line with text	Ölçü çizgisini metinle birlikte tut
 	Keep my aliases	Takma adlarımı koru
@@ -1839,7 +1839,7 @@ menu	View	Görünüm
 	Layout from Template...	Şablondan Düzen...
 	Layouts	Yerleşimler
 	Leader arrow	Kılavuz oku
-	Leading	Lider
+	Leading	Satır Aralığı
 	Light Glyphs	Işık Simgeleri
 	Light Years	Işık Yılı
 	Lights	Işıklar
@@ -1914,7 +1914,7 @@ menu	View	Görünüm
 	Opposite corner	Karşı köşe
 	Optimize segments within polylines	Çoklu çizgilerdeki segmentleri en iyile
 	Orange	Turuncu
-	Orientation	Oryantasyon
+	Orientation	Yön
 	Origin	Orijin
 	Origin indicator	Orijin göstergesi
 	Origin indicator 2	Orijin göstergesi 2

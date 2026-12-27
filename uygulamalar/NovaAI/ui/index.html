@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: mediastream: https:; connect-src 'self'">
+<title>NOVA AI</title><link rel="stylesheet" href="style.css"></head><body>
+<header id="ust">
+  <strong class="marka" id="marka">NOVA AI</strong>
+  <div class="ustsag"><button id="uykuBtn">Uyku</button><button data-ac="tercuman" id="tercBtn">Tercüman</button><button id="miniBtn">Küçült</button><button data-ac="ayarlar">Ayarlar</button><button id="dMenu" aria-haspopup="true">Menü</button><div id="menuKutu"><button data-ac="yetenekler">Komutlar</button><button id="carkBtn">Komut çarkı</button><button id="gorunumBtn">Düz görünüme geç</button><button id="yalnizBtn">Panelleri gizle</button><button id="yazBtn">Yazarak sor</button><button id="resimMenu">Resim göster</button><button id="sohbetBtn">Sohbeti göster</button><button data-ac="gecmis">Geçmiş</button><button data-ac="kisiler">Kişiler</button><button data-ac="hikaye" id="hikayeBtn">Hikâye</button><button data-ac="telefon">Telefondan kumanda</button><button data-ac="kontrol">Sistem kontrolü</button></div></div>
+</header>
+<canvas id="alan" aria-hidden="true"></canvas>
+<div id="sahne3d" hidden></div>
+<main id="ana">
+  <aside class="sol">
+    <section data-p="saat"><time id="saat">00:00</time><p id="tarih"></p></section>
+    <section data-p="hava"><h2>Hava</h2><div id="hava"><p class="sonuk">Yükleniyor…</p></div></section>
+    <section data-p="kur"><h2>Döviz</h2><div id="kur"><p class="sonuk">Yükleniyor…</p></div></section>
+    <section data-p="sistem"><h2>Bilgisayar</h2><div id="sistem"></div></section>
+    <section data-p="haber"><h2>Haberler</h2><div id="haber"><p class="sonuk">Yükleniyor…</p></div></section>
+  </aside>
+  <div class="orta">
+    <div class="goz" id="kure" role="button" tabindex="0" aria-label="Konuşmayı başlat veya bitir"><canvas id="plazma"></canvas><canvas id="goz"></canvas><canvas id="hud"></canvas><div class="altyazi" id="altyazi" aria-live="polite"></div></div>
+    <p id="durum" role="status">Hazır</p>
+    <div id="kart" hidden></div>
+    <div id="radyoBar" hidden><span id="radyoAd"></span><button id="radyoKapat">Radyoyu kapat</button></div>
+    <div id="gonderKart" hidden role="alertdialog" aria-labelledby="gonderKim"><b id="gonderKim"></b><p id="gonderMetin"></p><i><u id="gonderSure"></u></i><div class="yan"><button class="dolu" id="gonderEvet">Şimdi gönder</button><button class="ince" id="gonderHayir">Vazgeç</button></div></div>
+    <div id="sohbet"></div>
+    <div id="ek" hidden><img id="ekResim" alt="Eklenen resim"><button id="ekSil">Resmi kaldır</button></div>
+    <div id="rutinler" class="scroll"></div>
+    <form id="yazi">
+      <button type="button" id="mik" aria-pressed="false" title="Ctrl + Shift + Boşluk"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span>Konuş</span></button>
+      <input id="girdi" autocomplete="off" placeholder="Yazın ya da Konuş düğmesine basın" aria-label="Mesajınız">
+      <button type="button" id="resimBtn" title="Resim ekle" aria-label="Resim ekle"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.7"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4.5"/></svg></button>
+      <button type="button" id="ekranBtn" title="Ekranıma bak" aria-label="Ekranıma bak"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17v3.5"/></svg></button>
+      <button type="button" id="gozBtn"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="ust" d="M4 4l16 16"/></svg></button>
+      <button id="gonder">Gönder</button><input type="file" id="dosya" accept="image/png,image/jpeg,image/webp" hidden>
+    </form>
+    <nav id="yuva" aria-label="Karakter çipleri"></nav>
+  </div>
+  <aside class="sag">
+    <section data-p="odak" id="odakP" hidden><h2 id="odakAd"></h2><div class="sayac" id="odakS"></div><button class="ince" id="odakBit">Bitir</button></section>
+    <section data-p="sayac" id="sayacP" hidden><h2>Geri sayım</h2><div id="sayaclar"></div><button class="ince" id="sayacIptal">İptal et</button></section>
+    <section data-p="takvim"><h2 id="ayAd"></h2><div id="takvim"></div></section>
+    <section data-p="web" id="webP" hidden><h2>Web</h2><div id="web"></div></section>
+    <section data-p="defter"><h2>Yapılacaklar</h2><div id="defter"></div></section>
+    <section data-p="kayit" class="uzar"><h2>Yaklaşanlar</h2><div id="kayitlar"></div>
+      <form id="kayitForm"><input id="kBaslik" placeholder="Yeni hatırlatma" aria-label="Başlık" required maxlength="160"><input id="kZaman" type="datetime-local" aria-label="Zaman" required><button>Ekle</button></form></section>
+  </aside>
+</main>
+<div id="perde" hidden><div id="kutu" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="bildirimler" aria-live="assertive"></div>
+<script src="goz.js"></script><script src="plazma.js"></script><script src="kokpit.js"></script><script src="cark.js"></script><script src="kartlar.js"></script><script src="cekirdek.js"></script><script src="hikaye.js"></script><script src="paneller.js"></script><script src="uygulama.js"></script>
+</body></html>

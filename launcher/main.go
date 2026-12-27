@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.6.0"
+const surum = "1.7.0"
 
 //go:embed web
 var webFS embed.FS
@@ -168,6 +168,7 @@ var siteler = map[string]string{
 	"novasite":  "https://novaindirici.com.tr/",
 	"asistan":   "https://github.com/pepsicosamet-arch/NOVA",
 	"guard":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaGuard",
+	"novaai":    "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaAI",
 	"studyo":    "https://github.com/pepsicosamet-arch/NovaStudyo",
 	"canli":     "https://github.com/pepsicosamet-arch/NovaCanli",
 	"tv":        "https://github.com/pepsicosamet-arch/NovaTv",

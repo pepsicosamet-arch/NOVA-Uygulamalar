@@ -30,7 +30,7 @@ nav b{margin-left:8px;font-weight:600;opacity:.75}nav b:empty{display:none}nav b
 #sahne.kutu #isaret{width:min(34%,340px);right:6%;translate:0 -50%;filter:drop-shadow(0 24px 40px #0007)}#sahne.indirici #isaret{width:min(40%,430px);right:3%;translate:0 -50%}
 .sur{flex:1 1 220px;max-width:380px}.sur p{font-weight:600;margin-bottom:8px}.cubuk{height:10px;border-radius:99px;background:#0000004d;overflow:hidden}.cubuk i{display:block;height:100%;border-radius:99px;background:var(--ink);transition:width .4s linear}
 
-#raf{margin:0 var(--k);padding:16px clamp(12px,1.6vw,22px) 18px;border-radius:0 0 34px 34px;background:color-mix(in oklab,var(--b) 62%,#000);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(46px,1fr);gap:2px;overflow-x:auto;scrollbar-width:thin}
+#raf{margin:0 var(--k);padding:16px clamp(12px,1.6vw,22px) 18px;border-radius:0 0 34px 34px;background:color-mix(in oklab,var(--b) 62%,#000);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:2px;overflow-x:auto;scrollbar-width:thin}
 #raf button{position:relative;background:none;padding:6px 0;border-radius:16px;display:grid;justify-items:center;min-height:64px;align-content:center}#raf img{width:min(100% - 8px,52px);opacity:.82;transition:scale .18s,opacity .18s}#raf button:hover img{opacity:1}
 #raf [aria-pressed=true]{background:#ffffff26}#raf [aria-pressed=true] img{opacity:1;scale:1.1}#raf :focus-visible{outline-offset:-3px}
 #raf i{height:5px;width:5px;border-radius:9px;margin-top:6px}#raf i.k{background:#ffffffb8}#raf i.g{background:#ffe14d;width:20px}

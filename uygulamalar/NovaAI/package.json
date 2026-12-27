@@ -1,0 +1,42 @@
+{
+  "name": "nova-ai",
+  "version": "2.5.0",
+  "description": "Sesli kişisel yapay zekâ asistanı",
+  "main": "src/main.js",
+  "author": "Samet Şahin",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "docx": "9.21.0",
+    "exceljs": "4.4.0",
+    "mammoth": "1.13.1",
+    "qrcode": "1.5.4"
+  },
+  "productName": "NOVA AI",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.sametsahin.novaai",
+    "productName": "NOVA AI",
+    "copyright": "© 2026 Samet Şahin",
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "directories": {
+      "buildResources": "paketleme",
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "ui/**/*",
+      "build/icon.png",
+      "LISANS.txt"
+    ],
+    "win": {
+      "icon": "build/icon.png"
+    }
+  }
+}

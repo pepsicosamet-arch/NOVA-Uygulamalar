@@ -1,0 +1,5 @@
+NOVA AI
+© 2026 Samet Şahin. Tüm hakları saklıdır.
+Depo kökündeki MIT ve Apache-2.0 lisansları bu klasör için geçerli değildir.
+
+Kullanılan açık kaynak bileşenler: Electron (MIT), three.js (MIT), docx (MIT), exceljs (MIT), mammoth (BSD-2-Clause), qrcode (MIT), Saira yazı tipi (SIL OFL 1.1).

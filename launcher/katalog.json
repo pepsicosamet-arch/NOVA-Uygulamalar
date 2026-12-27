@@ -1,6 +1,6 @@
 {
  "tarih": "2026-12-24T23:45:20Z",
- "launcher": "1.6.0",
+ "launcher": "1.7.0",
  "uygulamalar": [
   {
    "id": "foto",
@@ -253,6 +253,20 @@
    "tur": "v",
    "aciklama": "Video ve ses indirme",
    "exe": "NOVA-Indirici.exe",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "novaai",
+   "ad": "NOVA AI",
+   "klasor": "NovaAI",
+   "tur": "y",
+   "aciklama": "Holografik sesli yapay zekâ",
+   "exe": "NOVA-AI.exe",
+   "paket": "NOVA-AI",
    "surum": "",
    "boyut": 0,
    "url": "",

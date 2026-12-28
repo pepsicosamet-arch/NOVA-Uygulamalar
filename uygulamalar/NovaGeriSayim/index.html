@@ -30,6 +30,13 @@
   main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3.2vh; padding: 60px 4vw 30px; text-align: center; }
   #title { font-size: clamp(22px, 4.6vw, 64px); font-weight: 800; letter-spacing: .08em; line-height: 1.05; }
+  #logo { height: clamp(48px, 13vh, 150px); max-width: 60vw; object-fit: contain; flex: none; }
+  #logo[hidden] { display: none; }
+  body.giftOpen #logo { height: clamp(40px, 9vh, 110px); }
+  @media (max-height: 520px) { body.giftOpen #logo { display: none; } }
+  .logoRow { display: flex; align-items: center; gap: 10px; }
+  .logoRow img { width: 52px; height: 52px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; padding: 4px; flex: none; }
+  .logoRow .btn { flex: 1; padding: 9px 6px; font-size: 10px; }
   .clock { display: flex; gap: clamp(8px, 2vw, 28px); align-items: flex-start; }
   .unit { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; }
   .digits { display: flex; gap: clamp(3px, .5vw, 8px); }
@@ -127,6 +134,7 @@
 </div>
 
 <main>
+  <img id="logo" alt="">
   <div id="title">SAMET ANDROID'E GELİYOR</div>
   <div class="clock" id="clock"></div>
   <div class="progress"><i id="prog"></i></div>
@@ -168,6 +176,11 @@
       <div><label>Son geçerlilik</label><input id="fGiftExp" placeholder="20.12.2026"></div>
       <div><label>Ekranda kalma (sn)</label><input type="number" min="5" id="fGiftSec"></div>
     </div>
+
+    <h4>Logo</h4>
+    <div class="logoRow"><img id="logoPrev" alt="Seçili logo"><button class="btn" id="bLogo">Kendi logonu seç</button><button class="btn" id="bLogoNova">NOVA logosu</button></div>
+    <input type="file" id="fLogo" accept="image/*" hidden>
+    <label class="chk"><input type="checkbox" id="fLogoOn"> Logoyu göster</label>
 
     <h4>Görünüm</h4>
     <label>Vurgu rengi</label>
@@ -214,7 +227,7 @@ const DEF = () => { const t = defaultTarget(); return {
   info: "", link: "", live: "● YAYINDA",
   giftOn: true, giftWhen: "end", giftCode: "NOVA-SAMET-2026",
   giftHint: "SAMET uygulamasında Ayarlar › “Kendi çipini oluştur” bölümüne gir.",
-  giftExp: "20.12.2026", giftSec: 42, accent: "#ffffff", days: true, tick: true, clock: true, idle: 1, off: 30,
+  giftExp: "20.12.2026", giftSec: 42, accent: "#ffffff", logoOn: true, logo: "", days: true, tick: true, clock: true, idle: 1, off: 30,
   start: Date.now() }; };
 
 const MODE = (window.nova && window.nova.mode) || new URLSearchParams(location.search).get("mode") || "normal";
@@ -285,7 +298,7 @@ function fxLoop() {
 let giftTimer;
 function showGift() {
   if (!S.giftOn || !S.giftCode || giftShown) return; giftShown = true;
-  const g = $("gift"); g.classList.remove("gone"); g.classList.add("show");
+  const g = $("gift"); g.classList.remove("gone"); g.classList.add("show"); document.body.classList.add("giftOpen");
   $("giftCode").textContent = S.giftCode; $("giftHint").textContent = S.giftHint || "";
   $("giftExp").textContent = S.giftExp ? `Son geçerlilik: ${S.giftExp}` : "";
   let left = Math.max(5, +S.giftSec || 42); const total = left;
@@ -318,11 +331,12 @@ function tick() {
 
 function render() {
   document.documentElement.style.setProperty("--accent", S.accent);
+  $("logo").src = S.logo || NOVA_LOGO; $("logo").hidden = !S.logoOn;
   $("title").textContent = S.title; $("info").textContent = S.info || autoInfo();
   $("link").textContent = S.link || ""; $("link").style.display = S.link ? "" : "none";
   $("live").textContent = S.live || "● YAYINDA";
   $("lockInfo").style.visibility = S.clock ? "visible" : "hidden";
-  if (!S.giftOn) $("gift").classList.remove("show");
+  if (!S.giftOn) $("gift").classList.remove("show"), document.body.classList.remove("giftOpen");
   buildClock(); done = target().getTime() <= Date.now(); document.body.classList.toggle("done", done);
   tick();
   if (S.giftOn && (S.giftWhen === "start" || done)) showGift();
@@ -331,16 +345,33 @@ function render() {
 /* ---------- Ayarlar paneli ---------- */
 const F = { idle:"fIdle", off:"fOff", title:"fTitle", date:"fDate", time:"fTime", info:"fInfo", link:"fLink", live:"fLive", giftCode:"fGiftCode",
   giftHint:"fGiftHint", giftExp:"fGiftExp", giftSec:"fGiftSec", accent:"fAccent", giftWhen:"fGiftWhen" };
-const C = { giftOn:"fGiftOn", days:"fDays", tick:"fTick", clock:"fClock" };
-function openPanel() { for (const k in F) $(F[k]).value = S[k] ?? ""; for (const k in C) $(C[k]).checked = !!S[k]; $("panel").classList.add("open"); }
+const C = { logoOn:"fLogoOn", giftOn:"fGiftOn", days:"fDays", tick:"fTick", clock:"fClock" };
+const NOVA_LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InoiIHgxPSIuMSIgeTE9IjAiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyNjQzZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhmMWYxYSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjgwIiB5MT0iNDgiIHgyPSIxNzAiIHkyPSIyMTAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U5ZTZlZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTYiIGZpbGw9InVybCgjeikiLz48cmVjdCB4PSI5LjUiIHk9IjkuNSIgd2lkdGg9IjIzNyIgaGVpZ2h0PSIyMzciIHJ4PSI1NC41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMTYiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik01NCA2NGExMCAxMCAwIDAgMSAxMC0xMGgzMnYxNDhINjRhMTAgMTAgMCAwIDEtMTAtMTB6IiBmaWxsPSJ1cmwoI3cpIi8+PHBhdGggZD0iTTE2MCA1NGgzMmExMCAxMCAwIDAgMSAxMCAxMHYxMjhhMTAgMTAgMCAwIDEtMTAgMTBoLTMyeiIgZmlsbD0idXJsKCN3KSIvPjxwYXRoIGQ9Ik05NiA1NGw2NCAxMDR2NDRMOTYgOTh6IiBmaWxsPSJ1cmwoI3cpIiBvcGFjaXR5PSIwLjU1Ii8+PC9zdmc+Cg==";
+let newLogo = "";
+function setPrev(u) { newLogo = u; $("logoPrev").src = u || NOVA_LOGO; }
+$("bLogo").onclick = () => $("fLogo").click();
+$("bLogoNova").onclick = () => { setPrev(""); $("fLogoOn").checked = true; };
+$("fLogo").onchange = e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const u = URL.createObjectURL(f), i = new Image();
+  i.onerror = () => { URL.revokeObjectURL(u); toast("BU RESİM AÇILAMADI"); };
+  i.onload = () => { // ayar dosyası şişmesin diye küçült
+    const w = i.naturalWidth || 600, h = i.naturalHeight || 600, k = Math.min(1, 600 / Math.max(w, h)), c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    setPrev(c.toDataURL("image/png")); $("fLogoOn").checked = true; toast("KAYDET'E BAS");
+  };
+  i.src = u;
+};
+function openPanel() { setPrev(S.logo || ""); for (const k in F) $(F[k]).value = S[k] ?? ""; for (const k in C) $(C[k]).checked = !!S[k]; $("panel").classList.add("open"); }
 function closePanel() { $("panel").classList.remove("open"); }
 $("bSet").onclick = () => $("panel").classList.contains("open") ? closePanel() : openPanel();
 $("bClosePanel").onclick = closePanel;
 $("bSave").onclick = () => {
   const oldT = S.date + S.time;
-  for (const k in F) S[k] = $(F[k]).value; for (const k in C) S[k] = $(C[k]).checked;
+  for (const k in F) S[k] = $(F[k]).value; for (const k in C) S[k] = $(C[k]).checked; S.logo = newLogo;
   S.giftSec = +S.giftSec || 42; if (oldT !== S.date + S.time) S.start = Date.now();
-  giftShown = false; $("gift").classList.remove("show"); save(); render(); closePanel(); toast("KAYDEDİLDİ");
+  giftShown = false; $("gift").classList.remove("show"), document.body.classList.remove("giftOpen"); save(); render(); closePanel(); toast("KAYDEDİLDİ");
 };
 $("bReset").onclick = () => { S = DEF(); save(); openPanel(); render(); toast("VARSAYILANA DÖNDÜ"); };
 ["#ffffff","#00e5ff","#39ff14","#ffcc00","#ff3b30","#bf5af2","#ff6b00"].forEach(c => {

@@ -127,7 +127,7 @@
 </div>
 
 <main>
-  <div id="title">ALPAI ANDROID'E GELİYOR</div>
+  <div id="title">SAMET ANDROID'E GELİYOR</div>
   <div class="clock" id="clock"></div>
   <div class="progress"><i id="prog"></i></div>
   <div id="live">● YAYINDA</div>
@@ -152,7 +152,7 @@
       <div><label>Saat</label><input type="time" id="fTime"></div>
     </div>
     <label>Bilgi satırı</label><input id="fInfo" placeholder="11 ARALIK · 18.00 · GOOGLE PLAY">
-    <label>Bağlantı (adres)</label><input id="fLink" placeholder="unlualp.com/android">
+    <label>Bağlantı (adres)</label><input id="fLink" placeholder="siteadresin.com">
     <label>Bitince yazacak metin</label><input id="fLive" placeholder="● YAYINDA">
 
     <h4>Hediye kodu</h4>
@@ -210,10 +210,10 @@ function defaultTarget() { const d = new Date(); d.setDate(d.getDate() + 3); d.s
 function pad(n) { return String(n).padStart(2, "0"); }
 function toDateStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 const DEF = () => { const t = defaultTarget(); return {
-  title: "ALPAI ANDROID'E GELİYOR", date: toDateStr(t), time: "18:00",
-  info: "", link: "unlualp.com/android", live: "● YAYINDA",
-  giftOn: true, giftWhen: "end", giftCode: "NOVA-ALPAI-2026",
-  giftHint: "ALPAI uygulamasında Ayarlar › “Kendi çipini oluştur” bölümüne gir.",
+  title: "SAMET ANDROID'E GELİYOR", date: toDateStr(t), time: "18:00",
+  info: "", link: "", live: "● YAYINDA",
+  giftOn: true, giftWhen: "end", giftCode: "NOVA-SAMET-2026",
+  giftHint: "SAMET uygulamasında Ayarlar › “Kendi çipini oluştur” bölümüne gir.",
   giftExp: "20.12.2026", giftSec: 42, accent: "#ffffff", days: true, tick: true, clock: true, idle: 1, off: 30,
   start: Date.now() }; };
 
@@ -222,6 +222,10 @@ const SAVER = MODE === "saver" || MODE === "lock";
 function loadS() {
   let raw = null;
   try { raw = window.nova ? window.nova.getSettings() : JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  if (raw) { // eski sürümün hazır yazıları kayıtlıysa yenile
+    for (const k of ["title", "giftCode", "giftHint"]) if (typeof raw[k] === "string") raw[k] = raw[k].replace(/ALPAI/g, "SAMET");
+    if (raw.link === "unlualp.com/android") raw.link = "";
+  }
   return Object.assign(DEF(), raw || {});
 }
 let S = loadS();

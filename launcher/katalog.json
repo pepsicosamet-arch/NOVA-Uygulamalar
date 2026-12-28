@@ -1,6 +1,6 @@
 {
  "tarih": "2026-12-24T23:45:20Z",
- "launcher": "1.7.0",
+ "launcher": "1.8.0",
  "uygulamalar": [
   {
    "id": "foto",
@@ -240,6 +240,20 @@
    "aciklama": "Dizüstü hırsızlık alarmı",
    "exe": "NOVA Guard.exe",
    "paket": "NOVA-Guard",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "gerisayim",
+   "ad": "NOVA Geri Sayım",
+   "klasor": "NovaGeriSayim",
+   "tur": "u",
+   "aciklama": "Geri sayım ve kilit ekranı",
+   "exe": "NOVA-Geri-Sayim.exe",
+   "paket": "NOVA-Geri-Sayim",
    "surum": "",
    "boyut": 0,
    "url": "",

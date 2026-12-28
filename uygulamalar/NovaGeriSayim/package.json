@@ -1,0 +1,39 @@
+{
+  "name": "nova-geri-sayim",
+  "productName": "NOVA Geri Sayim",
+  "version": "1.0.1",
+  "description": "NOVA Geri Sayım - masaüstü geri sayım uygulaması",
+  "author": "Samet Şahin",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.novasamet.gerisayim",
+    "productName": "NOVA Geri Sayım",
+    "copyright": "© 2026 Samet Şahin",
+    "electronLanguages": [
+      "tr",
+      "en-US"
+    ],
+    "directories": {
+      "buildResources": "paketleme",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.png",
+      "LISANS.txt"
+    ],
+    "win": {
+      "icon": "icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

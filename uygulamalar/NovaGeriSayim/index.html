@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA Geri Sayım</title>
+<style>
+  :root { --accent: #ffffff; --bg: #000000; --dim: rgba(255,255,255,.45); --line: rgba(255,255,255,.14); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: #fff; overflow: hidden;
+    font-family: "Segoe UI", "Inter", system-ui, sans-serif; text-transform: uppercase; user-select: none; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%); }
+  #grain { position: fixed; inset: 0; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* Üst çubuk */
+  .bar { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; -webkit-app-region: drag; z-index: 10; }
+  .bar .grp { display: flex; gap: 6px; -webkit-app-region: no-drag; }
+  .btn { background: transparent; color: var(--dim); border: 1px solid var(--line); padding: 6px 11px;
+    font-size: 11px; font-weight: 600; line-height: 1; font-family: inherit; letter-spacing: .14em; cursor: pointer; border-radius: 3px;
+    text-transform: uppercase; transition: .15s; }
+  .btn:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+  .btn.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .btn.x:hover { background: #e81123; border-color: #e81123; color: #fff; }
+  .brand { font-size: 11px; letter-spacing: .3em; color: var(--dim); }
+
+  /* Ana sahne */
+  main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3.2vh; padding: 60px 4vw 30px; text-align: center; }
+  #title { font-size: clamp(22px, 4.6vw, 64px); font-weight: 800; letter-spacing: .08em; line-height: 1.05; }
+  .clock { display: flex; gap: clamp(8px, 2vw, 28px); align-items: flex-start; }
+  .unit { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; }
+  .digits { display: flex; gap: clamp(3px, .5vw, 8px); }
+  .d { width: clamp(38px, 7.4vw, 120px); height: clamp(58px, 11vw, 176px); border: 1px solid var(--line);
+    border-radius: 6px; display: grid; place-items: center; position: relative; overflow: hidden;
+    font: 700 clamp(36px, 7.6vw, 124px)/1 "Consolas", "JetBrains Mono", ui-monospace, monospace;
+    background: linear-gradient(#0d0d0d, #050505); font-variant-numeric: tabular-nums; }
+  .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.9); }
+  .d span { display: block; }
+  .d.flip span { animation: flip .38s cubic-bezier(.2,.8,.2,1); }
+  @keyframes flip { 0% { transform: translateY(-55%); opacity: 0; filter: blur(3px); } 100% { transform: none; opacity: 1; } }
+  .sep { font: 700 clamp(30px, 6vw, 100px)/1 monospace; color: var(--line); margin-top: clamp(10px, 2vw, 34px); }
+  .lbl { font-size: clamp(10px, 1vw, 14px); letter-spacing: .32em; color: var(--dim); }
+  #info { font-size: clamp(12px, 1.5vw, 20px); letter-spacing: .28em; color: var(--accent); font-weight: 600; }
+  #link { font-size: clamp(11px, 1.1vw, 15px); letter-spacing: .2em; color: var(--dim); text-transform: lowercase; }
+  #link:hover { color: #fff; cursor: pointer; }
+  .progress { width: min(640px, 80vw); height: 2px; background: var(--line); position: relative; }
+  .progress i { position: absolute; inset: 0 auto 0 0; background: var(--accent); width: 0; transition: width 1s linear; }
+
+  /* Hediye kodu */
+  #gift { border: 1px dashed var(--line); padding: 18px 26px; min-width: min(520px, 86vw); display: none; }
+  #gift.show { display: block; animation: pop .5s ease; }
+  @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+  #gift h3 { font-size: 12px; letter-spacing: .36em; color: var(--dim); margin-bottom: 10px; }
+  #giftCode { font: 700 clamp(24px, 3.6vw, 46px)/1.1 monospace; letter-spacing: .16em; color: var(--accent); cursor: pointer; }
+  #giftHint, #giftExp { font-size: 11px; letter-spacing: .16em; color: var(--dim); margin-top: 8px; text-transform: none; }
+  #giftTimer { height: 2px; background: var(--line); margin-top: 12px; }
+  #giftTimer i { display: block; height: 100%; background: var(--accent); width: 100%; }
+  #gift.gone #giftCode { filter: blur(10px); opacity: .25; }
+
+  /* Bitti */
+  body.done .clock .d { border-color: var(--accent); box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 30%, transparent); }
+  #live { display: none; font-size: clamp(18px, 2.4vw, 32px); letter-spacing: .4em; font-weight: 800; color: var(--accent);
+    animation: blink 1.2s infinite; }
+  body.done #live { display: block; }
+  @keyframes blink { 50% { opacity: .35; } }
+  canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+  /* Ayarlar paneli */
+  #panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: #0a0a0a;
+    border-left: 1px solid var(--line); z-index: 20; transform: translateX(100%); transition: transform .3s ease;
+    display: flex; flex-direction: column; text-transform: none; user-select: text; }
+  #panel.open { transform: none; }
+  #panel header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+  #panel .body { padding: 6px 20px 20px; overflow-y: auto; flex: 1; }
+  #panel h4 { font-size: 10px; letter-spacing: .3em; color: var(--dim); margin: 20px 0 8px; text-transform: uppercase; }
+  #panel label { display: block; font-size: 12px; color: #bbb; margin: 10px 0 4px; }
+  #panel input, #panel textarea, #panel select { width: 100%; background: #000; color: #fff; border: 1px solid var(--line);
+    padding: 8px 10px; border-radius: 3px; font: 13px "Segoe UI", system-ui, sans-serif; color-scheme: dark; }
+  #panel input:focus, #panel textarea:focus { outline: none; border-color: var(--accent); }
+  #panel .row { display: flex; gap: 10px; } #panel .row > div { flex: 1; }
+  #panel .chk { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: #bbb; }
+  #panel .chk input { width: auto; }
+  #panel footer { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+  #panel footer .btn { flex: 1; padding: 10px; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  .presets button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #222; cursor: pointer; }
+  /* Ekran koruyucu / kilit modu */
+  body.saver { cursor: none; }
+  body.saver .bar { display: none; }
+  body.saver #gift h3 { pointer-events: none; }
+  #lockInfo { display: none; position: fixed; left: 4vw; bottom: 4vh; text-align: left; z-index: 6; }
+  body.saver #lockInfo { display: block; }
+  #nowTime { font: 300 clamp(34px, 5vw, 72px)/1 "Segoe UI Light", "Segoe UI", system-ui, sans-serif; letter-spacing: .02em; }
+  #nowDate { font-size: clamp(11px, 1.1vw, 15px); letter-spacing: .3em; color: var(--dim); margin-top: 8px; }
+  #lockHint { display: none; position: fixed; right: 4vw; bottom: 4vh; font-size: 11px; letter-spacing: .3em; color: var(--dim); z-index: 6; }
+  body.saver #lockHint { display: block; animation: blink 3s infinite; }
+  body.saver main { animation: drift 120s ease-in-out infinite alternate; } /* ekran yanmasını önlemek için hafif kayma */
+  @keyframes drift { 0% { transform: translate(0,0); } 25% { transform: translate(1.2vw,-1vh); } 50% { transform: translate(-1vw,1.2vh); } 75% { transform: translate(.8vw,1vh); } 100% { transform: translate(-1.2vw,-.8vh); } }
+  #panel .note { font-size: 11px; color: #888; line-height: 1.5; margin-top: 8px; }
+  #panel .btnrow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  #panel .btnrow .btn { flex: 1; padding: 9px 6px; font-size: 10px; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg);
+    padding: 8px 16px; font-size: 11px; letter-spacing: .2em; border-radius: 3px; opacity: 0; transition: .25s; z-index: 30; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<canvas id="fx"></canvas>
+
+<div class="bar">
+  <div class="brand">NOVA · GERİ SAYIM</div>
+  <div class="grp">
+    <button class="btn" id="bSound">🔈 SESİ AÇ</button>
+    <button class="btn" id="bTop" title="Her zaman üstte">📌</button>
+    <button class="btn" id="bFull" title="Tam ekran (F11)">⛶</button>
+    <button class="btn" id="bSet" title="Ayarlar (S)">⚙ AYARLAR</button>
+    <span id="winBtns" style="display:none;gap:6px">
+      <button class="btn" id="bMin">—</button>
+      <button class="btn x" id="bClose">✕</button>
+    </span>
+  </div>
+</div>
+
+<main>
+  <div id="title">ALPAI ANDROID'E GELİYOR</div>
+  <div class="clock" id="clock"></div>
+  <div class="progress"><i id="prog"></i></div>
+  <div id="live">● YAYINDA</div>
+  <div id="info"></div>
+  <div id="link"></div>
+  <div id="gift">
+    <h3 id="giftTitle">HEDİYE KODU</h3>
+    <div id="giftCode" title="Kopyalamak için tıkla"></div>
+    <div id="giftHint"></div>
+    <div id="giftExp"></div>
+    <div id="giftTimer"><i id="giftBar"></i></div>
+  </div>
+</main>
+
+<aside id="panel">
+  <header>Ayarlar <button class="btn" id="bClosePanel">✕</button></header>
+  <div class="body">
+    <h4>Etkinlik</h4>
+    <label>Başlık</label><input id="fTitle">
+    <div class="row">
+      <div><label>Hedef tarih</label><input type="date" id="fDate"></div>
+      <div><label>Saat</label><input type="time" id="fTime"></div>
+    </div>
+    <label>Bilgi satırı</label><input id="fInfo" placeholder="11 ARALIK · 18.00 · GOOGLE PLAY">
+    <label>Bağlantı (adres)</label><input id="fLink" placeholder="unlualp.com/android">
+    <label>Bitince yazacak metin</label><input id="fLive" placeholder="● YAYINDA">
+
+    <h4>Hediye kodu</h4>
+    <label class="chk"><input type="checkbox" id="fGiftOn"> Hediye kodunu göster</label>
+    <label>Ne zaman görünsün?</label>
+    <select id="fGiftWhen">
+      <option value="end">Geri sayım bitince</option>
+      <option value="start">Uygulama açılınca</option>
+    </select>
+    <label>Kod</label><input id="fGiftCode" placeholder="NOVA-2026-XYZ">
+    <label>Kullanım açıklaması</label><textarea id="fGiftHint" rows="2"></textarea>
+    <div class="row">
+      <div><label>Son geçerlilik</label><input id="fGiftExp" placeholder="20.12.2026"></div>
+      <div><label>Ekranda kalma (sn)</label><input type="number" min="5" id="fGiftSec"></div>
+    </div>
+
+    <h4>Görünüm</h4>
+    <label>Vurgu rengi</label>
+    <div class="row"><div><input type="color" id="fAccent" style="height:36px;padding:2px"></div></div>
+    <div class="presets" id="presets" style="margin-top:8px"></div>
+    <label class="chk"><input type="checkbox" id="fDays"> Gün kutusunu göster</label>
+    <label class="chk"><input type="checkbox" id="fTick"> Ses açıkken her saniye tık sesi</label>
+    <label class="chk"><input type="checkbox" id="fClock"> Kilit ekranında saat ve tarihi göster</label>
+
+    <div id="lockSec">
+      <h4>Kilit ekranı</h4>
+      <div class="row">
+        <div><label>Boşta bekleme (dk)</label><input type="number" min="1" max="60" id="fIdle"></div>
+        <div><label>Kilitliyken ekran kapanma (dk)</label><input type="number" min="1" max="240" id="fOff"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn on" id="bInstall">Kilit ekranına kur</button>
+        <button class="btn" id="bUninstall">Kaldır</button>
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="bLockNow">🔒 Şimdi kilitle</button>
+        <button class="btn" id="bTest">Ekran koruyucuyu dene</button>
+      </div>
+      <div class="note">Kurulunca: Win+L ile kilitlediğinde veya bilgisayar boşta kaldığında geri sayım tam ekran açılır; bir tuşa basınca Windows parola ekranı gelir. "Şimdi kilitle" (Ctrl+Alt+K) geri sayımı hemen açar, dokununca bilgisayarı kilitler.</div>
+    </div>
+  </div>
+  <footer>
+    <button class="btn" id="bReset">Varsayılan</button>
+    <button class="btn on" id="bSave">Kaydet</button>
+  </footer>
+</aside>
+<div id="lockInfo"><div id="nowTime">00:00</div><div id="nowDate"></div></div>
+<div id="lockHint">KİLİDİ AÇMAK İÇİN BİR TUŞA BAS</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "nova-geri-sayim-v1";
+function defaultTarget() { const d = new Date(); d.setDate(d.getDate() + 3); d.setHours(18, 0, 0, 0); return d; }
+function pad(n) { return String(n).padStart(2, "0"); }
+function toDateStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+const DEF = () => { const t = defaultTarget(); return {
+  title: "ALPAI ANDROID'E GELİYOR", date: toDateStr(t), time: "18:00",
+  info: "", link: "unlualp.com/android", live: "● YAYINDA",
+  giftOn: true, giftWhen: "end", giftCode: "NOVA-ALPAI-2026",
+  giftHint: "ALPAI uygulamasında Ayarlar › “Kendi çipini oluştur” bölümüne gir.",
+  giftExp: "20.12.2026", giftSec: 42, accent: "#ffffff", days: true, tick: true, clock: true, idle: 1, off: 30,
+  start: Date.now() }; };
+
+const MODE = (window.nova && window.nova.mode) || new URLSearchParams(location.search).get("mode") || "normal";
+const SAVER = MODE === "saver" || MODE === "lock";
+function loadS() {
+  let raw = null;
+  try { raw = window.nova ? window.nova.getSettings() : JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  return Object.assign(DEF(), raw || {});
+}
+let S = loadS();
+const save = () => { try { window.nova ? window.nova.setSettings(S) : localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+let soundOn = false, done = false, giftShown = false, last = {};
+
+const MONTHS = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+const target = () => new Date(`${S.date}T${S.time || "00:00"}:00`);
+const autoInfo = () => { const t = target(); return `${t.getDate()} ${MONTHS[t.getMonth()]} · ${pad(t.getHours())}.${pad(t.getMinutes())}`; };
+
+/* ---------- Saat iskeleti ---------- */
+function buildClock() {
+  const units = [["d","GÜN"],["h","SAAT"],["m","DAKİKA"],["s","SANİYE"]].filter(u => S.days || u[0] !== "d");
+  $("clock").innerHTML = units.map((u, i) =>
+    (i ? '<div class="sep">:</div>' : "") +
+    `<div class="unit"><div class="digits" id="u-${u[0]}"></div><div class="lbl">${u[1]}</div></div>`).join("");
+  last = {};
+}
+function setUnit(k, val) {
+  const el = $("u-" + k); if (!el) return;
+  const str = k === "d" ? String(val).padStart(val > 99 ? 3 : 2, "0") : pad(val);
+  if (el.children.length !== str.length) el.innerHTML = [...str].map(() => '<div class="d"><span>0</span></div>').join("");
+  [...str].forEach((c, i) => {
+    const box = el.children[i], key = k + i;
+    if (last[key] !== c) { box.innerHTML = `<span>${c}</span>`; if (last[key] !== undefined) { box.classList.remove("flip"); void box.offsetWidth; box.classList.add("flip"); } last[key] = c; }
+  });
+}
+
+/* ---------- Ses (WebAudio, dosya gerekmez) ---------- */
+let ctx;
+function beep(f = 880, dur = .06, vol = .08, type = "square") {
+  if (!soundOn) return; ctx = ctx || new AudioContext();
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + dur);
+  o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+}
+function fanfare() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .25, .12, "triangle"), i * 160)); }
+
+/* ---------- Konfeti ---------- */
+const cv = $("fx"), cx = cv.getContext("2d"); let parts = [];
+function resize() { cv.width = innerWidth; cv.height = innerHeight; } addEventListener("resize", resize); resize();
+function confetti() {
+  for (let i = 0; i < 220; i++) parts.push({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 18,
+    vy: Math.random() * -16 - 4, r: Math.random() * 6 + 3, c: Math.random() < .5 ? S.accent : "#ffffff", a: Math.random() * 6, life: 200 });
+  if (parts.length === 220) requestAnimationFrame(fxLoop);
+}
+function fxLoop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .2; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = Math.max(p.life / 200, 0);
+    cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+  if (parts.length) requestAnimationFrame(fxLoop); else cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+/* ---------- Hediye kodu ---------- */
+let giftTimer;
+function showGift() {
+  if (!S.giftOn || !S.giftCode || giftShown) return; giftShown = true;
+  const g = $("gift"); g.classList.remove("gone"); g.classList.add("show");
+  $("giftCode").textContent = S.giftCode; $("giftHint").textContent = S.giftHint || "";
+  $("giftExp").textContent = S.giftExp ? `Son geçerlilik: ${S.giftExp}` : "";
+  let left = Math.max(5, +S.giftSec || 42); const total = left;
+  $("giftTitle").textContent = `HEDİYE KODU · ${left} SN SONRA KAYBOLACAK`;
+  clearInterval(giftTimer);
+  giftTimer = setInterval(() => {
+    left--; $("giftBar").style.width = (left / total * 100) + "%";
+    $("giftTitle").textContent = left > 0 ? `HEDİYE KODU · ${left} SN SONRA KAYBOLACAK` : "HEDİYE KODU · SÜRE DOLDU";
+    if (left <= 0) { clearInterval(giftTimer); $("gift").classList.add("gone"); $("giftCode").textContent = "••••••••"; }
+  }, 1000);
+}
+$("giftCode").onclick = () => { if ($("gift").classList.contains("gone")) return;
+  navigator.clipboard?.writeText(S.giftCode).then(() => toast("KOD KOPYALANDI")); };
+
+/* ---------- Döngü ---------- */
+function tick() {
+  const now = Date.now(), t = target().getTime(); let diff = Math.max(0, t - now);
+  const sec = Math.floor(diff / 1000);
+  const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  setUnit("d", d); setUnit("h", S.days ? h : h + d * 24); setUnit("m", m); setUnit("s", s);
+  const span = Math.max(1, t - (S.start || now)); $("prog").style.width = Math.min(100, (1 - diff / span) * 100) + "%";
+  if (!done && sec > 0 && S.tick) beep(sec <= 10 ? 1320 : 880, sec <= 10 ? .09 : .03, sec <= 10 ? .1 : .04);
+  if (sec === 0 && !done) { done = true; document.body.classList.add("done"); fanfare(); confetti();
+    if (S.giftWhen === "end") showGift(); }
+  if (sec > 0 && done) { done = false; document.body.classList.remove("done"); }
+  if (SAVER) { const n = new Date(); $("nowTime").textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}`;
+    $("nowDate").textContent = n.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" }).toLocaleUpperCase("tr-TR"); }
+  document.title = sec > 0 ? `${d ? d + "g " : ""}${pad(h)}:${pad(m)}:${pad(s)} · NOVA Geri Sayım` : "NOVA Geri Sayım";
+}
+
+function render() {
+  document.documentElement.style.setProperty("--accent", S.accent);
+  $("title").textContent = S.title; $("info").textContent = S.info || autoInfo();
+  $("link").textContent = S.link || ""; $("link").style.display = S.link ? "" : "none";
+  $("live").textContent = S.live || "● YAYINDA";
+  $("lockInfo").style.visibility = S.clock ? "visible" : "hidden";
+  if (!S.giftOn) $("gift").classList.remove("show");
+  buildClock(); done = target().getTime() <= Date.now(); document.body.classList.toggle("done", done);
+  tick();
+  if (S.giftOn && (S.giftWhen === "start" || done)) showGift();
+}
+
+/* ---------- Ayarlar paneli ---------- */
+const F = { idle:"fIdle", off:"fOff", title:"fTitle", date:"fDate", time:"fTime", info:"fInfo", link:"fLink", live:"fLive", giftCode:"fGiftCode",
+  giftHint:"fGiftHint", giftExp:"fGiftExp", giftSec:"fGiftSec", accent:"fAccent", giftWhen:"fGiftWhen" };
+const C = { giftOn:"fGiftOn", days:"fDays", tick:"fTick", clock:"fClock" };
+function openPanel() { for (const k in F) $(F[k]).value = S[k] ?? ""; for (const k in C) $(C[k]).checked = !!S[k]; $("panel").classList.add("open"); }
+function closePanel() { $("panel").classList.remove("open"); }
+$("bSet").onclick = () => $("panel").classList.contains("open") ? closePanel() : openPanel();
+$("bClosePanel").onclick = closePanel;
+$("bSave").onclick = () => {
+  const oldT = S.date + S.time;
+  for (const k in F) S[k] = $(F[k]).value; for (const k in C) S[k] = $(C[k]).checked;
+  S.giftSec = +S.giftSec || 42; if (oldT !== S.date + S.time) S.start = Date.now();
+  giftShown = false; $("gift").classList.remove("show"); save(); render(); closePanel(); toast("KAYDEDİLDİ");
+};
+$("bReset").onclick = () => { S = DEF(); save(); openPanel(); render(); toast("VARSAYILANA DÖNDÜ"); };
+["#ffffff","#00e5ff","#39ff14","#ffcc00","#ff3b30","#bf5af2","#ff6b00"].forEach(c => {
+  const b = document.createElement("button"); b.style.background = c; b.onclick = () => $("fAccent").value = c; $("presets").append(b); });
+
+/* ---------- Butonlar ---------- */
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1500); }
+$("bSound").onclick = () => { soundOn = !soundOn; $("bSound").textContent = soundOn ? "🔊 SESİ KAPAT" : "🔈 SESİ AÇ";
+  $("bSound").classList.toggle("on", soundOn); if (soundOn) beep(660, .08, .08); };
+const toggleFull = () => window.nova ? window.nova.fullscreen() : (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+$("bFull").onclick = toggleFull;
+$("link").onclick = () => { const u = S.link.startsWith("http") ? S.link : "https://" + S.link; window.nova ? window.nova.open(u) : open(u, "_blank"); };
+addEventListener("keydown", e => {
+  if (SAVER) return;
+  if (e.target.closest("#panel")) { if (e.key === "Escape") closePanel(); return; }
+  if (e.key === "F11") { e.preventDefault(); toggleFull(); }
+  if (e.key.toLowerCase() === "s") openPanel();
+  if (e.key.toLowerCase() === "m") $("bSound").click();
+  if (e.key === "Escape") closePanel();
+});
+
+/* Electron entegrasyonu (tarayıcıda gizli kalır) */
+if (window.nova) {
+  $("winBtns").style.display = "flex";
+  $("bMin").onclick = () => window.nova.minimize(); $("bClose").onclick = () => window.nova.close();
+  $("bTop").onclick = async () => { const on = await window.nova.toggleTop(); $("bTop").classList.toggle("on", on); toast(on ? "HER ZAMAN ÜSTTE" : "ÜSTTE TUTMA KAPALI"); };
+} else { $("bTop").style.display = "none"; $("lockSec").style.display = "none"; }
+
+/* Kilit ekranı butonları */
+const saverOpts = () => ({ minutes: +$("fIdle").value || 1, screenOffMin: +$("fOff").value || 30 });
+if (window.nova) {
+  $("bInstall").onclick = async () => { $("bSave").click(); openPanel(); const r = await window.nova.installSaver(saverOpts()); alertBox(r.msg); };
+  $("bUninstall").onclick = async () => { const r = await window.nova.uninstallSaver(); toast(r.msg.toLocaleUpperCase("tr-TR")); };
+  $("bLockNow").onclick = () => { $("bSave").click(); window.nova.lockNow(); };
+  $("bTest").onclick = () => { $("bSave").click(); window.nova.testSaver(); };
+}
+function alertBox(msg) { const n = document.querySelector("#panel .note"); n.textContent = msg; n.style.color = "#fff"; toast("TAMAM"); }
+
+/* Ekran koruyucu / kilit modu: herhangi bir hareket uygulamayı kapatır */
+if (SAVER) {
+  document.body.classList.add("saver");
+  $("lockHint").textContent = MODE === "lock" ? "KİLİTLEMEK / AÇMAK İÇİN BİR TUŞA BAS" : "DEVAM ETMEK İÇİN BİR TUŞA BAS";
+  const startT = Date.now(); let moved = 0, lx = null, ly = null;
+  const quit = () => { if (Date.now() - startT < 800) return; window.nova ? window.nova.saverExit() : (document.body.classList.remove("saver")); };
+  addEventListener("keydown", e => { e.preventDefault(); quit(); }, true);
+  addEventListener("mousedown", quit, true);
+  addEventListener("wheel", quit, true);
+  addEventListener("touchstart", quit, true);
+  addEventListener("mousemove", e => {
+    if (lx !== null) moved += Math.abs(e.screenX - lx) + Math.abs(e.screenY - ly);
+    lx = e.screenX; ly = e.screenY; if (moved > 25) quit();
+  }, true);
+}
+
+render();
+if (MODE === "config") openPanel();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

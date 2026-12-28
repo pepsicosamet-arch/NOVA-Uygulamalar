@@ -1,0 +1,5 @@
+NOVA Geri Sayım
+© 2026 Samet Şahin. Tüm hakları saklıdır.
+Depo kökündeki MIT ve Apache-2.0 lisansları bu klasör için geçerli değildir.
+
+Kullanılan açık kaynak bileşen: Electron (MIT).

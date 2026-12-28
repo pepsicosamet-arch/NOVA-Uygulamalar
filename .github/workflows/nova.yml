@@ -31,6 +31,7 @@ jobs:
             launcher
             uygulamalar/NovaGuard/novaguard
             uygulamalar/NovaAI/src
+            uygulamalar/NovaGeriSayim
           persist-credentials: false
       - id: l
         env:
@@ -46,6 +47,7 @@ jobs:
           DIS = {"NovaCanli": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaAI": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
+                 "NovaGeriSayim": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
                  "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
@@ -57,7 +59,7 @@ jobs:
           for u in json.load(open("launcher/katalog.json"))["uygulamalar"]:
               if u["klasor"] in DIS:
                   tip, dosya, d = DIS[u["klasor"]]
-                  v = re.search(d, (open(f"uygulamalar/{u['klasor']}/{dosya}").read() if u["klasor"] in ("NovaGuard", "NovaAI") else cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}")))[1]
+                  v = re.search(d, (open(f"uygulamalar/{u['klasor']}/{dosya}").read() if u["klasor"] in ("NovaGuard", "NovaAI", "NovaGeriSayim") else cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}")))[1]
                   o = onceki.get(u["klasor"], "")
                   if u["klasor"] in s or not (o == v or o.startswith(v + ".")):
                       dis.append({"klasor": u["klasor"], "tip": tip, "surum": v, "exe": u["exe"][:-4], "paket": u["paket"]})
@@ -91,10 +93,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: pepsicosamet-arch/${{ contains(fromJSON('["NovaGuard","NovaAI"]'), matrix.u.klasor) && 'NOVA-Uygulamalar' || matrix.u.klasor }}
-          sparse-checkout: ${{ contains(fromJSON('["NovaGuard","NovaAI"]'), matrix.u.klasor) && format('uygulamalar/{0}', matrix.u.klasor) || '' }}
+          repository: pepsicosamet-arch/${{ contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor) && 'NOVA-Uygulamalar' || matrix.u.klasor }}
+          sparse-checkout: ${{ contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor) && format('uygulamalar/{0}', matrix.u.klasor) || '' }}
           persist-credentials: false
-      - if: contains(fromJSON('["NovaGuard","NovaAI"]'), matrix.u.klasor)
+      - if: contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor)
         run: cp -r uygulamalar/${{ matrix.u.klasor }}/. .
       - if: matrix.u.tip == 'electron'
         uses: actions/setup-node@v4
@@ -115,6 +117,7 @@ jobs:
           test ! -f node_modules/ffmpeg-static/LICENSE || cp node_modules/ffmpeg-static/LICENSE dist/win-unpacked/resources/ffmpeg/LICENSE
           rm -f dist/win-unpacked/resources/app-update.yml
           if [ "$EXE" = NOVA-AI ]; then cp LISANS.txt dist/win-unpacked/; npx asar list dist/win-unpacked/resources/app.asar | grep -E 'build.icon.png'; fi
+          if [ "$EXE" = NOVA-Geri-Sayim ]; then cp LISANS.txt dist/win-unpacked/; npx asar list dist/win-unpacked/resources/app.asar; fi
           mv dist/win-unpacked paket
       - if: matrix.u.tip == 'python'
         uses: actions/setup-python@v5

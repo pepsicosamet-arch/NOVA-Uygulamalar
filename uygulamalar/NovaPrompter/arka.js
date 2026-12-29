@@ -1,0 +1,1 @@
+module.exports = o => ({ ayar: ({ ust, saydam, gizle }) => { const p = o.pencere(); if (!p) return; p.setAlwaysOnTop(!!ust, 'floating'); p.setOpacity(Math.min(1, Math.max(.35, Number(saydam) || 1))); p.setContentProtection(!!gizle); } });

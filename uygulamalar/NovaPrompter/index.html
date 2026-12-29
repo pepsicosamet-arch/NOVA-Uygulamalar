@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr" style="--a:#ffb02e"><head><meta charset="utf-8"><title>NOVA Prompter</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file:; media-src 'self' blob: file: mediastream:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:">
+<link rel="stylesheet" href="ortak/ortak.css"><link rel="stylesheet" href="stil.css"></head><body>
+<header id="ust"><button class="marka" aria-label="Hakkında"><img src="icon.png" alt="">NOVA Prompter</button><nav></nav></header>
+<main id="yaz"><div class="bas"><h1>Metnin</h1><span class="mute" id="sure"></span><button data-i="ac">Dosyadan aç</button><button class="ana" data-i="basla">Okumaya başla</button></div>
+<div id="iki"><textarea id="metin" aria-label="Okunacak metin" placeholder="Kamera karşısında okuyacağın metni buraya yaz veya yapıştır."></textarea>
+<div class="yan"><label>Hız <span id="hizY"></span><input type="range" id="hiz" min="60" max="260" step="5"></label><label>Yazı boyutu<input type="range" id="boyut" min="28" max="130"></label><label>Metin genişliği<input type="range" id="gen" min="35" max="100"></label><label>Pencere saydamlığı<input type="range" id="saydam" min="35" max="100"></label>
+<label class="kutu"><input type="checkbox" id="ayna">Ayna görüntüsü (cam düzenek için)</label><label class="kutu"><input type="checkbox" id="ust_">Diğer pencerelerin üstünde kalsın</label><label class="kutu"><input type="checkbox" id="gizle">Ekran kaydında görünmesin</label><label class="kutu"><input type="checkbox" id="say">3’ten geri sayarak başla</label>
+<p class="mute">Okurken: Boşluk durdurur, yukarı ve aşağı ok hızı değiştirir, sol ok geri alır, Esc çıkar.</p></div></div></main>
+<div id="oku" hidden><div id="akis"><div id="ic"></div></div><i id="cizgi"></i><b id="sayac" hidden></b><div id="kumanda"><button data-i="yavas" aria-label="Yavaşlat">−</button><span id="kHiz" class="sayi"></span><button data-i="hizli" aria-label="Hızlandır">+</button><button data-i="dur" id="dur">Durdur</button><button data-i="bas">Başa al</button><button data-i="cik">Çık</button><span id="kalan" class="sayi"></span></div></div>
+<script src="ortak/arayuz.js"></script><script src="app.js"></script></body></html>

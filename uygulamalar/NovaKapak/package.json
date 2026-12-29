@@ -1,0 +1,12 @@
+{
+  "name": "nova-kapak",
+  "productName": "NOVA Kapak",
+  "version": "1.0.0",
+  "author": "Samet Şahin",
+  "main": "ortak/ana.js",
+  "nova": {
+    "en": 1320,
+    "boy": 820,
+    "enAz": 980
+  }
+}

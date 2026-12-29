@@ -1,0 +1,9 @@
+module.exports = async ({ s, a, dogru, secYolu, bekle, resim, fs, os, path, sayfa }) => {
+  const k = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-kaynak-')), h = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-hedef-')), g = fs.mkdtempSync(path.join(os.tmpdir(), 'nova-geri-')); fs.mkdirSync(k + '/Fotoğraflar'); fs.writeFileSync(k + '/yazı.txt', 'ilk'); fs.writeFileSync(k + '/Fotoğraflar/ş.jpg', Buffer.alloc(5e5, 3));
+  await resim(1); await s.click('[data-i=yeni]'); await secYolu(k); await s.click('#yEkle'); await bekle(200); await secYolu(k); await s.click('#yYer'); await bekle(200); await s.click('dialog .ana'); await bekle(300); dogru((await s.innerText('#yHata')).includes('içinde duramaz'), 'kendi içine yedek engellendi');
+  await secYolu(h); await s.click('#yYer'); await bekle(200); await resim(2); await s.click('dialog .ana'); await s.waitForSelector('.is_'); await s.click('[data-i^="calis/"]'); await s.waitForSelector('#bildir.var'); await bekle(1200);
+  fs.writeFileSync(k + '/yazı.txt', 'ikinci hali'); await s.click('[data-i^="calis/"]'); await bekle(1500); await resim(3);
+  const y = path.join(h, 'NOVA Yedek', 'Belgelerim'), l = fs.readdirSync(y).sort(); dogru(l.length === 2, 'iki yedek var: ' + l); const b = path.basename(k), i = n => fs.statSync(path.join(y, l[n], b, 'Fotoğraflar', 'ş.jpg'));
+  dogru(fs.readFileSync(path.join(y, l[0], b, 'yazı.txt'), 'utf8') === 'ilk' && fs.readFileSync(path.join(y, l[1], b, 'yazı.txt'), 'utf8') === 'ikinci hali', 'eski ve yeni hâli ayrı duruyor'); dogru(i(0).nlink === 2, 'değişmeyen dosya ikinci kez yer kaplamıyor');
+  await s.click('[data-i^="geri/"]'); await secYolu(g); await s.locator('[data-i^="al/"]').last().click(); await bekle(1200); const r = path.join(g, fs.readdirSync(g)[0], b, 'yazı.txt'); dogru(fs.readFileSync(r, 'utf8') === 'ilk', 'eski hâli geri yüklendi');
+};

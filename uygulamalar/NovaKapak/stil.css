@@ -1,0 +1,5 @@
+#duzen{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/232px minmax(0,1fr) 286px}aside{overflow:auto;padding:16px;background:var(--kat);display:flex;flex-direction:column;gap:11px}aside h3{margin-top:6px}
+#sahne{display:flex;align-items:center;justify-content:center;padding:26px;min-height:0;background:#0b090d}#tuval{max-width:100%;max-height:100%;box-shadow:0 14px 50px #000a;touch-action:none;outline-offset:6px}
+#sablonlar{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sablonlar button{padding:0;border-radius:9px;overflow:hidden;min-height:0;background:none;line-height:0}#sablonlar canvas{width:100%;display:block}
+.ekle{display:flex;gap:6px;flex-wrap:wrap}.ekle button{flex:1 1 auto}#katmanlar{display:grid;gap:4px}#katmanlar>div{display:flex;gap:2px}#katmanlar button{border-radius:9px;min-height:34px;padding:5px 10px}#katmanlar button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
+#sag label{font-size:13px}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px}.renk{display:flex;align-items:center;gap:10px}.renk input{margin:0!important}.uc{display:flex;gap:5px}.uc button{flex:1;padding-inline:6px}

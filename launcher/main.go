@@ -23,7 +23,7 @@ import (
 	"unicode/utf8"
 )
 
-const surum = "1.8.0"
+const surum = "1.9.0"
 
 //go:embed web
 var webFS embed.FS
@@ -168,6 +168,13 @@ var siteler = map[string]string{
 	"novasite":  "https://novaindirici.com.tr/",
 	"asistan":   "https://github.com/pepsicosamet-arch/NOVA",
 	"guard":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaGuard",
+	"kapak":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaKapak",
+	"altyazi":   "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaAltyazi",
+	"ekran":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaEkran",
+	"prompter":  "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaPrompter",
+	"temizlik":  "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaTemizlik",
+	"yedek":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaYedek",
+	"sifre":     "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaSifre",
 	"gerisayim": "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaGeriSayim",
 	"novaai":    "https://github.com/pepsicosamet-arch/NOVA-Uygulamalar/tree/main/uygulamalar/NovaAI",
 	"studyo":    "https://github.com/pepsicosamet-arch/NovaStudyo",

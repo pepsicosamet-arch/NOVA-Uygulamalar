@@ -1,0 +1,10 @@
+module.exports = async ({ s, a, dogru, bekle, resim, yeniden, veri, fs, path, os, secYolu, kaydetYolu }) => {
+  await resim(1); await s.fill('#g1', 'kısa'); await s.fill('#g2', 'kısa'); await s.click('.ana'); await bekle(300); dogru((await s.innerText('#gh')).includes('10 karakter'), 'kısa ana şifre kabul edilmedi');
+  await s.fill('#g1', 'Deneme-Anahtarı-42'); await s.fill('#g2', 'Deneme-Anahtarı-42'); await s.click('.ana'); await s.waitForSelector('#ara', { timeout: 20000 });
+  await s.click('[data-i=yeni]'); await s.waitForSelector('#sAd'); await s.fill('#sAd', 'Instagram'); await s.fill('#sKul', 'deneme-hesabi'); const p = await s.inputValue('#sSif'); await resim(2); await s.click('dialog .ana'); await s.waitForSelector('td'); dogru(p.length === 18, 'güçlü şifre üretildi');
+  await s.click('[data-i^="kop/"]'); await bekle(300); dogru(await a().evaluate(({ clipboard }) => clipboard.readText()) === p, 'şifre panoya kopyalandı');
+  const c = path.join(os.tmpdir(), 'nova-dene.csv'); fs.writeFileSync(c, 'name,url,username,password,note\r\nÖrnek,https://ornek.test,ben,"a,""b""c1",\r\n'); await secYolu(c); await s.click('#bAyar'); await s.click('[data-i=csv]'); await bekle(600); await s.click('dialog .ana'); dogru((await s.locator('tbody tr').count()) === 2, 'tarayıcı dosyası alındı'); await resim(3);
+  const y = path.join(os.tmpdir(), 'nova-dene.novakasa'); await kaydetYolu(y); await s.click('#bAyar'); await s.click('[data-i=yedekAl]'); await bekle(500);
+  const m = fs.readFileSync(path.join(veri, 'veri', 'kasa.json'), 'utf8') + fs.readFileSync(y, 'utf8'); dogru(!m.includes(p) && !m.includes('Instagram'), 'diskte açık yazı yok');
+  const t = await yeniden(); await t.fill('#g1', 'yanlış şifre 123'); await t.click('.ana'); await bekle(1).catch(() => {}); await t.waitForFunction(() => document.querySelector('#gh').textContent, null, { timeout: 20000 }); dogru((await t.innerText('#gh')).includes('yanlış'), 'yanlış ana şifre açmadı'); await t.fill('#g1', 'Deneme-Anahtarı-42'); await t.click('.ana'); await t.waitForSelector('#ara', { timeout: 20000 }); dogru((await t.locator('tbody tr').count()) === 2, 'doğru ana şifre açtı');
+};

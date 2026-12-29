@@ -32,6 +32,13 @@ jobs:
             uygulamalar/NovaGuard/novaguard
             uygulamalar/NovaAI/src
             uygulamalar/NovaGeriSayim
+            uygulamalar/NovaKapak
+            uygulamalar/NovaAltyazi
+            uygulamalar/NovaEkran
+            uygulamalar/NovaPrompter
+            uygulamalar/NovaTemizlik
+            uygulamalar/NovaYedek
+            uygulamalar/NovaSifre
           persist-credentials: false
       - id: l
         env:
@@ -48,6 +55,7 @@ jobs:
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaAI": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
                  "NovaGeriSayim": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
+                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre".split()},  # bu depoda, NovaOrtak ile
                  "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
@@ -59,7 +67,7 @@ jobs:
           for u in json.load(open("launcher/katalog.json"))["uygulamalar"]:
               if u["klasor"] in DIS:
                   tip, dosya, d = DIS[u["klasor"]]
-                  v = re.search(d, (open(f"uygulamalar/{u['klasor']}/{dosya}").read() if u["klasor"] in ("NovaGuard", "NovaAI", "NovaGeriSayim") else cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}")))[1]
+                  v = re.search(d, (open(f"uygulamalar/{u['klasor']}/{dosya}").read() if u["klasor"] in ("NovaGuard", "NovaAI", "NovaGeriSayim") or tip == "ortak" else cek(f"https://raw.githubusercontent.com/pepsicosamet-arch/{u['klasor']}/HEAD/{dosya}")))[1]
                   o = onceki.get(u["klasor"], "")
                   if u["klasor"] in s or not (o == v or o.startswith(v + ".")):
                       dis.append({"klasor": u["klasor"], "tip": tip, "surum": v, "exe": u["exe"][:-4], "paket": u["paket"]})
@@ -93,12 +101,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: pepsicosamet-arch/${{ contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor) && 'NOVA-Uygulamalar' || matrix.u.klasor }}
-          sparse-checkout: ${{ contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor) && format('uygulamalar/{0}', matrix.u.klasor) || '' }}
+          repository: pepsicosamet-arch/${{ (matrix.u.tip == 'ortak' || contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor)) && 'NOVA-Uygulamalar' || matrix.u.klasor }}
+          sparse-checkout: ${{ matrix.u.tip == 'ortak' && format('uygulamalar/NovaOrtak{1}uygulamalar/{0}{1}araclar', matrix.u.klasor, fromJSON('"\n"')) || contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor) && format('uygulamalar/{0}', matrix.u.klasor) || '' }}
           persist-credentials: false
       - if: contains(fromJSON('["NovaGuard","NovaAI","NovaGeriSayim"]'), matrix.u.klasor)
         run: cp -r uygulamalar/${{ matrix.u.klasor }}/. .
-      - if: matrix.u.tip == 'electron'
+      - if: matrix.u.tip != 'python'
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -136,6 +144,41 @@ jobs:
             --hidden-import pystray._win32 --hidden-import uiautomation --collect-submodules tinytuya --collect-submodules comtypes.gen \
             --collect-all _sounddevice_data --collect-all _soundfile_data main.py
           mv "dist/$EXE" paket
+      - if: matrix.u.tip == 'ortak'
+        name: NOVA programı (ortak altyapı)
+        run: |
+          bash araclar/kur.sh "${{ matrix.u.klasor }}" is; cd is; mkdir -p araclar
+          if [ "$EXE" = NOVA-Ekran ] || [ "$EXE" = NOVA-Altyazi ]; then
+            (mkdir ../ff; cd ../ff; npm init -y > /dev/null; npm install ffmpeg-static)
+            cp ../ff/node_modules/ffmpeg-static/ffmpeg.exe araclar/; cp ../ff/node_modules/ffmpeg-static/LICENSE araclar/FFMPEG-LISANS.txt
+          fi
+          if [ "$EXE" = NOVA-Altyazi ]; then
+            curl -fsSL --retry 4 -o w.zip https://github.com/ggml-org/whisper.cpp/releases/latest/download/whisper-bin-x64.zip; 7z x -y w.zip -ow > /dev/null; ls w/Release | head -40
+            mkdir araclar/whisper; cp w/Release/whisper-cli.exe w/Release/*.dll araclar/whisper/; rm -f araclar/whisper/SDL2.dll
+            curl -fsSL --retry 4 -o araclar/whisper/LISANS.txt https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/LICENSE; rm -rf w w.zip
+          fi
+          npm install --save-dev electron@45.8.2 electron-builder@latest
+          npx electron-builder --win dir --x64 --publish never --config ../araclar/ortak-yapi.json -c.win.executableName="$EXE"
+          cp ortak/LISANS.txt dist/win-unpacked/; cd ..; mv is/dist/win-unpacked paket; ls paket paket/resources
+      - if: matrix.u.tip == 'ortak'
+        name: Gerçekten deneme
+        env:
+          GERCEK: "1"
+          DIL: en
+          BEKLE: "news|program|tomorrow"
+        run: |
+          mkdir -p ekran d; (cd d; npm init -y > /dev/null; npm install playwright-core)
+          if [ "$EXE" = NOVA-Altyazi ]; then
+            powershell -Command "Add-Type -AssemblyName System.Speech; \$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; \$s.SetOutputToWaveFile('$(cygpath -w "$PWD")\\ses.wav'); \$s.Speak('Good evening. Here is the local news. The new program will open tomorrow morning at nine.'); \$s.Dispose()"
+            paket/resources/araclar/ffmpeg.exe -y -loglevel error -f lavfi -i color=c=navy:s=1280x720:r=25 -i ses.wav -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac "deneme ş.mp4"; export VIDEO="$(cygpath -w "$PWD")\\deneme ş.mp4"
+          fi
+          NODE_PATH="$(cygpath -w "$PWD/d/node_modules")" node araclar/dene.cjs "paket/$EXE.exe" - "araclar/denemeler/${{ matrix.u.klasor }}.cjs" ekran
+      - if: matrix.u.tip == 'ortak' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-${{ matrix.u.klasor }}
+          path: ekran
+          if-no-files-found: ignore
       - name: Açılıyor mu
         run: |
           test -f "paket/$EXE.exe"

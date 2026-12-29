@@ -1,0 +1,4 @@
+main{display:flex;flex-direction:column}#iki{flex:1;min-height:320px;display:grid;grid-template-columns:1fr 300px;gap:24px}#metin{height:100%;resize:none;font-size:19px;line-height:1.6;padding:18px 20px;border-radius:16px}
+#oku{position:fixed;inset:48px 0 0;background:#000;z-index:4}#akis{position:absolute;inset:0;overflow:hidden}#ic{margin:0 auto;white-space:pre-wrap;overflow-wrap:break-word;font-weight:600;line-height:1.38;will-change:transform;padding:0 20px}
+#cizgi{position:absolute;left:0;top:34%;width:0;height:0;border:13px solid transparent;border-left:20px solid var(--a)}#kumanda{position:absolute;left:50%;translate:-50%;bottom:18px;display:flex;align-items:center;gap:8px;background:#1f1c24ee;border-radius:99px;padding:8px 14px;transition:opacity .3s}#oku.sakin #kumanda{opacity:0}#oku.sakin{cursor:none}#kHiz,#kalan{min-width:92px;text-align:center}
+#sayac{position:absolute;inset:0;display:grid;place-items:center;font:700 26vh var(--bas);background:#000b}

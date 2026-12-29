@@ -1,0 +1,7 @@
+<!doctype html><html lang="tr" style="--a:#ff4d4d"><head><meta charset="utf-8"><title>NOVA Ekran</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: file:; media-src 'self' blob: file: mediastream:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:">
+<link rel="stylesheet" href="ortak/ortak.css"><link rel="stylesheet" href="stil.css"></head><body>
+<header id="ust"><button class="marka" aria-label="Hakkında"><img src="icon.png" alt="">NOVA Ekran</button><nav><button data-i="sayfa/kayit" aria-current="true">Kaydet</button><button data-i="sayfa/liste">Kayıtlarım</button></nav></header>
+<main><section id="kayit"><div class="bas"><h1>Neyi kaydedelim?</h1><button data-i="yenile">Yenile</button></div><div id="kaynak"></div><div id="ayar"><label>Mikrofon<select id="mik"></select></label><label>Kamera<select id="kamera"></select></label><label class="kutu"><input type="checkbox" id="ses">Bilgisayarın sesini de al</label><button class="ana" data-i="basla" id="bBas">Kaydı başlat</button></div><p class="mute" id="kisa"></p></section>
+<section id="liste" hidden></section><section id="suruyor" hidden><i id="nokta"></i><b id="sure" class="sayi">0:00</b><p id="ne" class="mute"></p><div class="satir"><button data-i="dur" id="bDur">Duraklat</button><button class="ana" data-i="bitir" id="bBit">Bitir ve kaydet</button></div></section></main><b id="say" hidden></b>
+<script src="ortak/arayuz.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,1 @@
+navigator.mediaDevices.getUserMedia({ video: { deviceId: { ideal: new URLSearchParams(location.search).get('d') }, width: 640, height: 640 } }).then(s => { document.getElementById('v').srcObject = s; }).catch(() => close());

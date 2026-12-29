@@ -1,0 +1,14 @@
+{
+  "name": "nova-prompter",
+  "productName": "NOVA Prompter",
+  "version": "1.0.0",
+  "author": "Samet Şahin",
+  "main": "ortak/ana.js",
+  "nova": {
+    "en": 1120,
+    "boy": 720,
+    "enAz": 640,
+    "boyAz": 420,
+    "arkaplan": true
+  }
+}

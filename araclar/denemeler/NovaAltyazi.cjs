@@ -1,0 +1,7 @@
+module.exports = async ({ s, a, dogru, secYolu, kaydetYolu, bekle, resim, fs, os, path, veri }) => {
+  const g = process.env.VIDEO, gercek = process.env.GERCEK === '1'; dogru(!!g && fs.existsSync(g), 'deneme videosu var');
+  if (!gercek) { fs.mkdirSync(veri + '/model', { recursive: true }); fs.closeSync(fs.openSync(veri + '/model/ggml-small-q5_1.bin', 'w')); fs.truncateSync(veri + '/model/ggml-small-q5_1.bin', 180e6); }
+  await resim(1); await secYolu(g); await s.click('#bosluk [data-i=sec]'); await s.waitForSelector('#duzen:not([hidden])'); await bekle(1000); await resim(2); await s.selectOption('#dil', process.env.DIL || 'tr'); await s.click('[data-i=dok]'); await s.waitForSelector('.s', { timeout: 900000 });
+  const m = (await s.locator('.s textarea').evaluateAll(l => l.map(x => x.value))).join(' '); dogru(new RegExp(process.env.BEKLE || 'şehir', 'i').test(m), 'yazı: ' + m); await s.click('[data-i="git/0"]'); await s.evaluate('v.currentTime=1'); await bekle(500); dogru((await s.innerText('#alt')).length > 2, 'altyazı videonun üstünde görünüyor'); await resim(3);
+  const r = path.join(os.tmpdir(), 'nova-ş.srt'); await kaydetYolu(r); await s.click('#bSrt'); await bekle(600); dogru(/00:00:0\d,\d{3} -->/.test(fs.readFileSync(r, 'utf8')), 'SRT kaydedildi'); const c = path.join(os.tmpdir(), 'nova altyazılı.mp4'); await kaydetYolu(c); await s.click('#bKay'); await s.waitForSelector('#ilerleme:not([open])', { state: 'attached', timeout: 120000 }); await bekle(1500); dogru(fs.existsSync(c) && fs.statSync(c).size > 5000, 'altyazılı video kaydedildi');
+};

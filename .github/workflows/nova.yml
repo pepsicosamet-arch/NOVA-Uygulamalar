@@ -39,6 +39,9 @@ jobs:
             uygulamalar/NovaTemizlik
             uygulamalar/NovaYedek
             uygulamalar/NovaSifre
+            uygulamalar/NovaKasa
+            uygulamalar/NovaRandevu
+            uygulamalar/NovaMenu
           persist-credentials: false
       - id: l
         env:
@@ -55,7 +58,7 @@ jobs:
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaAI": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
                  "NovaGeriSayim": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
-                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre".split()},  # bu depoda, NovaOrtak ile
+                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre NovaKasa NovaRandevu NovaMenu".split()},  # bu depoda, NovaOrtak ile
                  "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
@@ -150,6 +153,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash araclar/kur.sh "${{ matrix.u.klasor }}" is; cd is; mkdir -p araclar
+          if [ -f program.asar ]; then npx --yes @electron/asar extract program.asar p; cp -r p/. .; rm -rf p program.asar; fi
           if [ "$EXE" = NOVA-Ekran ] || [ "$EXE" = NOVA-Altyazi ]; then
             (mkdir ../ff; cd ../ff; npm init -y > /dev/null; npm install ffmpeg-static)
             cp ../ff/node_modules/ffmpeg-static/ffmpeg.exe araclar/; cp ../ff/node_modules/ffmpeg-static/LICENSE araclar/FFMPEG-LISANS.txt

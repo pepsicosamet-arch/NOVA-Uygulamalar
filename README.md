@@ -2,7 +2,7 @@
 
 # NOVA
 
-32 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
+35 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
 
 ## İndir
 
@@ -40,6 +40,9 @@ Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir.
 | <img src="launcher/web/simge/temizlik.png" width="36"> | [NOVA Temizlik](uygulamalar/NovaTemizlik) | Çöp ve kopya dosya temizliği |
 | <img src="launcher/web/simge/yedek.png" width="36"> | [NOVA Yedek](uygulamalar/NovaYedek) | Her gün otomatik yedek |
 | <img src="launcher/web/simge/sifre.png" width="36"> | [NOVA Şifre](uygulamalar/NovaSifre) | Kilitli şifre kasası |
+| <img src="launcher/web/simge/kasa.png" width="36"> | [NOVA Kasa](uygulamalar/NovaKasa) | Satış, stok ve veresiye defteri (7 gün deneme, sonra lisans) |
+| <img src="launcher/web/simge/randevu.png" width="36"> | [NOVA Randevu](uygulamalar/NovaRandevu) | Berber, kuaför ve klinik takvimi (7 gün deneme, sonra lisans) |
+| <img src="launcher/web/simge/menu.png" width="36"> | [NOVA Menü](uygulamalar/NovaMenu) | Karekodlu kafe ve lokanta menüsü (7 gün deneme, sonra lisans) |
 | <img src="launcher/web/simge/gerisayim.png" width="36"> | [NOVA Geri Sayım](uygulamalar/NovaGeriSayim) | Geri sayım, ekran koruyucu ve kilit ekranı |
 | <img src="launcher/web/simge/novaai.png" width="36"> | [NOVA AI](uygulamalar/NovaAI) | Holografik sesli yapay zekâ |
 | <img src="launcher/web/simge/asistan.png" width="36"> | [NOVA Asistan](https://github.com/pepsicosamet-arch/NOVA) | Türkçe konuşan sesli asistan |

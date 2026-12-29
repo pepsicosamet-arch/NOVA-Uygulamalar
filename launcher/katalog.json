@@ -1,6 +1,6 @@
 {
  "tarih": "2026-12-24T23:45:20Z",
- "launcher": "1.9.1",
+ "launcher": "1.10.0",
  "uygulamalar": [
   {
    "id": "foto",
@@ -365,6 +365,48 @@
    "aciklama": "Kamera karşısında metin okuma",
    "exe": "NOVA-Prompter.exe",
    "paket": "NOVA-Prompter",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "kasa",
+   "ad": "NOVA Kasa",
+   "klasor": "NovaKasa",
+   "tur": "i",
+   "aciklama": "Satış, stok ve veresiye defteri",
+   "exe": "NOVA-Kasa.exe",
+   "paket": "NOVA-Kasa",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "randevu",
+   "ad": "NOVA Randevu",
+   "klasor": "NovaRandevu",
+   "tur": "i",
+   "aciklama": "Berber, kuaför ve klinik takvimi",
+   "exe": "NOVA-Randevu.exe",
+   "paket": "NOVA-Randevu",
+   "surum": "",
+   "boyut": 0,
+   "url": "",
+   "sha256": "",
+   "dis": true
+  },
+  {
+   "id": "menu",
+   "ad": "NOVA Menü",
+   "klasor": "NovaMenu",
+   "tur": "i",
+   "aciklama": "Karekodlu kafe ve lokanta menüsü",
+   "exe": "NOVA-Menu.exe",
+   "paket": "NOVA-Menu",
    "surum": "",
    "boyut": 0,
    "url": "",

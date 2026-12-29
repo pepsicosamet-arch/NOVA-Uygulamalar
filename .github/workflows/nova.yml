@@ -39,6 +39,7 @@ jobs:
             uygulamalar/NovaTemizlik
             uygulamalar/NovaYedek
             uygulamalar/NovaSifre
+            uygulamalar/NovaMail
             uygulamalar/NovaKasa
             uygulamalar/NovaRandevu
             uygulamalar/NovaMenu
@@ -58,7 +59,7 @@ jobs:
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaAI": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
                  "NovaGeriSayim": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
-                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre NovaKasa NovaRandevu NovaMenu".split()},  # bu depoda, NovaOrtak ile
+                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre NovaMail NovaKasa NovaRandevu NovaMenu".split()},  # bu depoda, NovaOrtak ile
                  "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()

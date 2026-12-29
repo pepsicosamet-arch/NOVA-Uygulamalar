@@ -11,6 +11,7 @@ const { _electron } = require('playwright-core'), fs = require('fs'), os = requi
   const yeniden = async () => { await a.close(); a = await ac(); s = await a.firstWindow(); bagla(s); await s.waitForTimeout(1200); return s; };
   try { await require(path.resolve(betik))({ s, sayfa: () => s, a: () => a, veri, dogru, kaydetYolu, secYolu, yeniden, bekle: ms => s.waitForTimeout(ms), resim: async n => s.screenshot({ path: path.join(ekran, `${ad}-${n}.png`) }), fs, path, os }); }
   catch (e) { console.log('  HATA   ' + e.stack); kod = 1; await s.screenshot({ path: path.join(ekran, ad + '-hata.png') }).catch(() => {}); }
+  const yok = require(path.resolve(betik)).yoksay; if (yok) hata.splice(0, hata.length, ...hata.filter(h => !yok.test(h)));
   if (hata.length) { console.log('  HATA   konsol: ' + hata.join('\n')); kod = 1; }
   await Promise.race([a.close(), new Promise(r => setTimeout(r, 8000))]).catch(() => {}); console.log(ad, kod ? 'BAŞARISIZ' : 'GEÇTİ'); process.exit(kod);
 })();

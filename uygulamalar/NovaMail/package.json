@@ -1,1 +1,1 @@
-{"name":"nova-mail","productName":"NOVA Mail","version":"1.0.0","author":"Samet Şahin","main":"ortak/ana.js","nova":{"en":1360,"boy":840,"enAz":980},"dependencies":{"imapflow":"2.15.3","mailparser":"3.15.17","nodemailer":"11.4.1"}}
+{"name":"nova-mail","productName":"NOVA Mail","version": "1.1.0","author":"Samet Şahin","main":"ortak/ana.js","nova":{"en":1360,"boy":840,"enAz":980},"dependencies":{"imapflow":"2.15.3","mailparser":"3.15.17","nodemailer":"11.4.1"}}

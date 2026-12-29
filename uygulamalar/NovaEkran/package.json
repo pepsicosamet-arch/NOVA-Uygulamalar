@@ -1,1 +1,1 @@
-{"name":"nova-ekran","productName":"NOVA Ekran","version":"1.0.0","author":"Samet Şahin","main":"ortak/ana.js","nova":{"en":1080,"boy":760,"arkaplan":true,"izin":["media","display-capture"]}}
+{"name":"nova-ekran","productName":"NOVA Ekran","version":"1.0.1","author":"Samet Şahin","main":"ortak/ana.js","nova":{"en":1080,"boy":760,"arkaplan":true,"izin":["media","display-capture"]}}

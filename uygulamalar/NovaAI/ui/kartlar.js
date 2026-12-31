@@ -27,7 +27,13 @@ const Kart = (() => {
     if (!D.ayar.kartlar || uykuda) return; clearTimeout(t); const k = $('kart'); k.replaceChildren(el('div', { className: 'kBas' }, el('h2', { textContent: baslik }), el('button', { textContent: 'Kapat', onclick: sil })), ...govde); k.hidden = false; k.scrollTop = 0; document.body.classList.add('kartli'); k.style.animation = 'none'; k.offsetWidth; k.style.animation = ''; kur(sure);
   }
   const kur = (s) => { clearTimeout(t); t = setTimeout(() => (ustunde ? kur(4) : sil()), s * 1000); }, sil = () => { clearTimeout(t); $('kart').hidden = true; document.body.classList.remove('kartli'); };
+  // Tarama efekti: çubuk dolar, sonra cevap belirir
+  function tarama(s) {
+    const c = el('p', { className: 'kBuyuk kCevap', textContent: s.cevap }), g = el('div', { className: 'kTara', 'aria-hidden': 'true' }, ...Array.from({ length: 28 }, (_, i) => el('i', { style: `--i:${i}` })));
+    ciz(s.soz.charAt(0).toLocaleUpperCase('tr') + s.soz.slice(1), s.tarama ? [g, c, el('p', { className: 'sonuk', textContent: 'Canlandırma, gerçek ölçüm değildir' })] : [c], 18);
+  }
   function goster({ ad, sonuc }) {
+    if (ad === 'ozel_komut') return tarama(sonuc);
     if (!sonuc) return; if (sonuc.hata) { if (!/vazgeçti|onaylamadı/.test(sonuc.hata)) ciz('Olmadı', [el('p', { textContent: String(sonuc.hata).slice(0, 260) })], 14); return; }
     const f = Object.hasOwn(B, ad) && B[ad]; if (!f) return; try { const r = f(sonuc); if (r && r.length > 1) ciz(r[0], r.slice(1)); } catch { /* beklenmeyen veri: kart çizilmez */ }
   }

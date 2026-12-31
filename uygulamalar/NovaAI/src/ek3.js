@@ -75,6 +75,7 @@ function yedekYukle(metin, depo, defter) {
   if (a.karakterler) { const t = {}; for (const [k, v] of Object.entries(depo.ayar.karakterler)) { const g = a.karakterler[k] || {}; t[k] = { ...v, ad: str(g.ad === 'ŞAHİN' ? 'NOVA' : g.ad || v.ad, 16), huy: str(g.huy || v.huy, 600), ses: /^\w{2,20}$/.test(g.ses) ? g.ses : v.ses, renk: /^#[\da-f]{6}$/i.test(g.renk) ? g.renk : v.renk }; } a.karakterler = t; }
   if (a.karakter && !depo.ayar.karakterler[a.karakter]) delete a.karakter;
   if (a.rutinler) a.rutinler = dizi(a.rutinler).slice(0, 30).map((r) => ({ id: id(r.id), ad: str(r.ad, 30), komut: str(r.komut, 500), saat: /^\d\d:\d\d$/.test(r.saat) ? r.saat : '', son: '' }));
+  if (a.ozelKomutlar) a.ozelKomutlar = require('./komut').komutTemiz(a.ozelKomutlar);
   if (a.paneller) a.paneller = Object.fromEntries(Object.keys(depo.ayar.paneller).map((k) => [k, a.paneller[k] !== false]));
   depo.ayarla(a);
   // Eldekiler silinmez, yedekte olup burada olmayanlar eklenir

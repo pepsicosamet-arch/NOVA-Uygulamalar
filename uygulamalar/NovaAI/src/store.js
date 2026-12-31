@@ -20,6 +20,10 @@ const VARSAYILAN = {
   suHatirlat: 0, molaHatirlat: 0, arkaPlanda: true, acilistaBaslat: false, hikaye: true,
   kartlar: true, kalite: 'oto', yaziBoyu: 1, panelGizli: false, sohbetGizli: true, yaziAlani: false, acilistaDinle: false, gonderBekle: 6, sohbetKaydet: true, tercuman: '', haberAdresi: 'https://www.trthaber.com/sondakika.rss',
   paneller: { hava: true, kur: true, haber: true, sistem: true, takvim: true, defter: true, kayit: true },
+  ozelKomutlar: [
+    { id: 'beyin', soz: 'beyni kontrol et', cevap: 'Farklı beyin anatomisi algılandı.', tarama: true },
+    { id: 'zehir', soz: 'vücut zehirlenme', cevap: '%38', tarama: true },
+  ],
   rutinler: [
     { id: 'gunaydin', ad: 'Günaydın', komut: 'Günaydın. Günlük özetimi kısaca anlat.', saat: '', son: '' },
     { id: 'kur', ad: 'Döviz', komut: 'Dolar ve euro bugün ne kadar?', saat: '', son: '' },

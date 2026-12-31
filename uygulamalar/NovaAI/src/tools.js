@@ -283,6 +283,7 @@ if($p -eq [uint32]$env:BEN){'BEN';exit}
     bilgisayar_durumu: () => sistem(),
     ...ek.A,
     ...require('./ek2').ek2Araclar({ ...ctx, ac: async (u) => { await shell.openExternal(u); return ''; }, whatsapp }),
+    ...require('./komut').komutArac(ctx),
     ...require('./ek3').ek3Araclar({ ...ctx, hava: havaGetir, rapor: async (konu, metin) => { await A.belge_olustur({ tur: 'word', ad: konu.slice(0, 60), icerik: '# ' + konu + '\n' + metin }, true); return 'Word raporu Belgeler, NOVA AI klasöründe.'; } }),
   };
   return {
@@ -296,4 +297,4 @@ if($p -eq [uint32]$env:BEN){'BEN';exit}
     odak: ek.odak, kapat: () => { ek.kapat(); A.sayac_iptal(); },
   };
 }
-module.exports = { TANIMLAR: [...TANIMLAR, ...require('./ek').TANIMLAR, ...require('./ek2').TANIMLAR, ...require('./ek3').TANIMLAR], aracKutusu, havaGetir, sistem };
+module.exports = { TANIMLAR: [...TANIMLAR, ...require('./ek').TANIMLAR, ...require('./ek2').TANIMLAR, ...require('./ek3').TANIMLAR, ...require('./komut').TANIMLAR], aracKutusu, havaGetir, sistem };

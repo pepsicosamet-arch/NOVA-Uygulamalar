@@ -8,6 +8,7 @@ const { Beyin } = require('./brain');
 const { aracKutusu, havaGetir, sistem } = require('./tools');
 const { Telefon } = require('./phone');
 const { sina, yedekAl, yedekYukle } = require('./ek3');
+const { komutTemiz } = require('./komut');
 const { vcfOku } = require('./ek2');
 const { Defter, kurGetir, haberGetir } = require('./ek');
 
@@ -73,7 +74,7 @@ function mini(ac) {
   yolla('mini', !!miniOnce);
 }
 function ayarUygula(d) {
-  const o = () => JSON.stringify([depo.ayar.karakter, depo.ayar.karakterler, depo.ayar.sadeceAdim, depo.ayar.canliModel, depo.ayar.tercuman]), eski = o();
+  const o = () => JSON.stringify([depo.ayar.karakter, depo.ayar.karakterler, depo.ayar.sadeceAdim, depo.ayar.canliModel, depo.ayar.tercuman, depo.ayar.ozelKomutlar]), eski = o(); if (d.ozelKomutlar) d.ozelKomutlar = komutTemiz(d.ozelKomutlar);
   depo.ayarla(d);
   if ('acilistaBaslat' in d && app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!d.acilistaBaslat, args: ['--gizli'] });
   if ('sohbetKaydet' in d) depo.sohbetYaz();

@@ -1,0 +1,22 @@
+name: NOVA Ada denemesi
+on: { push: { branches: [nova-ada] } }
+permissions: { contents: read }
+jobs:
+  dene:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "uygulamalar/NovaOrtak\nuygulamalar/NovaAda\naraclar", persist-credentials: false }
+      - run: |
+          bash araclar/kur.sh NovaAda is; cd is; mkdir -p araclar; bash derle.sh "$PWD/araclar/nova-ada-yardimci.exe"; ls -la araclar
+          npm install --save-dev electron@45.8.2 electron-builder@latest
+          npx electron-builder --win dir --x64 --publish never --config ../araclar/ortak-yapi.json -c.win.executableName=NOVA-Ada
+          cd ..; mv is/dist/win-unpacked paket; ls paket/resources/araclar
+      - run: |
+          mkdir -p ekran d; (cd d; npm init -y > /dev/null; npm install playwright-core)
+          GERCEK=1 NODE_PATH="$(cygpath -w "$PWD/d/node_modules")" node araclar/dene.cjs paket/NOVA-Ada.exe - araclar/denemeler/NovaAda.cjs ekran
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ekran, path: ekran, if-no-files-found: ignore }

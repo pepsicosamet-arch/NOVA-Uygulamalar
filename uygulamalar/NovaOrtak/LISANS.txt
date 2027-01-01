@@ -1,6 +1,6 @@
 Bu program Samet Şahin tarafından yapılmıştır.
 © 2026 Samet Şahin. Tüm hakları saklıdır.
-Depo kökündeki MIT ve Apache-2.0 lisansları NOVA Kapak, NOVA Prompter, NOVA Temizlik, NOVA Yedek, NOVA Şifre, NOVA Altyazı, NOVA Ekran, NOVA Mail, NOVA Kasa, NOVA Randevu, NOVA Menü ve ortak dosyaları için geçerli değildir.
+Depo kökündeki MIT ve Apache-2.0 lisansları NOVA Kapak, NOVA Prompter, NOVA Temizlik, NOVA Yedek, NOVA Şifre, NOVA Altyazı, NOVA Ekran, NOVA Mail, NOVA Kasa, NOVA Randevu, NOVA Menü, NOVA Ada ve ortak dosyaları için geçerli değildir.
 
 Kullanılan açık kaynak bileşenler: Electron (MIT), Unbounded ve Figtree yazı tipleri (SIL OFL 1.1).
 NOVA Kasa, NOVA Randevu ve NOVA Menü 7 gün ücretsiz denenir, sonra lisans anahtarı gerekir. NOVA Menü qrcode (MIT) kullanır.

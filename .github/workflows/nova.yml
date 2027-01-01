@@ -33,6 +33,7 @@ jobs:
             uygulamalar/NovaAI/src
             uygulamalar/NovaGeriSayim
             uygulamalar/NovaKapak
+            uygulamalar/NovaAda
             uygulamalar/NovaAltyazi
             uygulamalar/NovaEkran
             uygulamalar/NovaPrompter
@@ -59,7 +60,7 @@ jobs:
                  "NovaYapayZeka": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),
                  "NovaAI": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
                  "NovaGeriSayim": ("electron", "package.json", r'"version":\s*"([\d.]+)"'),  # bu depoda
-                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre NovaMail NovaKasa NovaRandevu NovaMenu".split()},  # bu depoda, NovaOrtak ile
+                 **{a: ("ortak", "package.json", r'"version":\s*"([\d.]+)"') for a in "NovaAda NovaKapak NovaAltyazi NovaEkran NovaPrompter NovaTemizlik NovaYedek NovaSifre NovaMail NovaKasa NovaRandevu NovaMenu".split()},  # bu depoda, NovaOrtak ile
                  "NovaGuard": ("python", "novaguard/config.py", r'APP_VERSION = "([\d.]+)"'),  # bu depoda
                  "NOVA": ("python", "novaapp/__init__.py", r'VERSION = "([\d.]+)"')}
           cek = lambda a: ur.urlopen(a, timeout=30).read().decode()
@@ -166,6 +167,7 @@ jobs:
             mkdir araclar/whisper; cp "$w"/whisper-cli.exe "$w"/*.dll araclar/whisper/; rm -f araclar/whisper/SDL2.dll
             curl -fsSL --retry 4 -o araclar/whisper/LISANS.txt https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/LICENSE; rm -rf w w.zip
           fi
+          if [ "$EXE" = NOVA-Ada ]; then bash derle.sh "$PWD/araclar/nova-ada-yardimci.exe"; fi
           npm install --save-dev electron@45.8.2 electron-builder@latest
           npx electron-builder --win dir --x64 --publish never --config ../araclar/ortak-yapi.json -c.win.executableName="$EXE"
           cp ortak/LISANS.txt dist/win-unpacked/; cd ..; mv is/dist/win-unpacked paket; ls paket paket/resources

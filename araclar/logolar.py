@@ -38,6 +38,7 @@ L = {
 "malzeme": ("#7c7f8c", "#3a3c47", f'<path d="M128 50a78 78 0 0 1 72 48H56a78 78 0 0 1 72-48z" {W}/><path d="M51.6 110h152.800a78 78 0 0 1 0 36H51.600a78 78 0 0 1 0-36z" {o(.7)}/><path d="M56 158h144a78 78 0 0 1-144 0z" {o(.42)}/>'),
 "kesim": ("#d9512c", "#7f2410", f'<path d="M64 54h104L54 168V64a10 10 0 0 1 10-10z" {W}/><path d="M202 88v104a10 10 0 0 1-10 10H88z" {o(.55)}/>'),
 "atolye": ("#5063d8", "#263089", f'<path d="M98 76L48 128l50 52" fill="none" stroke="url(#w)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 76l50 52-50 52" fill="none" stroke="url(#w)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M142 66l-28 124" stroke="url(#w)" stroke-width="20" stroke-linecap="round" opacity=".55"/>'),
+"ada": ("#7a5cff", "#35208f", f'<path d="M52 52h152v6a42 42 0 0 1-42 42H94a42 42 0 0 1-42-42z" {W}/><rect x="52" y="156" width="152" height="48" rx="20" {o(.42)}/><circle cx="86" cy="180" r="11" {W}/><circle cx="128" cy="180" r="11" {W}/><circle cx="170" cy="180" r="11" {W}/>'),
 }
 NOVA = ("#f2643d", "#8f1f1a", f'<path d="M54 64a10 10 0 0 1 10-10h32v148H64a10 10 0 0 1-10-10z" {W}/><path d="M160 54h32a10 10 0 0 1 10 10v128a10 10 0 0 1-10 10h-32z" {W}/><path d="M96 54l64 104v44L96 98z" {o(.55)}/>')
 

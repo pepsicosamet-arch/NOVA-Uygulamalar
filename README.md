@@ -2,7 +2,7 @@
 
 # NOVA
 
-36 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
+37 masaüstü uygulaması ve hepsini kuran NOVA Launcher, tek projede.
 
 ## İndir
 
@@ -37,6 +37,7 @@ Dosyalar dijital imzalı değildir, Windows uyarı gösterebilir.
 | <img src="launcher/web/simge/altyazi.png" width="36"> | [NOVA Altyazı](uygulamalar/NovaAltyazi) | Videodan otomatik altyazı |
 | <img src="launcher/web/simge/ekran.png" width="36"> | [NOVA Ekran](uygulamalar/NovaEkran) | Ekran, kamera ve ses kaydı |
 | <img src="launcher/web/simge/prompter.png" width="36"> | [NOVA Prompter](uygulamalar/NovaPrompter) | Kamera karşısında metin okuma |
+| <img src="launcher/web/simge/ada.png" width="36"> | [NOVA Ada](uygulamalar/NovaAda) | Ekranın üstünde çentik, altında dock |
 | <img src="launcher/web/simge/temizlik.png" width="36"> | [NOVA Temizlik](uygulamalar/NovaTemizlik) | Çöp ve kopya dosya temizliği |
 | <img src="launcher/web/simge/yedek.png" width="36"> | [NOVA Yedek](uygulamalar/NovaYedek) | Her gün otomatik yedek |
 | <img src="launcher/web/simge/sifre.png" width="36"> | [NOVA Şifre](uygulamalar/NovaSifre) | Kilitli şifre kasası |

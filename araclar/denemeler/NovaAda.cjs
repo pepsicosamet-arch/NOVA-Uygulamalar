@@ -1,7 +1,7 @@
 // GERCEK=1 iken Windows'ta gerçek yardımcıyla, yoksa sahte yardımcıyla dener.
 module.exports = async ({ s, a, dogru, bekle, fs, path, os, yeniden }) => {
   const G = !!process.env.GERCEK, ekran = process.argv[5] || '.', pen = async k => { for (let i = 0; i < 40; i++) { const p = a().windows().find(w => w.url().includes(k + '.html')); if (p) return p; await bekle(250); } throw Error(k + ' penceresi yok'); };
-  const cek = (p, n) => p.screenshot({ path: path.join(ekran, `NovaAda-${n}.png`) }), ada = await pen('ada'), dock = await pen('dock'), hata = []; for (const p of [ada, dock]) { p.on('pageerror', e => hata.push(String(e))); } await bekle(3500); await ada.evaluate('fareIcinde=true');
+  s = await pen('index'); const cek = (p, n) => p.screenshot({ path: path.join(ekran, `NovaAda-${n}.png`) }), ada = await pen('ada'), dock = await pen('dock'), hata = []; for (const p of [ada, dock]) { p.on('pageerror', e => hata.push(String(e))); } await bekle(3500); await ada.evaluate('fareIcinde=true');
   const h = await ada.evaluate("cagir('hepsi')"), t = await ada.evaluate("cagir('tani')"); console.log(JSON.stringify({ ...h, muzik: h.muzik && { ...h.muzik, kapak: (h.muzik.kapak || '').length } }), JSON.stringify(t.uyarilar), t.pencere.l.map(x => [x.a, x.b, x.p].join(' | ')).join('; '));
   dogru((await s.evaluate("cagir('ayar')")).yardimci, 'yardımcı çalışıyor'); dogru(t.pencere.l.length > 0, 'açık pencereler: ' + t.pencere.l.length); await cek(ada, 'kapali'); await cek(dock, 'dock');
   for (const k of ['ana', 'takvim', 'raf', 'not', 'sayac', 'yz']) { await ada.evaluate(k => ac(k), k); await bekle(700); await cek(ada, k); }

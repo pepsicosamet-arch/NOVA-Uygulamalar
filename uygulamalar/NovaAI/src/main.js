@@ -33,6 +33,8 @@ let defter, miniOnce = null, haberler = [];
 let win, tepsi, depo, beyin, kutu, telefon, cikiyor = false, soyledi = false;
 const yolla = (k, v) => { if (win && !win.isDestroyed()) win.webContents.send(k, v); };
 const goster = () => { if (win.isMinimized()) win.restore(); win.show(); win.focus(); };
+const ac = () => { const gizliydi = !win.isVisible(); goster(); if (gizliydi) yolla('acilis'); }; // simgeden yeniden açılış
+const sarkiKare = () => win.webContents.mainFrame.framesInSubtree.find((k) => /^https:\/\/www\.youtube\.com\/embed\//.test(k.url));
 
 function bildir(baslik, metin) {
   yolla('bildirim', { baslik, metin });
@@ -57,7 +59,7 @@ function kameraAl() {
   });
 }
 const kimlik = () => depo.ayar.karakterler[depo.ayar.karakter];
-const durum = () => ({ ayar: depo.ayar, hafiza: depo.hafiza, takvim: depo.takvim.filter((k) => !k.bitti), gecmis: depo.gecmis.slice(-80), sayaclar: kutu.sayaclar(), odak: kutu.odak(), listeler: defter.listeler, notlar: defter.notlar.slice(0, 200), kisiler: defter.kisiler, uyku: !!beyin.uyku, pinVar: !!depo.gizli.pin, anahtarVar: !!depo.anahtar('gemini'), yedekVar: !!depo.anahtar('yedek'), modeller: beyin.modeller, surum: app.getVersion(), telefon: telefon.adres || null });
+const durum = () => ({ gizliBasladi: process.argv.includes('--gizli') && !win.isVisible(), ayar: depo.ayar, hafiza: depo.hafiza, takvim: depo.takvim.filter((k) => !k.bitti), gecmis: depo.gecmis.slice(-80), sayaclar: kutu.sayaclar(), odak: kutu.odak(), listeler: defter.listeler, notlar: defter.notlar.slice(0, 200), kisiler: defter.kisiler, uyku: !!beyin.uyku, pinVar: !!depo.gizli.pin, anahtarVar: !!depo.anahtar('gemini'), yedekVar: !!depo.anahtar('yedek'), modeller: beyin.modeller, surum: app.getVersion(), telefon: telefon.adres || null });
 
 let gonderBekleyen = null, webSon = null;
 function gonderOnay(k) { // kart ekranda geri sayar; pencere cevap vermezse gönderilmez
@@ -101,7 +103,7 @@ function pencere() {
   });
 }
 
-app.on('second-instance', () => win && goster());
+app.on('second-instance', () => win && ac());
 app.on('before-quit', () => { cikiyor = true; });
 app.on('window-all-closed', () => app.quit());
 app.on('will-quit', () => { globalShortcut.unregisterAll(); telefon?.kapat(); kutu?.kapat(); });
@@ -116,9 +118,12 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_w, izin, cb, d) => cb(izin === 'media' && bizim(d.requestingUrl)));
   session.defaultSession.setPermissionCheckHandler((_w, izin, k) => izin === 'media' && bizim(k));
 
+  // YouTube, gömülü oynatıcıyı açan programın kimliğini Referer başlığında ister
+  session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://www.youtube.com/embed/*'] }, (d, cb) => cb({ requestHeaders: { ...d.requestHeaders, Referer: 'https://com.sametsahin.novaai/' } }));
+
   depo = new Depo(app.getPath('userData'), safeStorage);
   defter = new Defter(depo); beyin = new Beyin(depo);
-  kutu = aracKutusu({ depo, app, shell, sor: (p, t) => beyin.sor(p, t), ekran: ekranAl, kamera: kameraAl, bildir, degisti: () => yolla('veri', durum()), defter, onay, gonderOnay, one: goster, web: (s) => { webSon = s; yolla('web', s); }, radyo: (r) => yolla('radyo', r), uyu: () => setTimeout(() => beyin.uyu(), beyin.istek ? 4000 : 300), pano: clipboard, uygula: (d) => setTimeout(() => ayarUygula(d), beyin.istek ? 2500 : 0) });
+  kutu = aracKutusu({ depo, app, shell, sor: (p, t) => beyin.sor(p, t), ekran: ekranAl, kamera: kameraAl, bildir, degisti: () => yolla('veri', durum()), defter, onay, gonderOnay, one: goster, web: (s) => { webSon = s; yolla('web', s); }, radyo: (r) => yolla('radyo', r), sarki: (v) => yolla('sarki', v), uyu: () => setTimeout(() => beyin.uyu(), beyin.istek ? 4000 : 300), pano: clipboard, uygula: (d) => setTimeout(() => ayarUygula(d), beyin.istek ? 2500 : 0) });
   beyin.calistir = (a, g) => kutu.calistir(a, g);
   for (const o of ['durum', 'mesaj', 'altyazi', 'ses', 'sesBitti', 'sus', 'arac', 'hata', 'bilgi', 'uyku', 'aracSonuc']) beyin.on(o, (v) => yolla(o, v));
   telefon = new Telefon((t) => beyin.yaz(t, null, 'telefon'), kimlik);
@@ -130,6 +135,7 @@ app.whenReady().then(() => {
   });
   al('durum', durum);
   al('ayarla', ayarUygula);
+  al('sarki', (ses) => sarkiKare()?.executeJavaScript(`(() => { const v = document.querySelector('video'); if (v) v.volume = ${Math.min(1, Math.max(0, Number(ses) || 0))}; return { calar: !!v && !v.paused && v.currentTime > 0, bitti: !!v && v.ended, hata: !!document.querySelector('.ytp-error') }; })()`) ?? null);
   al('sina', async (ad) => { if (ad === 'whatsapp') { if (await kutu.whatsappVar()) return 'WhatsApp programı kurulu'; throw new Error('Kurulu değil. Microsoft Store’dan WhatsApp’ı kurup giriş yapın.'); } return sina(ad, { depo, beyin, hava: havaGetir }); });
   al('yedekAl', async () => { const r = await dialog.showSaveDialog(win, { title: 'Yedeği kaydet', defaultPath: path.join(app.getPath('documents'), `NOVA-AI-yedek-${new Date().toLocaleDateString('sv-SE')}.json`), filters: [{ name: 'NOVA AI yedeği', extensions: ['json'] }] }); if (r.canceled) return false; require('fs').writeFileSync(r.filePath, yedekAl(depo, defter)); return true; });
   al('yedekYukle', (m) => { yedekYukle(String(m).slice(0, 2e7), depo, defter); beyin.canliYenile(); yolla('veri', durum()); return true; });
@@ -169,12 +175,12 @@ app.whenReady().then(() => {
   al('sayacIptal', () => kutu.calistir('sayac_iptal'));
   al('gecmisSil', () => { depo.gecmisSil(); beyin.baglam = []; depo.pinKur(''); yolla('veri', durum()); });
   al('telefon', async (ac) => { if (!ac) { telefon.kapat(); return null; } const u = await telefon.ac(); return { adres: u, qr: await require('qrcode').toDataURL(u, { margin: 1, width: 520, color: { dark: '#07101cff', light: '#ffffffff' } }) }; });
-  al('ac', (u) => { if (['https://aistudio.google.com/apikey', 'https://console.groq.com/keys'].includes(u)) return shell.openExternal(u); });
+  al('ac', (u) => { if (['https://aistudio.google.com/apikey', 'https://console.groq.com/keys'].includes(u) || /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(u)) return shell.openExternal(u); });
   ipcMain.on('pcm', (_e, b) => beyin.sesGonder(b));
 
   pencere();
-  tepsi = new Tray(nativeImage.createFromPath(IKON).resize({ width: 32, height: 32 })); tepsi.setToolTip('NOVA AI'); tepsi.on('click', goster);
-  tepsi.setContextMenu(Menu.buildFromTemplate([{ label: 'Aç', click: goster }, { label: 'Konuşmaya başla', click: () => { goster(); yolla('kisayol'); } }, { type: 'separator' }, { label: 'Tamamen kapat', click: () => { cikiyor = true; app.quit(); } }]));
+  tepsi = new Tray(nativeImage.createFromPath(IKON).resize({ width: 32, height: 32 })); tepsi.setToolTip('NOVA AI'); tepsi.on('click', ac);
+  tepsi.setContextMenu(Menu.buildFromTemplate([{ label: 'Aç', click: ac }, { label: 'Konuşmaya başla', click: () => { goster(); yolla('kisayol'); } }, { type: 'separator' }, { label: 'Tamamen kapat', click: () => { cikiyor = true; app.quit(); } }]));
   globalShortcut.register('Control+Shift+Space', () => { if (!win.isVisible()) goster(); yolla('kisayol'); });
 
   let su = Date.now(), mola = Date.now();

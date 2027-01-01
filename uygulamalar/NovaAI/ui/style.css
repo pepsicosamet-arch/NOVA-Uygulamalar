@@ -165,3 +165,5 @@ aside section>*,#kutu>*:not(.sahne),#kart>*,#durum,#rutinler,.gonderKart>*{zoom:
 .kSoz{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}.kSoz span{color:var(--s)}
 .kTara{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;height:34px;margin:6px 0 12px}.kTara i{background:color-mix(in srgb,var(--r) 18%,#0000);animation:tara .25s calc(var(--i)*42ms) forwards}@keyframes tara{to{background:var(--r);box-shadow:0 0 12px var(--r)}}.kTara+.kCevap{animation:sol .5s 1.25s both}.kCevap{font-size:clamp(28px,4.4vw,46px)!important}
 .yan .madde input[type=checkbox]{flex:none;width:20px}
+#sarkiKart{position:fixed;right:18px;bottom:18px;z-index:4;width:288px;padding:8px;background:#071019;border:1px solid color-mix(in srgb,var(--r) 45%,#0000)}#sarkiKart[hidden]{display:none}#sarkiKart iframe{display:block;width:100%;height:200px;border:0;background:#000}#sarkiKart .yan{justify-content:space-between;align-items:center;margin-top:4px;color:var(--s)}#sarkiKart .yan button{color:var(--r);min-height:36px;padding:4px 10px}#sarkiYer p{margin:8px 6px 10px}.mini #sarkiKart{opacity:0;pointer-events:none}
+.sarkiBos{height:200px;background:#000}

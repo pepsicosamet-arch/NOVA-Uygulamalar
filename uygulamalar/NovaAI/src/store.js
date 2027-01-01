@@ -20,6 +20,7 @@ const VARSAYILAN = {
   suHatirlat: 0, molaHatirlat: 0, arkaPlanda: true, acilistaBaslat: false, hikaye: true,
   kartlar: true, kalite: 'oto', yaziBoyu: 1, panelGizli: false, sohbetGizli: true, yaziAlani: false, acilistaDinle: false, gonderBekle: 6, sohbetKaydet: true, tercuman: '', haberAdresi: 'https://www.trthaber.com/sondakika.rss',
   paneller: { hava: true, kur: true, haber: true, sistem: true, takvim: true, defter: true, kayit: true },
+  sarkiAcik: true, sarkiAdres: 'https://www.youtube.com/watch?v=LIzPbnIp2QM', sarkiSes: 50,
   ozelKomutlar: [
     { id: 'beyin', soz: 'beyni kontrol et', cevap: 'Farklı beyin anatomisi algılandı.', tarama: true },
     { id: 'zehir', soz: 'vücut zehirlenme', cevap: '%38', tarama: true },

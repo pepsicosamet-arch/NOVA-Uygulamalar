@@ -76,6 +76,7 @@ function yedekYukle(metin, depo, defter) {
   if (a.karakter && !depo.ayar.karakterler[a.karakter]) delete a.karakter;
   if (a.rutinler) a.rutinler = dizi(a.rutinler).slice(0, 30).map((r) => ({ id: id(r.id), ad: str(r.ad, 30), komut: str(r.komut, 500), saat: /^\d\d:\d\d$/.test(r.saat) ? r.saat : '', son: '' }));
   if (a.ozelKomutlar) a.ozelKomutlar = require('./komut').komutTemiz(a.ozelKomutlar);
+  if ('sarkiAdres' in a) a.sarkiAdres = str(a.sarkiAdres, 200); if ('sarkiSes' in a) a.sarkiSes = Math.min(100, Math.max(5, a.sarkiSes || 50));
   if (a.paneller) a.paneller = Object.fromEntries(Object.keys(depo.ayar.paneller).map((k) => [k, a.paneller[k] !== false]));
   depo.ayarla(a);
   // Eldekiler silinmez, yedekte olup burada olmayanlar eklenir

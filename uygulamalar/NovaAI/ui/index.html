@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: mediastream: https:; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob: mediastream: https:; connect-src 'self'; frame-src https://www.youtube.com">
 <title>NOVA AI</title><link rel="stylesheet" href="style.css"></head><body>
 <header id="ust">
   <strong class="marka" id="marka">NOVA AI</strong>
@@ -45,6 +45,7 @@
       <form id="kayitForm"><input id="kBaslik" placeholder="Yeni hatırlatma" aria-label="Başlık" required maxlength="160"><input id="kZaman" type="datetime-local" aria-label="Zaman" required><button>Ekle</button></form></section>
   </aside>
 </main>
+<div id="sarkiKart" hidden><div id="sarkiYer"></div><div class="yan"><span>Açılış şarkısı</span><button id="sarkiKapat">Şarkıyı kapat</button></div></div>
 <div id="perde" hidden><div id="kutu" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="bildirimler" aria-live="assertive"></div>
 <script src="goz.js"></script><script src="plazma.js"></script><script src="kokpit.js"></script><script src="cark.js"></script><script src="kartlar.js"></script><script src="cekirdek.js"></script><script src="hikaye.js"></script><script src="paneller.js"></script><script src="uygulama.js"></script>

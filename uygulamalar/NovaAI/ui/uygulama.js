@@ -171,6 +171,10 @@ function kisiler() {
   f.onchange = async () => { const d = f.files[0]; f.value = ''; if (!d) return; try { h.textContent = `${await C('kisi', 'vcf', await d.text())} kişi aktarıldı.`; yenile(); } catch (e) { h.textContent = e.message; } };
   ac('dar', bas('Kişiler'), el('p', { className: 'sonuk', textContent: MOBIL ? 'Telefon rehberiniz zaten kullanılıyor. Buraya yalnızca rehberde olmayanları ekleyin.' : 'WhatsApp mesajı için kişileri ekleyin. “Annemi 0532… olarak kaydet” de diyebilirsiniz.' }), el('form', { className: 'yan', style: 'margin-top:14px', onsubmit: async (e) => { e.preventDefault(); if (!a.value.trim()) return; try { await C('kisi', 'ekle', a.value, n.value); a.value = n.value = h.textContent = ''; yenile(); } catch (x) { h.textContent = x.message; } } }, a, n, el('button', { className: 'dolu', textContent: 'Ekle' })), h, el('button', { className: 'ince', textContent: 'Telefon rehberinden aktar (.vcf)', style: 'margin-bottom:14px', onclick: () => f.click() }), f, q, l); liste();
 }
+function sarkiAlani() {
+  const h = el('p', { className: 'sonuk', role: 'status', textContent: 'Başka şarkı için YouTube bağlantısını buraya yapıştırın.' });
+  return el('div', { style: 'margin:10px 0' }, el('input', { value: D.ayar.sarkiAdres, maxLength: 200, ariaLabel: 'YouTube bağlantısı', onchange: (e) => { const id = sarkiId(e.target.value.trim()); if (!id) { h.className = 'hatayazi'; h.textContent = 'Bu bir YouTube video bağlantısı değil. Şarkı değişmedi.'; return; } C('ayarla', { sarkiAdres: e.target.value = 'https://www.youtube.com/watch?v=' + id }); h.className = 'sonuk'; h.textContent = 'Şarkı kaydedildi.'; } }), h);
+}
 function komutlarim() {
   const l = D.ayar.ozelKomutlar.map((x) => ({ ...x })), kutu = el('div'), kaydet = () => C('ayarla', { ozelKomutlar: l.map((x) => ({ ...x })) });
   const ciz3 = (odak) => { kutu.replaceChildren(...l.map((x, i) => { const a = (k, o) => el('input', { value: x[k], ...o, onchange: (e) => { x[k] = e.target.value.trim(); kaydet(); } }); return el('div', { className: 'karakter' }, el('label', { className: 'kSoz' }, el('span', { textContent: 'Ben deyince' }), a('soz', { maxLength: 120, placeholder: 'örn. sistem raporu ver' })), el('label', { className: 'kSoz' }, el('span', { textContent: 'Şunu desin' }), a('cevap', { maxLength: 600, placeholder: 'örn. Bütün sistemler çalışıyor efendim' })), el('div', { className: 'yan' }, el('label', { className: 'madde', style: 'flex:1' }, el('input', { type: 'checkbox', checked: x.tarama, onchange: (e) => { x.tarama = e.target.checked; kaydet(); } }), el('span', { textContent: 'Tarama efekti göster' })), el('button', { className: 'ince', textContent: 'Dene', onclick: () => { const y = l[i]; if (!y.soz || !y.cevap) return; kapat(); gonder(y.soz); } }), el('button', { className: 'ince', textContent: 'Sil', onclick: () => { l.splice(i, 1); kaydet(); ciz3(); } }))); }), el('button', { className: 'dolu', textContent: 'Yeni komut', style: 'margin-top:14px', onclick: () => { l.push({ id: crypto.randomUUID().slice(0, 8), soz: '', cevap: '', tarama: false }); ciz3(true); } })); if (odak) kutu.querySelector('.karakter:last-of-type input')?.focus(); };
@@ -191,7 +195,7 @@ function yedekSatiri() {
   return el('div', {}, el('div', { className: 'yan' }, el('button', { className: 'ince', textContent: 'Yedek al', onclick: async () => { try { if (await C('yedekAl')) h.textContent = 'Yedek kaydedildi.'; } catch (e) { h.textContent = e.message; } } }), el('button', { className: 'ince', textContent: 'Yedek yükle', onclick: () => f.click() })), f, h);
 }
 // Uzun ayar listesini başlıklarına göre sekmelere böler
-const SEKME = { 'Genel': ['Gemini anahtarı', 'Siz', 'Hatırlatmalar ve açılış'], 'Görünüm': ['Görünüm', 'Paneller'], 'Konuşma': ['Konuşma', 'Karakterler'], 'WhatsApp': ['WhatsApp'], 'Komutlarım': ['Komutlarım'], 'Rutinler': ['Rutinler'], 'Gizlilik': ['Gizlilik', 'İzinler', 'Hafıza'], 'Yapay zekâ': ['Yapay zekâ modeli'], 'Sistem': ['Sistem kontrolü', 'Yedek', 'Hakkında'] }; let sekme = 'Genel';
+const SEKME = { 'Genel': ['Gemini anahtarı', 'Siz', 'Hatırlatmalar ve açılış'], 'Görünüm': ['Görünüm', 'Paneller'], 'Konuşma': ['Konuşma', 'Karakterler'], 'WhatsApp': ['WhatsApp'], 'Açılış şarkısı': ['Açılış şarkısı'], 'Komutlarım': ['Komutlarım'], 'Rutinler': ['Rutinler'], 'Gizlilik': ['Gizlilik', 'İzinler', 'Hafıza'], 'Yapay zekâ': ['Yapay zekâ modeli'], 'Sistem': ['Sistem kontrolü', 'Yedek', 'Hakkında'] }; let sekme = 'Genel';
 function sekmele(git) {
   const k = $('kutu'), b = k.firstChild, grup = {}; let ad = ''; for (const e of [...k.children].slice(1)) { if (e.tagName === 'H3') ad = e.textContent; (grup[ad] ??= []).push(e); }
   const g = el('div', { className: 'sIc' }), n = el('nav', { className: 'sNav', role: 'tablist' }), sec2 = (s) => { sekme = s; [...n.children].forEach((x) => { x.ariaSelected = x.textContent === s; }); g.replaceChildren(...SEKME[s].flatMap((x) => grup[x] || [])); g.scrollTop = 0; };
@@ -226,6 +230,7 @@ function ayarlar() {
     el('h3', { textContent: 'Gizlilik' }), satir('Sohbet yazıları gizli dursun', 'Göz düğmesiyle geçici olarak açabilirsiniz', el('input', { type: 'checkbox', checked: D.ayar.sohbetGizli, onchange: (e) => { const v = e.target.checked; if (v) { acikMi = false; C('ayarla', { sohbetGizli: true }); } else { e.target.checked = true; pinIste(async () => { await C('ayarla', { sohbetGizli: false }); D = await C('durum'); ayarlar(); }); } } })), satir(MOBIL ? 'Sohbeti telefona kaydet' : 'Sohbeti bilgisayara kaydet', 'Kapalıyken program kapanınca silinir. Kayıtlar şifrelidir', onay('sohbetKaydet')),
     pinSatiri(),
     el('h3', { textContent: 'Paneller' }), ...[['hava', 'Hava'], ['kur', 'Döviz'], ['haber', 'Haberler'], ['sistem', MOBIL ? 'Telefon' : 'Bilgisayar'], ['takvim', 'Takvim'], ['defter', 'Yapılacaklar'], ['kayit', 'Yaklaşanlar']].map(([k, t]) => satir(t, '', el('input', { type: 'checkbox', checked: D.ayar.paneller[k], onchange: (e) => C('ayarla', { paneller: { ...D.ayar.paneller, [k]: e.target.checked } }) }))), satir('Haber adresi (RSS)', 'Kendi haber sitenizin RSS adresini de yazabilirsiniz', yaz('haberAdresi')),
+    el('h3', { textContent: 'Açılış şarkısı' }), satir('Program açılınca şarkı çalsın', 'YouTube’dan çalar, internet gerekir', onay('sarkiAcik')), sarkiAlani(), satir('Şarkının sesi', 'Asistan konuşurken kendiliğinden kısılır', sec('sarkiSes', [[20, 'Çok kısık'], [35, 'Kısık'], [50, 'Orta'], [75, 'Yüksek'], [100, 'En yüksek']], Number)), el('div', { className: 'yan' }, el('button', { className: 'dolu', textContent: 'Şimdi çal', onclick: () => { kapat(); sarkiCal(); } }), el('button', { className: 'ince', textContent: 'Şarkıyı kapat', onclick: sarkiSus })),
     el('h3', { textContent: 'Komutlarım' }), el('p', { className: 'sonuk', textContent: 'Soldaki sözü söyleyince veya yazınca asistan sağdaki cevabı aynen verir. “Bundan sonra … deyince … de” diyerek sesle de öğretebilirsiniz.' }), komutlarim(),
     el('h3', { textContent: 'Rutinler' }), el('p', { className: 'sonuk', textContent: 'Tek düğmeyle çalışan hazır komutlar. ' + (MOBIL ? 'Saat yazarsanız her gün o saatte bildirim gelir, dokununca çalışır.' : 'Saat yazarsanız her gün o saatte kendiliğinden çalışır.') }), rutinler(),
     el('h3', { textContent: 'İzinler' }), MOBIL ? null : satir('Ekrana bakabilsin', 'Görüntü yalnızca siz isteyince Google’a gönderilir', onay('ekranIzni')), satir('Kamerayı kullanabilsin', 'Tek kare çekilir, kamera hemen kapanır', onay('kameraIzni')), MOBIL ? null : satir('Dosyalarımı arayıp okuyabilsin', 'Masaüstü, Belgeler, İndirilenler, Resimler, Müzik, Videolar', onay('dosyaIzni')),
@@ -278,12 +283,33 @@ dinle('altyazi', (a) => { $('altyazi').className = 'altyazi ' + a.kim; $('altyaz
 dinle('arac', (a) => { if (a) { $('durum').textContent = (ARAC[a] || 'Hallediyorum') + '…'; goz.dusun = 1; } else durumYaz(durumAd); });
 $('gozBtn').onclick = () => { if (gizliMi()) pinIste(() => { acikMi = true; gizliYaz(); }); else if (D.ayar.sohbetGizli) { acikMi = false; gizliYaz(); } else C('ayarla', { sohbetGizli: true }); };
 /* Uyku, radyo, web, WhatsApp onayı */
-dinle('uyku', (u) => { uykuda = u.acik; kokpit.uyku = uykuda; document.body.classList.toggle('uyku', uykuda); $('uykuBtn').textContent = uykuda ? 'Uyandır' : 'Uyku'; sus(); if (uykuda) radyoCal(null); durumYaz(canli ? 'dinliyor' : 'bos'); if (MOBIL) Kopru.los(uykuda); if (!canli && !u.sessiz && D.anahtarVar) konus(true); });
+dinle('uyku', (u) => { uykuda = u.acik; kokpit.uyku = uykuda; document.body.classList.toggle('uyku', uykuda); $('uykuBtn').textContent = uykuda ? 'Uyandır' : 'Uyku'; sus(); if (uykuda) { radyoCal(null); sarkiSus(); } durumYaz(canli ? 'dinliyor' : 'bos'); if (MOBIL) Kopru.los(uykuda); if (!canli && !u.sessiz && D.anahtarVar) konus(true); });
 function radyoCal(r) {
   radyo?.pause(); if (radyo) radyo.src = ''; radyo = null; $('radyoBar').hidden = !r; if (!r) return;
   const a = radyo = new Audio(r.adres); a.volume = .8; $('radyoAd').textContent = r.ad; const boz = () => { if (radyo === a) { radyoCal(null); bildirim({ baslik: 'Radyo açılamadı', metin: `${r.ad} şu an yayın vermiyor. Başka bir radyo deneyin.` }); } }; a.onerror = boz; a.play().catch(boz);
 }
-dinle('radyo', radyoCal); $('radyoKapat').onclick = () => radyoCal(null);
+/* Açılış şarkısı: YouTube'un kendi oynatıcısında çalar */
+let sarki = null, sarkiT = 0;
+const sarkiId = (u) => (/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])/.exec(u || '') || [])[1];
+function sarkiSus() { clearInterval(sarkiT); if (MOBIL && sarki) Kopru.sarkiKapat(); sarki = null; $('sarkiYer').replaceChildren(); $('sarkiKart').hidden = true; }
+function sarkiCal() {
+  const id = sarkiId(D.ayar.sarkiAdres); sarkiSus(); if (!id) return; radyoCal(null);
+  // Telefonda oynatıcı ayrı, yetkisiz bir pencerede durur; buradaki kutu yalnızca yerini gösterir
+  const adres = `https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&hl=tr&enablejsapi=1`, bas0 = Date.now();
+  const f = sarki = MOBIL ? el('div', { className: 'sarkiBos' }) : el('iframe', { title: 'Açılış şarkısı', allow: 'autoplay; encrypted-media', referrerPolicy: 'strict-origin-when-cross-origin', src: adres }); let caldi = false, mesgul = false;
+  const olmadi = () => { clearInterval(sarkiT); if (MOBIL) Kopru.sarkiKapat(); $('sarkiYer').replaceChildren(el('p', { textContent: 'Şarkı burada açılamadı. İnternetinizi kontrol edin.' }), el('button', { className: 'ince', textContent: 'YouTube’da aç', onclick: () => { C('ac', 'https://www.youtube.com/watch?v=' + id); sarkiSus(); } })); };
+  f.durum = (r) => { if (sarki !== f) return; if (r.calar) caldi = true; if (r.bitti) sarkiSus(); else if (r.hata) olmadi(); };
+  $('sarkiYer').replaceChildren(f); $('sarkiKart').hidden = false; if (MOBIL) Kopru.sarkiAc(id, D.ayar.sarkiSes);
+  sarkiT = setInterval(async () => {
+    const v = D.ayar.sarkiSes / 100 * (kaynaklar.size || speechSynthesis.speaking ? .2 : canli ? .4 : 1); // konuşurken kısılır
+    if (MOBIL) { const k = f.getBoundingClientRect(), ortulu = !$('perde').hidden || document.body.classList.contains('menu') || Cark.acik(); Kopru.sarkiYer(k.x, k.y, ortulu ? 0 : k.width, k.height, Math.round(v * 100)); return; }
+    if (mesgul) return; mesgul = true; const r = await C('sarki', v).catch(() => null); mesgul = false; if (sarki !== f) return; if (r) f.durum(r); if (sarki === f && !caldi && Date.now() - bas0 > 25000) olmadi();
+  }, 250);
+}
+window.sarkiDurum = (s) => sarki?.durum({ calar: s === 1, bitti: s === 0, hata: s === 9 }); // telefondaki oynatıcıdan gelir
+const acilisSarkisi = () => { if (D.ayar.sarkiAcik && !uykuda) sarkiCal(); };
+dinle('sarki', (v) => (v ? sarkiCal() : sarkiSus())); dinle('acilis', acilisSarkisi); $('sarkiKapat').onclick = sarkiSus;
+dinle('radyo', (r) => { sarkiSus(); radyoCal(r); }); $('radyoKapat').onclick = () => radyoCal(null);
 dinle('aracSonuc', (a) => { if (a.sonuc?.hata) hataYaz(`${a.ad}: ${a.sonuc.hata}`); Kart.goster(a); }); Kart.kur();
 dinle('web', (w) => { Kart.web(w); Panel.veri.web = w; $('webP').hidden = false; $('web').replaceChildren(el('p', { className: 'haberKisa', style: '-webkit-line-clamp:5', textContent: w.cevap.replace(/\*\*|^\s*#+\s*/gm, '') }), el('p', { className: 'sonuk', textContent: w.kaynaklar.length ? `${w.kaynaklar.length} kaynak, görmek için tıklayın` : w.soru })); });
 let gonderT = 0; const gonderBit = (v) => { clearInterval(gonderT); $('gonderKart').hidden = true; document.body.classList.remove('kartgonder'); if (v !== null) C('gonderCevap', v); };
@@ -325,4 +351,4 @@ if (MOBIL) {
   if (!CSS.supports('color', 'color-mix(in srgb,red,blue)')) hata('Telefonunuzun “Android System WebView” bileşeni eski. Play Store’dan güncelleyin.');
 }
 Panel.kur();
-(async () => { D = await C('durum'); ciz(); sohbetCiz(); saat(); setInterval(saat, 1000); sistem(); setInterval(sistem, 4000); hava(); setInterval(hava, 18e5); kurCek(); setInterval(kurCek, 36e5); haberCek(); setInterval(haberCek, 9e5); if (!D.anahtarVar) kurulum(); else if (D.ayar.acilistaDinle && !document.hidden) konus(); })();
+(async () => { D = await C('durum'); ciz(); sohbetCiz(); saat(); setInterval(saat, 1000); sistem(); setInterval(sistem, 4000); hava(); setInterval(hava, 18e5); kurCek(); setInterval(kurCek, 36e5); haberCek(); setInterval(haberCek, 9e5); if (!D.gizliBasladi) acilisSarkisi(); if (!D.anahtarVar) kurulum(); else if (D.ayar.acilistaDinle && !document.hidden && !D.gizliBasladi) konus(); })();

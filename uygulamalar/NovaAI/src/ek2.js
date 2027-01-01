@@ -16,6 +16,7 @@ const TANIMLAR = [
   T('eposta_taslak', 'E-postayı posta programında hazır açar, göndermeyi kullanıcıya bırakır.', { kime: S('Adres; bilinmiyorsa boş'), konu: S('Konu'), metin: S('Metin') }, ['konu', 'metin']),
   T('radyo_cal', 'Canlı radyo açar.', { ad: S('Radyo adı veya tür, örn. TRT Nağme, türkü') }, ['ad']),
   T('radyo_kapat', 'Radyoyu kapatır.'),
+  T('acilis_sarkisi', 'Programın açılış şarkısını çalar veya programda çalan şarkıyı kapatır.', { islem: S('cal veya kapat', ['cal', 'kapat']) }, ['islem']),
   T('namaz_vakti', 'Bugünün namaz vakitleri (Diyanet yöntemi).', { sehir: S('Şehir; söylenmediyse boş') }),
   T('uyku_modu', 'Asistanın kendisi uyur. "Uyku moduna geç", "uyu", "dinlenmeye çekil" denince bunu kullan. Bilgisayarı uyutmak için değildir.'),
 ];
@@ -80,6 +81,7 @@ function ek2Araclar(ctx) {
     kisi_kaydet({ ad, telefon }) { const no = String(telefon).replace(/[^\d+]/g, ''); if (no.length < 7) return { hata: 'Numara eksik.' }; defter.kisiEkle([{ ad: String(ad).trim().slice(0, 80), no }]); ctx.degisti('defter'); return `${ad} kaydedildi.`; },
     async eposta_taslak({ kime, konu, metin }) { const h = await ctx.ac(`mailto:${Q(kime || '').replace(/%40/g, '@')}?subject=${Q(konu)}&body=${Q(metin).replace(/%0A/g, '%0D%0A')}`); return h ? { hata: h } : 'E-posta hazır açıldı, göndermeyi kullanıcı yapacak.'; },
     async radyo_cal({ ad }) { const r = await radyoBul(ad); ctx.radyo(r); return r.ad + ' açılıyor.'; },
+    acilis_sarkisi({ islem }) { ctx.sarki(islem === 'cal'); return islem === 'cal' ? 'Şarkı açılıyor.' : 'Şarkı kapandı.'; },
     radyo_kapat() { ctx.radyo(null); return 'Radyo kapandı.'; },
     async namaz_vakti({ sehir }) {
       sehir = sehir || depo.ayar.sehir; const r = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${Q(sehir)}&country=Turkey&method=13`, { signal: AbortSignal.timeout(10000) }), t = (await r.json().catch(() => ({}))).data?.timings; if (!r.ok || !t?.Fajr) throw new Error('Vakitler alınamadı.');

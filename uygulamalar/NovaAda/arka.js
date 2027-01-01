@@ -24,7 +24,7 @@ module.exports = async o => {
     const sahte = !app.isPackaged && process.env.NOVA_ADA_SAHTE, exe = path.join(app.isPackaged ? process.resourcesPath : o.kok, 'araclar', 'nova-ada-yardimci.exe');
     if (!sahte && !(WIN && fs.existsSync(exe))) return;
     const bas = Date.now(); let kalan = '';
-    yar = spawn(sahte ? process.env.NOVA_ADA_NODE : exe, sahte ? [sahte] : [String(process.pid)], { cwd: os.tmpdir(), windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
+    yar = spawn(sahte ? process.env.NOVA_ADA_NODE : exe, sahte ? [sahte] : [String(process.pid)], { cwd: os.tmpdir(), windowsHide: true, detached: WIN, /* program zorla kapatılsa da yardımcı yaşar, görev çubuğunu geri getirip çıkar */ stdio: ['pipe', 'pipe', 'ignore'] });
     yar.stdin.on('error', () => {}); yar.on('error', e => console.warn(e.message)); yar.stdout.setEncoding('utf8');
     yar.stdout.on('data', d => { const s = (kalan + d).split('\n'); kalan = s.pop(); for (const x of s) if (x.trim()) try { isle(JSON.parse(x)); } catch (e) { console.warn('yardımcı:', e.message); } });
     yar.on('exit', () => { yar = null; if (kapaniyor) return; hataSayi = Date.now() - bas > 60000 ? 0 : hataSayi + 1; if (hataSayi < 5) setTimeout(yardimci, 1500 * (hataSayi + 1)); });

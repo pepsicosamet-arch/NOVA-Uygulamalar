@@ -66,7 +66,7 @@ async function sina_(ad, { depo, beyin, hava }) {
 }
 
 /* Yedek: anahtarlar, PIN ve sohbet bilerek dışarıda bırakılır. */
-const DISARI = new Set(['yedekAdres', 'yedekModel', 'gorunumSurum', 'kurulumBitti', 'acilistaBaslat', 'yaziModeli', 'canliModel', 'tercuman']);
+const DISARI = new Set(['yedekAdres', 'yedekModel', 'gorunumSurum', 'kurulumBitti', 'acilistaBaslat', 'yaziModeli', 'canliModel', 'tercuman', 'robotlar', 'tuyaBolge']);
 function yedekAl(depo, defter) { return JSON.stringify({ tur: 'sahin-ai-yedek', surum: 2, tarih: new Date().toISOString(), ayar: Object.fromEntries(Object.entries(depo.ayar).filter(([k]) => !DISARI.has(k))), hafiza: depo.hafiza, takvim: depo.takvim, listeler: defter.listeler, notlar: defter.notlar, kisiler: defter.kisiler }, null, 1); }
 function yedekYukle(metin, depo, defter) {
   let y; try { y = JSON.parse(metin); } catch { /* aşağıda */ } if (y?.tur !== 'sahin-ai-yedek') throw new Error('Bu dosya NOVA AI yedeği değil.');

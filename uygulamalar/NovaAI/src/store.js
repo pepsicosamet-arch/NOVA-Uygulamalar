@@ -25,6 +25,7 @@ const VARSAYILAN = {
     { id: 'beyin', soz: 'beyni kontrol et', cevap: 'Farklı beyin anatomisi algılandı.', tarama: true },
     { id: 'zehir', soz: 'vücut zehirlenme', cevap: '%38', tarama: true },
   ],
+  robotlar: [], tuyaBolge: 'eu',
   rutinler: [
     { id: 'gunaydin', ad: 'Günaydın', komut: 'Günaydın. Günlük özetimi kısaca anlat.', saat: '', son: '' },
     { id: 'kur', ad: 'Döviz', komut: 'Dolar ve euro bugün ne kadar?', saat: '', son: '' },

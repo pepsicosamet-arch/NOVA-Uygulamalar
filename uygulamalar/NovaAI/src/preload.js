@@ -1,6 +1,6 @@
 'use strict';
 const { contextBridge, ipcRenderer } = require('electron');
-const CAGRI = ['durum', 'ayarla', 'karakterSifirla', 'anahtar', 'yaz', 'canli', 'hava', 'sistem', 'hafizaSil', 'kayitSil', 'kayitEkle', 'sayacIptal', 'gecmisSil', 'telefon', 'ac', 'kur', 'haber', 'haberAc', 'defter', 'rutin', 'odakBitir', 'mini', 'pinKur', 'pinSina', 'uyku', 'gonderCevap', 'webAc', 'kisi', 'sina', 'yedekAl', 'yedekYukle', 'panoYaz', 'sarki'];
+const CAGRI = ['durum', 'ayarla', 'karakterSifirla', 'anahtar', 'yaz', 'canli', 'hava', 'sistem', 'hafizaSil', 'kayitSil', 'kayitEkle', 'sayacIptal', 'gecmisSil', 'telefon', 'ac', 'kur', 'haber', 'haberAc', 'defter', 'rutin', 'odakBitir', 'mini', 'pinKur', 'pinSina', 'uyku', 'gonderCevap', 'webAc', 'kisi', 'sina', 'yedekAl', 'yedekYukle', 'panoYaz', 'sarki', 'robot'];
 const OLAY = ['durum', 'mesaj', 'altyazi', 'ses', 'sesBitti', 'sus', 'arac', 'hata', 'bilgi', 'veri', 'bildirim', 'kamera', 'kisayol', 'mini', 'uyku', 'web', 'radyo', 'sarki', 'acilis', 'gonder', 'gonderBitti', 'aracSonuc'];
 contextBridge.exposeInMainWorld('sahin', {
   cagir: async (ad, ...a) => {
